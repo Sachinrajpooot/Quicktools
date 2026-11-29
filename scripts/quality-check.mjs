@@ -83,7 +83,6 @@ function catalogueIds(source, label) {
   }
   return [...source.slice(start, end).matchAll(/^\['([^']+)'/gm)].map(match => match[1]);
 }
-const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const allToolsRuntime = fs.readFileSync(path.join(root, "all-tools.html"), "utf8");
 for (const [label, source] of [["homepage", homeRuntime], ["All Tools page", allToolsRuntime]]) {
   const ids = catalogueIds(source, label);
