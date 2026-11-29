@@ -312,6 +312,19 @@ body{background:#fff!important;color:#202124!important}#modal.toolpage-modal{bac
 .q-split-after-page{display:block;width:100%;margin-top:7px;padding:6px 5px;border:1px solid #d1d5db;border-radius:4px;background:#fff;color:#374151;font-size:11px;line-height:1.35}
 .q-split-after-page.selected{background:#f3f4f6;border-color:#6b7280;font-weight:700}
 </style>
+
+<style id="q24-merge-page-mode">
+.q-merge-page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-top:10px}
+.q-merge-source-title{grid-column:1/-1;padding:8px 0 3px;font-size:12px;font-weight:650;color:#4b5563}
+.q-merge-page{min-width:0;border:1px solid #d1d5db;border-radius:5px;background:#fff;padding:7px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.q-merge-page canvas{max-width:100%;height:auto;max-height:135px;object-fit:contain}
+.q-merge-page.excluded{opacity:.48;background:#f3f4f6}
+.q-merge-page-label{font-size:11px;color:#374151}
+.q-merge-page-actions,.q-merge-page-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.q-merge-page-actions button,.q-merge-page-controls button{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:4px;padding:5px 7px;font-size:11px}
+.q-merge-page-controls{margin-top:8px}
+.q-merge-page-actions .q-merge-include{min-width:62px}
+</style>
 </head>
 <body class="min-h-screen">
 <header class="bg-white border-b sticky top-0 z-20"><div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"><a href="#" class="font-black text-2xl tracking-tight text-indigo-700">⚡ QuickTools<span class="text-slate-800">24</span></a><nav class="text-sm font-semibold flex gap-5"><a href="#tools">All Tools</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav></div></header>
@@ -615,7 +628,7 @@ function setupToolFilePreview(id){
     const none=document.createElement('button');none.type='button';none.textContent='Clear selection';
     controls.append(all,none);pagePanel.appendChild(controls);
     const grid=document.createElement('div');grid.className='q-merge-page-grid';pagePanel.appendChild(grid);
-    const syncSelection=()=>{[...grid.children].forEach((card,i)=>{const item=window.q24MergePages[i];card.classList.toggle('excluded',!item.include);const toggle=card.querySelector('.q-merge-include');toggle.textContent=item.include?'Included':'Include';toggle.setAttribute('aria-pressed',String(item.include))})};
+    const syncSelection=()=>{grid.querySelectorAll('.q-merge-page').forEach((card,i)=>{const item=window.q24MergePages[i];card.classList.toggle('excluded',!item.include);const toggle=card.querySelector('.q-merge-include');toggle.textContent=item.include?'Included':'Include';toggle.setAttribute('aria-pressed',String(item.include))})};
     all.onclick=()=>{window.q24MergePages.forEach(item=>item.include=true);syncSelection()};
     none.onclick=()=>{window.q24MergePages.forEach(item=>item.include=false);syncSelection()};
     for(const file of orderedFiles()){
@@ -636,7 +649,7 @@ function setupToolFilePreview(id){
       toggle.onclick=()=>{item.include=!item.include;card.classList.toggle('excluded',!item.include);toggle.textContent=item.include?'Included':'Include';toggle.setAttribute('aria-pressed',String(item.include))};
       const up=document.createElement('button');up.type='button';up.textContent='↑';up.title='Move page up';
       const down=document.createElement('button');down.type='button';down.textContent='↓';down.title='Move page down';
-      const move=delta=>{const items=window.q24MergePages,index=items.indexOf(item),next=index+delta;if(next<0||next>=items.length)return;[items[index],items[next]]=[items[next],items[index]];const sibling=delta<0?card.previousElementSibling:card.nextElementSibling;if(!sibling)return;if(delta<0)grid.insertBefore(card,sibling);else grid.insertBefore(sibling,card);};
+      const move=delta=>{const items=window.q24MergePages,index=items.indexOf(item),next=index+delta;if(next<0||next>=items.length)return;[items[index],items[next]]=[items[next],items[index]];let sibling=delta<0?card.previousElementSibling:card.nextElementSibling;while(sibling&&!sibling.classList.contains('q-merge-page'))sibling=delta<0?sibling.previousElementSibling:sibling.nextElementSibling;if(!sibling)return;if(delta<0)grid.insertBefore(card,sibling);else grid.insertBefore(sibling,card);};
       up.onclick=()=>move(-1);down.onclick=()=>move(1);
       actions.append(toggle,up,down);card.appendChild(actions);grid.appendChild(card);
      }
@@ -1010,7 +1023,7 @@ if(id.startsWith('txt-')){if(id!=='txt-count'&&!val('txt'))throw Error('Enter so
 if(id==='create'){if(!val('txt').trim())throw Error('Enter some text before creating a PDF.');if(val('txt').length>Q24_LIMITS.textChars)throw Error('Text is too long. Please keep it under 100,000 characters.');doc=await PDFDocument.create();const font=await doc.embedFont(StandardFonts.Helvetica),fs=Math.max(6,Math.min(48,Number(val('fontSize'))||12)),margin=Math.max(20,Math.min(120,Number(val('margin'))||45));let page=doc.addPage(),y=page.getHeight()-margin,lines=val('txt').split(/\r?\n/);for(const raw of lines){const words=raw.split(/\s+/);let line='';for(const word of words){const next=line?line+' '+word:word;if(font.widthOfTextAtSize(next,fs)>page.getWidth()-2*margin&&line){if(y<margin+fs){page=doc.addPage();y=page.getHeight()-margin}page.drawText(line,{x:margin,y,size:fs,font});y-=fs*1.45;line=word}else line=next}if(y<margin+fs){page=doc.addPage();y=page.getHeight()-margin}if(line){page.drawText(line,{x:margin,y,size:fs,font});y-=fs*1.45}}out=await doc.save();}
 else if(id==='images'){if(!files.length)throw Error('Please choose at least one image.');if(files.some(f=>!['image/png','image/jpeg'].includes(f.type)))throw Error('Images to PDF currently supports PNG and JPG files only.');const target=Math.max(0,Number(val('targetPdfKB'))||0)*1024;const build=async(q,scaleFactor)=>{const pdfDoc=await PDFDocument.create();for(const f of files){const bitmap=await createImageBitmap(f),w=Math.max(1,Math.round(bitmap.width*scaleFactor)),h=Math.max(1,Math.round(bitmap.height*scaleFactor));q24AssertCanvas(w,h);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(bitmap,0,0,w,h);bitmap.close?.();const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg',q)),img=await pdfDoc.embedJpg(await blob.arrayBuffer()),page=pdfDoc.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}return pdfDoc.save()};let quality=.86,factor=1;out=await build(quality,factor);for(let attempt=0;target&&out.length>target&&attempt<7;attempt++){quality=Math.max(.25,quality-.1);factor=Math.max(.25,factor*.88);out=await build(quality,factor)}if(target&&out.length>target)completionNote='Requested PDF target could not be reached without further image quality loss.';}
 else {if(!files.length)throw Error('Please choose a PDF file.');doc=await loadPdf(files[0]);const count=doc.getPageCount();
-if(id==='merge'){doc=await PDFDocument.create();let mergedPages=0;for(const f of files){const src=await loadPdf(f);mergedPages+=src.getPageCount();if(mergedPages>Q24_LIMITS.pdfPages)throw Error('Merged PDF would exceed 300 pages. Split the source files and merge fewer pages at a time.');const copied=await doc.copyPages(src,src.getPageIndices());copied.forEach(p=>doc.addPage(p))}name='merged.pdf';}
+if(id==='merge'){doc=await PDFDocument.create();let mergedPages=0;const pageMode=window.q24MergePages||[];if(pageMode.length){const chosenPages=pageMode.filter(item=>item.include);if(!chosenPages.length)throw Error('Select at least one page to merge.');const cache=new Map();for(const item of chosenPages){let src=cache.get(item.file);if(!src){src=await loadPdf(item.file);cache.set(item.file,src)}mergedPages++;if(mergedPages>Q24_LIMITS.pdfPages)throw Error('Merged PDF would exceed 300 pages. Split the source files and merge fewer pages at a time.');const copied=await doc.copyPages(src,[item.pageIndex]);doc.addPage(copied[0])}}else{for(const f of files){const src=await loadPdf(f);mergedPages+=src.getPageCount();if(mergedPages>Q24_LIMITS.pdfPages)throw Error('Merged PDF would exceed 300 pages. Split the source files and merge fewer pages at a time.');const copied=await doc.copyPages(src,src.getPageIndices());copied.forEach(p=>doc.addPage(p))}}name='merged.pdf';}
 if(id==='split'){
  const mode=val('splitMode')||'pages',groups=[],stem=(files[0].name||'document.pdf').replace(/\.pdf$/i,'');
  if(mode==='selected'){
