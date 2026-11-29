@@ -544,6 +544,69 @@ function setToolSeo(tool,id){
  const relatedIds=id.startsWith('img-')?['img-convert','img-compress','img-resize','img-crop','img-pngjpg','img-jpgpng']:id.startsWith('txt-')?['txt-count','txt-case','txt-clean','txt-sort','txt-duplicate','txt-reverse']:['merge','split','compress','render','images','textout'];
  related.replaceChildren();const relatedHeading=document.createElement('h3');relatedHeading.className='font-bold mb-2';relatedHeading.textContent='Related free online tools';related.appendChild(relatedHeading);
  const relatedList=document.createElement('div');relatedList.className='flex flex-wrap gap-2';relatedIds.filter(other=>other!==id).slice(0,5).forEach(other=>{const item=allTools.find(t=>t[0]===other);if(!item)return;const link=document.createElement('a');link.href='/tool.html?tool='+encodeURIComponent(other);link.textContent=item[1];link.className='text-sm text-indigo-700 underline font-semibold';relatedList.appendChild(link);});related.appendChild(relatedList);
+
+ const toolFeatures={
+  merge:['PDF, JPG and PNG input','Preview individual pages before merging','Include or exclude pages and change their order','Reorder selected source files before saving'],
+  split:['Split after a chosen page','Split by pages per file, even/odd pages or halves','Enter custom page ranges','Set a target size per output part (best effort)'],
+  extract:['Preview and select pages','Enter page numbers or ranges','Keep only the selected pages in a new PDF'],
+  delete:['Preview and select pages to remove','Enter page numbers or ranges','Keep the remaining pages in original order'],
+  rotate:['Rotate individual pages or the whole document','Choose 90°, 180° or 270°','Preview pages before saving'],
+  reorder:['Set a custom page sequence','Rearrange pages without re-creating page content','Review the order before saving'],
+  addblank:['Insert before or after a chosen page','Insert at the beginning or end','Choose how many blank pages to add'],
+  crop:['Drag and resize the crop box on each page','Adjust top, right, bottom and left edges','Apply the crop to selected pages'],
+  watermark:['Text or image watermark','Choose position, opacity, font size and rotation','Apply to all pages or a page range'],
+  pagenum:['Choose number position and font size','Set first and last page','Use standard or custom numbering pattern and text colour'],
+  text:['Place text on selected PDF pages','Choose font, alignment, size and colour','Preview placement before saving'],
+  signature:['Draw, type, upload or photograph a signature','Choose placement, size and page range','Save a new signed copy; this is not certificate-based digital signing'],
+  metadata:['Edit document title, author and subject','Save updated PDF document properties'],
+  inspect:['View page count and file size','Read title, author and subject metadata'],
+  textout:['Extract selectable text','Choose a page range','Scanned pages may require OCR before text can be extracted'],
+  images:['Select multiple JPG and PNG images','Arrange images before creating the PDF','Set a custom target PDF size in KB (best effort) and image fitting'],
+  render:['Export selected PDF pages as images','Choose output size target in KB and file name','Download the rendered pages together'],
+  grayscale:['Choose image rendering resolution','Convert PDF pages to grayscale','Download a grayscale PDF copy'],
+  compress:['Set a custom target output size in KB','Reduce file size through page rasterization','Review text sharpness and output quality before using'],
+  flatten:['Flatten interactive form fields into page content','Save a new PDF copy','Review the result because flattened fields are no longer editable'],
+  header:['Add header and footer text','Choose position, font size and text colour','Apply to the PDF pages'],
+  create:['Write or paste text','Set font size and page margin','Create a multi-page PDF'],
+  'img-resizekb':['Set a target image size in KB','Automatic quality adjustment and dimension reduction','Download the compressed image; target size is best effort'],
+  'img-resize':['Set exact width and height in pixels','Choose contain, cover or stretch fitting','Preview the resized image before download'],
+  'img-crop':['Move and resize the crop area','Set crop coordinates and dimensions','Preview the result before saving'],
+  'img-convert':['Convert to PNG, JPEG or WebP','Preview the converted image','Download in the selected format'],
+  'img-bw':['Convert the image to grayscale','Preview and download the black-and-white result'],
+  'img-rotate':['Rotate by 90°, 180° or 270°','Preview the rotated image','Download the corrected picture'],
+  'img-watermark':['Add custom text to a photo','Choose position, text size and opacity','Preview and download the watermarked image'],
+  'img-compress':['Set a custom target image size in KB','Automatic quality adjustment and resizing','Target size is best effort and depends on image content'],
+  'img-flip':['Flip horizontally or vertically','Preview the mirrored image','Download the result'],
+  'img-passport':['Create a 3.5 × 4.5 cm photo canvas','Choose background colour and fit mode','Check the receiving authority’s photo rules before use'],
+  'img-pngjpg':['Convert PNG to JPEG','Transparent areas are filled with white','Download the JPEG image'],
+  'img-jpgpng':['Convert JPEG to PNG','Save the image in PNG format','Conversion does not restore detail lost in the original JPEG'],
+  'bg-remove':['Remove the photo background','Refine the result with erase and restore brushes','Export transparent or selected-colour PNG'],
+  'txt-count':['Count words and characters','Count characters without spaces','Count lines and paragraphs'],
+  'txt-case':['Convert to uppercase or lowercase','Convert text to title case','Review and copy the converted text'],
+  'txt-clean':['Remove extra spaces and blank lines','Keep blank lines or trim each line only','Review and copy cleaned text'],
+  'txt-sort':['Sort lines from A to Z or Z to A','Keep one item per line','Copy the sorted result'],
+  'txt-duplicate':['Remove exact duplicate lines','Optionally ignore letter case','Copy the unique lines'],
+  'txt-reverse':['Reverse characters, words or lines','Choose the reverse mode','Copy the result']
+ };
+ const featureItems=toolFeatures[id]||[tool[2]];
+ const infoSection=document.createElement('section');infoSection.className='q24-tool-information';
+ const infoHeading=document.createElement('h2');infoHeading.textContent='Information';infoHeading.className='q24-info-heading';infoSection.appendChild(infoHeading);
+ const infoSub=document.createElement('p');infoSub.className='q24-info-sub';infoSub.textContent='What this tool can do and how to get the best result.';infoSection.appendChild(infoSub);
+ const infoGrid=document.createElement('div');infoGrid.className='q24-info-grid';
+ [['Available features',featureItems],['Works on your devices',['Windows and Linux computers','macOS computers','iPhone and iPad browsers','Android phones and tablets']],['Before you download',['Check the preview and output file','Target sizes are best effort where noted','Keep an original copy of important documents']]].forEach(([heading,items],index)=>{const card=document.createElement('article');card.className='q24-info-card q24-info-card-'+index;const h=document.createElement('h3');h.textContent=heading;const ul=document.createElement('ul');items.forEach(line=>{const li=document.createElement('li');li.textContent=line;ul.appendChild(li)});card.append(h,ul);infoGrid.appendChild(card)});
+ infoSection.appendChild(infoGrid);
+ const privacy=document.createElement('p');privacy.className='q24-privacy-note';privacy.textContent='Privacy: selected files are processed in your browser by this tool. QuickTools24 does not intentionally upload your document contents to its own server. The page may load scripts and libraries from third-party CDNs.';infoSection.appendChild(privacy);
+ const feedback=document.createElement('div');feedback.className='q24-feedback-panel';
+ const feedbackTitle=document.createElement('h3');feedbackTitle.textContent='Was this tool useful?';feedbackTitle.className='q24-feedback-title';feedback.appendChild(feedbackTitle);
+ const feedbackHint=document.createElement('p');feedbackHint.className='q24-info-sub';feedbackHint.textContent='Choose a rating and send your feedback to the QuickTools24 team.';feedback.appendChild(feedbackHint);
+ const stars=document.createElement('div');stars.className='q24-rating-stars';stars.setAttribute('role','group');stars.setAttribute('aria-label','Rate this tool from one to five stars');
+ const ratingLink=document.createElement('a');ratingLink.className='q24-feedback-link';ratingLink.textContent='Send rating by email';ratingLink.href='mailto:sachindonmuz@gmail.com?subject='+encodeURIComponent('QuickTools24 feedback: '+tool[1]);
+ let chosenRating=0;for(let n=1;n<=5;n++){const star=document.createElement('button');star.type='button';star.textContent='☆';star.setAttribute('aria-label','Rate '+n+' out of 5');star.addEventListener('click',()=>{chosenRating=n;[...stars.children].forEach((node,i)=>{node.textContent=i<n?'★':'☆';node.classList.toggle('selected',i<n)});ratingLink.href='mailto:sachindonmuz@gmail.com?subject='+encodeURIComponent('QuickTools24 rating: '+tool[1])+'&body='+encodeURIComponent('I rate '+tool[1]+' '+chosenRating+'/5.\n\nFeedback: ');ratingLink.textContent='Send '+chosenRating+'/5 rating by email';});stars.appendChild(star)}
+ feedback.append(stars,ratingLink);
+ const report=document.createElement('a');report.className='q24-report-link';report.textContent='Report a problem with this tool';report.href='mailto:sachindonmuz@gmail.com?subject='+encodeURIComponent('QuickTools24 problem report: '+tool[1]);feedback.appendChild(report);
+ infoSection.appendChild(feedback);
+ const seoContent=document.getElementById('toolSeoContent');seoContent.appendChild(infoSection);
+
  const schemaId='quicktools24-tool-schema';let schema=document.getElementById(schemaId);if(!schema){schema=document.createElement('script');schema.id=schemaId;schema.type='application/ld+json';document.head.appendChild(schema);}
  schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'SoftwareApplication','name':tool[1]+' — QuickTools24','applicationCategory':category==='Image'?'MultimediaApplication':category==='Text'?'UtilitiesApplication':'UtilitiesApplication','operatingSystem':'Any','url':'https://quicktools24.in/tool.html?tool='+encodeURIComponent(id),'description':description,'offers':{'@type':'Offer','price':'0','priceCurrency':'INR'}});
 }
@@ -1188,4 +1251,26 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
 .file-picker-shell.q24-dragover{outline:3px dashed #e58a19!important;outline-offset:3px!important;background:#fff5e5!important;border-color:#e58a19!important}
 .q-file-preview-area{background:#fff;border:1px solid #dce8f3;border-radius:13px;padding:12px}
 @media(max-width:640px){.file-picker-shell{min-height:196px!important;padding:20px 12px!important}.file-picker-button{min-width:min(250px,92%)!important;min-height:58px!important;font-size:19px!important}.file-picker-provider-hint{font-size:10px!important}}
+
+/* Per-tool information, feature guide and feedback sections */
+.q24-tool-information{margin-top:30px;padding-top:25px;border-top:1px solid #e2e8f0}
+.q24-info-heading{font-size:24px;font-weight:850;color:#172b45;margin-bottom:6px}
+.q24-info-sub{font-size:13px;color:#64748b;line-height:1.65;margin-bottom:14px}
+.q24-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.q24-info-card{border:1px solid #dbe5ef;border-radius:13px;padding:16px;background:#fff;min-width:0}
+.q24-info-card-0{background:#fff8ef;border-color:#f3d0a4}
+.q24-info-card-1{background:#eff7ff;border-color:#c7ddf3}
+.q24-info-card-2{background:#f0fdf4;border-color:#c8ead0}
+.q24-info-card h3{font-size:14px;font-weight:850;color:#253b54;margin-bottom:10px}
+.q24-info-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.q24-info-card li{position:relative;padding-left:19px;color:#4b5f73;font-size:12px;line-height:1.55}
+.q24-info-card li:before{content:"✓";position:absolute;left:0;top:0;color:#16834b;font-weight:900}
+.q24-privacy-note{margin-top:15px;padding:12px 14px;border-radius:10px;background:#f8fafc;color:#64748b;font-size:11px;line-height:1.6}
+.q24-feedback-panel{margin-top:22px;padding:19px;border:1px solid #dce6ef;border-radius:14px;background:#fff;text-align:center}
+.q24-feedback-title{font-size:18px;font-weight:850;color:#263b53}
+.q24-rating-stars{display:flex;justify-content:center;gap:8px;margin:13px 0}
+.q24-rating-stars button{font-size:30px;line-height:1;color:#e28a16;background:transparent;border:0;padding:2px 5px;cursor:pointer}
+.q24-rating-stars button.selected{color:#e28a16}
+.q24-feedback-link,.q24-report-link{display:inline-block;margin:6px 8px;color:#a45108;text-decoration:underline;font-size:12px;font-weight:750}
+@media(max-width:760px){.q24-info-grid{grid-template-columns:1fr}.q24-info-card{padding:14px}.q24-info-heading{font-size:21px}.q24-rating-stars button{font-size:28px}}
 </style></body></html>
