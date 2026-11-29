@@ -81,7 +81,7 @@ function catalogueIds(source, label) {
     errors.push("Could not read " + label + " tool catalogue.");
     return [];
   }
-  return [...source.slice(start, end).matchAll(/^\\['([^']+)'/gm)].map(match => match[1]);
+  return [...source.slice(start, end).matchAll(/^\['([^']+)'/gm)].map(match => match[1]);
 }
 const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const allToolsRuntime = fs.readFileSync(path.join(root, "all-tools.html"), "utf8");
