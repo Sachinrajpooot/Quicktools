@@ -621,7 +621,36 @@ function setupToolFilePreview(id){
      card.appendChild(canvas);
      
      const label=document.createElement('span');label.textContent='Page '+n;card.appendChild(label);if(['crop','text','signature'].includes(id)&&fi===0){const editPage=document.createElement('button');editPage.type='button';editPage.className='q-open-page-editor';editPage.textContent=id==='crop'?'Crop this page':id==='text'?'Add text on this page':'Place signature';editPage.setAttribute('aria-label',(id==='crop'?'Open crop editor for page ':id==='text'?'Add text to page ':'Place signature on page ')+n);editPage.onclick=ev=>{ev.preventDefault();ev.stopPropagation();openFullPageEditor(files[0],n,id)};card.appendChild(editPage)}
-     if(id==='split'&&n<pdf.numPages){const splitButton=document.createElement('button');splitButton.type='button';splitButton.className='q-split-after-page';splitButton.textContent='Split after this page';splitButton.setAttribute('aria-pressed','false');splitButton.onclick=ev=>{ev.preventDefault();ev.stopPropagation();const breaks=new Set(window.quickSplitBreaks||[]);if(breaks.has(n)){breaks.delete(n);splitButton.classList.remove('selected');splitButton.setAttribute('aria-pressed','false');splitButton.textContent='Split after this page'}else{breaks.add(n);splitButton.classList.add('selected');splitButton.setAttribute('aria-pressed','true');splitButton.textContent='Split here ✓'}window.quickSplitBreaks=[...breaks].sort((a,b)=>a-b);const mode=document.getElementById('splitMode');if(mode&&mode.value!=='selected'){mode.value='selected';mode.dispatchEvent(new Event('change',{bubbles:true}))}};card.appendChild(splitButton)}\n     if(id==='rotate'){
+     if(id==='split'&&n<pdf.numPages){
+      const splitButton=document.createElement('button');
+      splitButton.type='button';
+      splitButton.className='q-split-after-page';
+      splitButton.textContent='Split after this page';
+      splitButton.setAttribute('aria-pressed','false');
+      splitButton.addEventListener('click',ev=>{
+       ev.preventDefault();
+       ev.stopPropagation();
+       const breaks=new Set(window.quickSplitBreaks||[]);
+       if(breaks.has(n)){
+        breaks.delete(n);
+        splitButton.classList.remove('selected');
+        splitButton.setAttribute('aria-pressed','false');
+        splitButton.textContent='Split after this page';
+       }else{
+        breaks.add(n);
+        splitButton.classList.add('selected');
+        splitButton.setAttribute('aria-pressed','true');
+        splitButton.textContent='Split here';
+       }
+       window.quickSplitBreaks=[...breaks].sort((a,b)=>a-b);
+       const mode=document.getElementById('splitMode');
+       if(mode&&mode.value!=='selected'){
+        mode.value='selected';
+        mode.dispatchEvent(new Event('change',{bubbles:true}));
+       }
+      });
+      card.appendChild(splitButton);
+     }\n     if(id==='rotate'){
       card.classList.add('q-rotate-card');const rot=document.createElement('button');rot.type='button';rot.className='q-page-rotate';rot.textContent='↻ 90°';rot.onclick=ev=>{ev.preventDefault();ev.stopPropagation();window.quickRotateMap[n-1]=((window.quickRotateMap[n-1]||0)+90)%360;rot.textContent='↻ '+(window.quickRotateMap[n-1]||360)+'°';const preview=card.querySelector('canvas');if(preview){preview.style.transform='rotate('+(window.quickRotateMap[n-1]||0)+'deg)';preview.style.transition='transform .2s ease'}card.classList.add('selected')};card.appendChild(rot);const manual=document.createElement('input');manual.type='number';manual.min='0';manual.max='270';manual.step='90';manual.value=String(window.quickRotateMap[n-1]||0);manual.setAttribute('aria-label','Manual rotation degrees for page '+n);manual.className='field q-page-rotate-manual';manual.style.cssText='width:76px;margin-top:5px';manual.onchange=()=>{const angle=((Number(manual.value)||0)%360+360)%360;if(angle%90){manual.value=String(window.quickRotateMap[n-1]||0);return}window.quickRotateMap[n-1]=angle;rot.textContent='↻ '+(angle||360)+'°';const preview=card.querySelector('canvas');if(preview)preview.style.transform='rotate('+angle+'deg)';card.classList.add('selected')};card.appendChild(manual);
      }
      if(selectionTools&&fi===0){card.addEventListener('click',()=>{if(id==='reorder'){card.classList.toggle('selected');if(orderField)orderField.value=[...grid.querySelectorAll('.page-thumb')].filter(x=>x.classList.contains('selected')).map(x=>x.dataset.page).join(',')}else{if(selected.has(n)){selected.delete(n);card.classList.remove('selected')}else{selected.add(n);card.classList.add('selected')}if(pagesField)pagesField.value=[...selected].sort((x,y)=>x-y).join(',')}})}else if(!['crop','text','signature','rotate','rotateone'].includes(id)){card.disabled=true;card.classList.add('page-thumb-static')}
