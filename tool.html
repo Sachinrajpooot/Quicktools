@@ -632,6 +632,7 @@ function setToolSeo(tool,id){
   'txt-reverse':['Reverse characters, words or lines','Choose the reverse mode','Copy the result']
  };
  const featureItems=toolFeatures[id]||[tool[2]];
+ document.querySelectorAll('#toolSeoContent .q24-tool-information').forEach(node=>node.remove());
  const infoSection=document.createElement('section');infoSection.className='q24-tool-information';
  const infoHeading=document.createElement('h2');infoHeading.textContent='Information';infoHeading.className='q24-info-heading';infoSection.appendChild(infoHeading);
  const infoSub=document.createElement('p');infoSub.className='q24-info-sub';infoSub.textContent='What this tool can do and how to get the best result.';infoSection.appendChild(infoSub);
