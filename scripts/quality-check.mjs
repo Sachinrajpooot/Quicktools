@@ -60,11 +60,11 @@ for (const [feature, marker] of requiredToolFeatures) {
   if (!toolRuntime.includes(marker)) errors.push("Missing tool feature: " + feature);
 }
 
-const registeredToolIds = [...toolRuntime.matchAll(/^\\['([^']+)'/gm)].map(match => match[1]);
+const registeredToolIds = [...toolRuntime.matchAll(/^\['([^']+)'/gm)].map(match => match[1]);
 const featureMap = toolRuntime.slice(toolRuntime.indexOf("const toolFeatures={"), toolRuntime.indexOf("const featureItems="));
 const faqMap = toolRuntime.slice(toolRuntime.indexOf("const faqByTool={"), toolRuntime.indexOf("const qa="));
-const featureIds = [...featureMap.matchAll(/^\\s*'?([a-z][a-z0-9-]*)'?:\\[/gm)].map(match => match[1]);
-const faqIds = [...faqMap.matchAll(/^\\s*'?([a-z][a-z0-9-]*)'?:\\[/gm)].map(match => match[1]);
+const featureIds = [...featureMap.matchAll(/^\s*'?([a-z][a-z0-9-]*)'?:\[/gm)].map(match => match[1]);
+const faqIds = [...faqMap.matchAll(/^\s*'?([a-z][a-z0-9-]*)'?:\[/gm)].map(match => match[1]);
 for (const id of registeredToolIds) {
   if (!featureIds.includes(id)) errors.push("Missing tool-specific feature list for " + id);
   if (!faqIds.includes(id)) errors.push("Missing tool-specific FAQ for " + id);
