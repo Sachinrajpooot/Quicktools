@@ -634,7 +634,7 @@ function setupToolFilePreview(id){
     for(const file of orderedFiles()){
      if(run!==filePreviewRun||pageRun!==pageRenderToken)return;
      const pdf=await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;
-     const group=document.createElement('div');group.className='q-merge-source-title';group.textContent=file.name;grid.appendChild(group);
+     
      for(let n=1;n<=pdf.numPages;n++){
       if(run!==filePreviewRun||pageRun!==pageRenderToken)return;
       const page=await pdf.getPage(n),base=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(.18,84/base.width,108/base.height)}),canvas=document.createElement('canvas');
@@ -643,7 +643,7 @@ function setupToolFilePreview(id){
       const item={file,pageIndex:n-1,pageNo:n,include:true};
       window.q24MergePages.push(item);
       const card=document.createElement('div');card.className='q-merge-page';card.appendChild(canvas);
-      const label=document.createElement('span');label.className='q-merge-page-label';label.textContent='Page '+n;card.appendChild(label);
+      const label=document.createElement('span');label.className='q-merge-page-label';label.textContent=file.name+' · Page '+n;card.appendChild(label);
       const actions=document.createElement('div');actions.className='q-merge-page-actions';
       const toggle=document.createElement('button');toggle.type='button';toggle.className='q-merge-include';toggle.textContent='Included';toggle.setAttribute('aria-pressed','true');
       toggle.onclick=()=>{item.include=!item.include;card.classList.toggle('excluded',!item.include);toggle.textContent=item.include?'Included':'Include';toggle.setAttribute('aria-pressed',String(item.include))};
