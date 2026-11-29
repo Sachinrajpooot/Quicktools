@@ -7,7 +7,7 @@ Scope: The 41 tools currently registered in `tool.html` (22 PDF, 13 image and 6 
 
 | QuickTools24 tool | Current implementation found in source | PDF24 comparison / remaining gap |
 |---|---|---|
-| Merge PDF | Multiple PDFs, file ordering, page-level include/exclude, page-level up/down ordering and page previews | Partial: PDF24 additionally accepts image/Office inputs and offers bookmarks, cover pages, table of contents and filename labels. |
+| Merge PDF | Multiple PDFs and JPG/PNG images, file ordering, page-level include/exclude, page-level up/down ordering and page previews | Partial: PDF24 additionally accepts image/Office inputs and offers bookmarks, cover pages, table of contents and filename labels. |
 | Split PDF | Pages-per-file, even/odd, halves, target KB per part, custom ranges, selected page-boundary splits | Core split modes now cover page-count, even/odd and click-selected boundaries. Exact output-size targets can vary by page. |
 | Extract PDF Pages | Select page thumbnails or enter page numbers | Core selection/export covered; real multi-file behavior still needs runtime tests. |
 | Delete PDF Pages | Select page thumbnails or enter page numbers | Core delete flow covered; real multi-file behavior still needs runtime tests. |
