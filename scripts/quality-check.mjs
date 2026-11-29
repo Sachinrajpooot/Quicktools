@@ -49,7 +49,12 @@ const requiredToolFeatures = [
   ["signature image upload", "document.getElementById('signatureImage')"],
   ["PDF output target-KB control", "targetKB','500"],
   ["large colorful file picker", ".file-picker-button{display:inline-flex!important;align-items:center;justify-content:center;min-width:min(260px,85%)!important;min-height:60px!important"],
-  ["mobile cloud-provider picker guidance", "choose Google Drive, Dropbox or another connected storage app"]
+  ["mobile cloud-provider picker guidance", "choose Google Drive, Dropbox or another connected storage app"],
+  ["tool-specific information section", "q24-tool-information"],
+  ["tool-specific feature lists", "const toolFeatures={"],
+  ["tool-specific FAQs", "const faqByTool={"],
+  ["rating and feedback controls", "q24-rating-stars"],
+  ["report a problem link", "Report a problem with this tool"]
 ];
 for (const [feature, marker] of requiredToolFeatures) {
   if (!toolRuntime.includes(marker)) errors.push("Missing tool feature: " + feature);
