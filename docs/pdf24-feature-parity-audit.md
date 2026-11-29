@@ -1,7 +1,7 @@
 # QuickTools24 — PDF24 Feature-Parity Audit
 
 Date: 29 November 2026  
-Scope: The 41 tools currently registered in `tool.html` (22 PDF, 13 image, 6 text; the remaining count includes the background-removal tool as an image tool). This is a source-code review against the matching PDF24 tool pages and All Tools catalogue, not a claim that the 41 tools have all passed real-device tests.
+Scope: The 41 tools currently registered in `tool.html` (22 PDF, 13 image and 6 text tools; the image group includes the background-removal tool). This is a source-code review against the matching PDF24 tool pages and All Tools catalogue, not a claim that the 41 tools have all passed real-device tests.
 
 ## PDF tools
 
