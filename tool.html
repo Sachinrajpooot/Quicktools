@@ -384,7 +384,7 @@ body{background:#fff!important;color:#202124!important}#modal.toolpage-modal{bac
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const {PDFDocument, StandardFonts, rgb, degrees}=PDFLib;
 const tools=[
-['merge','Merge PDF','Combine PDF files, select pages and reorder before merging.','📚',2],
+['merge','Merge PDF','Combine PDFs and JPG/PNG images, select pages and reorder before merging.','📚',2],
 ['split','Split PDF','Split by page count, even/odd pages, custom ranges or selected page breaks.','✂️',1],
 ['extract','Extract PDF Pages','Select page numbers and create a new PDF.','📄',1],
 ['delete','Delete PDF Pages','Remove selected pages from a PDF.','🗑️',1],
@@ -452,7 +452,7 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
  }else if(type==='textarea'){
   input=document.createElement('textarea');input.id=id;input.placeholder=placeholder;input.rows=5;input.className='field mt-1';wrap.appendChild(input);
  }else if(type==='file'){
-  input=document.createElement('input');input.type='file';input.id=id;input.multiple=!!multiple;const toolId=active?.[0]||'';const imageTool=toolId==='images'||toolId==='bg-remove'||toolId.startsWith('img-');input.accept=id==='watermarkImage'?'image/png,image/jpeg':(id==='files'?(imageTool?(toolId==='images'?'image/png,image/jpeg':'image/*'):'application/pdf'):'application/pdf');input.setAttribute('aria-label',label);
+  input=document.createElement('input');input.type='file';input.id=id;input.multiple=!!multiple;const toolId=active?.[0]||'';const imageTool=toolId==='images'||toolId==='bg-remove'||toolId.startsWith('img-');input.accept=id==='watermarkImage'?'image/png,image/jpeg':(id==='files'?(toolId==='merge'?'application/pdf,image/png,image/jpeg':imageTool?(toolId==='images'?'image/png,image/jpeg':'image/*'):'application/pdf'):'application/pdf');input.setAttribute('aria-label',label);
   const shell=document.createElement('span');shell.className='file-picker-shell';
   const buttonText=document.createElement('span');buttonText.className='file-picker-button';buttonText.textContent=multiple?'Choose files':'Choose file';
   input.className='file-picker-input';shell.append(buttonText,input);const dropHint=document.createElement('small');dropHint.className='file-picker-drop-hint';dropHint.textContent='or drop files here';shell.appendChild(dropHint);shell.addEventListener('dragover',event=>{event.preventDefault();shell.classList.add('q24-dragover')});shell.addEventListener('dragleave',event=>{if(!shell.contains(event.relatedTarget))shell.classList.remove('q24-dragover')});shell.addEventListener('drop',event=>{event.preventDefault();shell.classList.remove('q24-dragover');const incoming=[...(event.dataTransfer?.files||[])];if(!incoming.length)return;const dt=new DataTransfer();if(active?.[0]==='merge'){incoming.forEach(file=>dt.items.add(file))}else if(input.multiple){[...input.files,...incoming].forEach(file=>dt.items.add(file))}else{dt.items.add(incoming[0])}input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))});
@@ -632,14 +632,12 @@ function setupToolFilePreview(id){
     none.onclick=()=>{window.q24MergePages.forEach(item=>item.include=false);syncSelection()};
     for(const file of orderedFiles()){
      if(run!==filePreviewRun||pageRun!==pageRenderToken)return;
-     const pdf=await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;
-     
-     for(let n=1;n<=pdf.numPages;n++){
+     const isImage=file.type.startsWith('image/');const pdf=isImage?null:await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;
+     const pageCount=pdf?pdf.numPages:1;
+     for(let n=1;n<=pageCount;n++){
       if(run!==filePreviewRun||pageRun!==pageRenderToken)return;
-      const page=await pdf.getPage(n),base=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(.18,84/base.width,108/base.height)}),canvas=document.createElement('canvas');
-      canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
-      await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
-      const item={file,pageIndex:n-1,pageNo:n,include:true};
+      const canvas=document.createElement('canvas');let pageIndex=n-1;if(isImage){const bitmap=await createImageBitmap(file),scale=Math.min(.18,84/bitmap.width,108/bitmap.height);canvas.width=Math.max(1,Math.ceil(bitmap.width*scale));canvas.height=Math.max(1,Math.ceil(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();pageIndex=0}else{const page=await pdf.getPage(n),base=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(.18,84/base.width,108/base.height)});canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;}
+      const item={file,pageIndex,pageNo:n,include:true,isImage};
       window.q24MergePages.push(item);
       const card=document.createElement('div');card.className='q-merge-page';card.appendChild(canvas);
       const label=document.createElement('span');label.className='q-merge-page-label';label.textContent=file.name+' · Page '+n;card.appendChild(label);
@@ -867,7 +865,7 @@ async function q24ImageDimensions(file,kind){
 function q24AssertCanvas(width,height){if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1||width>Q24_LIMITS.canvasSide||height>Q24_LIMITS.canvasSide||width*height>Q24_LIMITS.canvasPixels)throw new Error('This image is too large for safe processing on this device. Reduce the dimensions and try again (maximum 4096 px per side and 12 megapixels).')}
 async function q24ValidateFiles(id,files){
  const imageMode=id==='images'||id==='bg-remove'||id.startsWith('img-');
- const expectedKind=imageMode?'image':(id==='create'||id.startsWith('txt-')?'text':'pdf');
+ const expectedKind=id==='merge'?'mixed':imageMode?'image':(id==='create'||id.startsWith('txt-')?'text':'pdf');
  if(expectedKind==='pdf'&&files.some(f=>f.type&&f.type!=='application/pdf'&&!['application/octet-stream',''].includes(f.type))){const bad=files.find(f=>f.type&&f.type!=='application/pdf'&&!['application/octet-stream',''].includes(f.type));throw new Error('This is an image or another file type. Please choose a PDF file for this tool: '+bad.name)}
  if(expectedKind==='image'&&files.some(f=>f.type&&!f.type.startsWith('image/'))){const bad=files.find(f=>f.type&&!f.type.startsWith('image/'));throw new Error('This is not a photo. Please choose an image file: '+bad.name)}
  if(id.startsWith('txt-')||id==='create'){if((val('txt')||'').length>Q24_LIMITS.textChars)throw new Error('Text is too long. Please keep it under 100,000 characters.');return}
@@ -878,9 +876,9 @@ async function q24ValidateFiles(id,files){
   let totalPixels=0;for(const f of files){if(f.size>Q24_LIMITS.imageFile)throw new Error('Each image must be 15 MB or smaller: '+f.name);const kind=await q24ImageKind(f);if(!kind)throw new Error('Unsupported or invalid image file: '+f.name);if(id==='images'&&!['png','jpeg'].includes(kind))throw new Error('Images to PDF accepts PNG and JPG files only.');const dimensions=await q24ImageDimensions(f,kind),pixels=dimensions.width*dimensions.height;if(id!=='images'&&pixels>Q24_LIMITS.imagePixels)throw new Error('An image exceeds the 24-megapixel source limit: '+f.name);totalPixels+=pixels;if(id==='images'&&total>Q24_LIMITS.imageTotal)throw new Error('Selected images exceed the 40 MB total limit.');if(id==='bg-remove'&&pixels>8000000)throw new Error('Background removal is limited to 8 megapixels to protect mobile devices.');}
   return;
  }
- if(id==='merge'&&files.length<2)throw new Error('Choose at least two PDF files to merge.');
+ if(id==='merge'&&files.length<2)throw new Error('Choose at least two PDF or image files to merge.');
  const total=files.reduce((n,f)=>n+f.size,0);if(id==='merge'&&total>Q24_LIMITS.mergeTotal)throw new Error('Combined PDFs exceed the 60 MB merge limit.');
- for(const f of files){if(f.size>Q24_LIMITS.pdfFile)throw new Error('Each PDF must be 25 MB or smaller: '+f.name);const head=new Uint8Array(await f.slice(0,1024).arrayBuffer());if(!q24PdfHeader(head))throw new Error('This file does not appear to be a valid PDF: '+f.name);}
+ for(const f of files){if(f.size>Q24_LIMITS.pdfFile)throw new Error('Each file must be 25 MB or smaller: '+f.name);if(id==='merge'&&f.type.startsWith('image/')){const kind=await q24ImageKind(f);if(!['png','jpeg'].includes(kind))throw new Error('Merge PDF accepts PNG and JPG images only: '+f.name);const dim=await q24ImageDimensions(f,kind);if(dim.width*dim.height>Q24_LIMITS.imagePixels)throw new Error('Image exceeds the 24-megapixel merge limit: '+f.name);continue;}const head=new Uint8Array(await f.slice(0,1024).arrayBuffer());if(!q24PdfHeader(head))throw new Error('This file does not appear to be a valid PDF: '+f.name);}
 }
 async function fileBytes(file){return new Uint8Array(await file.arrayBuffer())}
 async function q24PrepareImageForPdf(file){
