@@ -94,9 +94,21 @@ catch { errors.push("manifest.webmanifest is not valid JSON"); }
 
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 if (!sitemap.includes("<urlset") || !sitemap.includes("</urlset>")) errors.push("sitemap.xml is missing its urlset root");
-for (const match of sitemap.matchAll(/<loc>(https:\/\/quicktools24\.in[^<]*)<\/loc>/g)) {
-  const url = new URL(match[1]);
-  if (!resolveLocalPath(url.pathname)) errors.push("Sitemap URL has no matching file: " + match[1]);
+const sitemapUrls = [...sitemap.matchAll(/<loc>(https:\/\/quicktools24\.in[^<]*)<\/loc>/g)].map(match => match[1]);
+const seenSitemapUrls = new Set();
+for (const sitemapUrl of sitemapUrls) {
+  if (seenSitemapUrls.has(sitemapUrl)) errors.push("Duplicate sitemap URL: " + sitemapUrl);
+  seenSitemapUrls.add(sitemapUrl);
+  const url = new URL(sitemapUrl);
+  const target = resolveLocalPath(url.pathname);
+  if (!target) {
+    errors.push("Sitemap URL has no matching file: " + sitemapUrl);
+    continue;
+  }
+  const targetHtml = fs.readFileSync(target, "utf8");
+  if (/<meta\\s+name=["']robots["']\\s+content=["'][^"']*noindex/i.test(targetHtml)) {
+    errors.push("Noindex page must not be listed in sitemap: " + sitemapUrl);
+  }
 }
 
 if (errors.length) {
