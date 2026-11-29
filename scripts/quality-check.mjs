@@ -32,6 +32,20 @@ function hasId(html, id) {
 
 checkJs(fs.readFileSync(path.join(root, "worker/index.js"), "utf8"), "worker/index.js");
 
+const toolRuntime = fs.readFileSync(path.join(root, "tool.html"), "utf8");
+const requiredToolFeatures = [
+  ["file picker drag-and-drop", "shell.addEventListener('drop'"],
+  ["custom-KB image compression", "'img-compress':[['Target size in KB'"],
+  ["split at selected page boundaries", "if(mode==='selected')"],
+  ["independent PDF crop edges", "cropTop','number','cropTop"],
+  ["signature image upload", "document.getElementById('signatureImage')"],
+  ["PDF output target-KB control", "targetKB','500"]
+];
+for (const [feature, marker] of requiredToolFeatures) {
+  if (!toolRuntime.includes(marker)) errors.push("Missing tool feature: " + feature);
+}
+
+
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
