@@ -37,7 +37,7 @@ const requiredToolFeatures = [
   ["file picker drag-and-drop", "shell.addEventListener('drop'"],
   ["custom-KB image compression", "'img-compress':[['Target size in KB'"],
   ["split at selected page boundaries", "if(mode==='selected')"],
-  ["independent PDF crop edges", "cropTop','number','cropTop"],
+  ["independent PDF crop edges", "['Top edge to crop (points)','number','cropTop'"],
   ["signature image upload", "document.getElementById('signatureImage')"],
   ["PDF output target-KB control", "targetKB','500"]
 ];
