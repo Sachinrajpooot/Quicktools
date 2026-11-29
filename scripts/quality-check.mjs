@@ -73,6 +73,35 @@ for (const id of registeredToolIds) {
   else if (!fs.existsSync(path.join(root, route[1] + ".html"))) errors.push("Missing tool page file for " + id + ": " + route[1] + ".html");
 }
 if (registeredToolIds.length !== 41) errors.push("Expected 41 registered tools; found " + registeredToolIds.length);
+
+function catalogueIds(source, label) {
+  const start = source.indexOf("const tools=[");
+  const end = source.indexOf("const allTools=", start);
+  if (start < 0 || end < 0) {
+    errors.push("Could not read " + label + " tool catalogue.");
+    return [];
+  }
+  return [...source.slice(start, end).matchAll(/^\\['([^']+)'/gm)].map(match => match[1]);
+}
+const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const allToolsRuntime = fs.readFileSync(path.join(root, "all-tools.html"), "utf8");
+for (const [label, source] of [["homepage", homeRuntime], ["All Tools page", allToolsRuntime]]) {
+  const ids = catalogueIds(source, label);
+  if (ids.length !== registeredToolIds.length || registeredToolIds.some(id => !ids.includes(id)) || ids.some(id => !registeredToolIds.includes(id))) {
+    errors.push(label + " catalogue does not exactly match the active runtime tool list.");
+  }
+  if (ids.includes("form") || ids.includes("rotateone")) errors.push(label + " still advertises retired tools.");
+  if (!source.includes("function toolPageUrl(id){return toolPagePaths[id] ? '/'+toolPagePaths[id]+'.html'")) {
+    errors.push(label + " cards do not link to dedicated, indexable tool landing pages.");
+  }
+}
+const sitemapText = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+for (const id of registeredToolIds) {
+  const route = toolRuntime.match(new RegExp('"' + id + '"\\\\s*:\\\\s*"([^"]+)"'));
+  if (route && !sitemapText.includes("https://quicktools24.in/" + route[1] + ".html")) {
+    errors.push("Active tool route missing from sitemap: " + id);
+  }
+}
 const mergeBranch = toolRuntime.indexOf("if(id==='merge'){", toolRuntime.indexOf("async function runTool"));
 const pdfLoader = toolRuntime.indexOf("doc=await loadPdf(files[0]);count=doc.getPageCount();", mergeBranch);
 if (mergeBranch < 0 || pdfLoader < 0 || pdfLoader < mergeBranch) errors.push("Merge regression: image inputs must be handled before loading the first file as PDF.");
