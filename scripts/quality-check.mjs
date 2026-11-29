@@ -33,6 +33,12 @@ function hasId(html, id) {
 checkJs(fs.readFileSync(path.join(root, "worker/index.js"), "utf8"), "worker/index.js");
 
 const toolRuntime = fs.readFileSync(path.join(root, "tool.html"), "utf8");
+const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
+for (const [feature, marker] of [
+  ["popular tools prioritized on homepage", "const homepagePopularIds=['merge','compress','split','images'"],
+  ["popular tools label", "Popular &amp; trending tools"],
+  ["browse all tools link", 'href="/all-tools.html">Browse all tools']
+]) if (!homeRuntime.includes(marker)) errors.push("Missing homepage feature: " + feature);
 const requiredToolFeatures = [
   ["file picker drag-and-drop", "shell.addEventListener('drop'"],
   ["PDF merge page mode", "window.q24MergePagesReady=true"],
@@ -41,7 +47,9 @@ const requiredToolFeatures = [
   ["split at selected page boundaries", "if(mode==='selected')"],
   ["independent PDF crop edges", "['Top edge to crop (points)','number','cropTop'"],
   ["signature image upload", "document.getElementById('signatureImage')"],
-  ["PDF output target-KB control", "targetKB','500"]
+  ["PDF output target-KB control", "targetKB','500"],
+  ["large colorful file picker", ".file-picker-button{display:inline-flex!important;align-items:center;justify-content:center;min-width:min(260px,85%)!important;min-height:60px!important"],
+  ["mobile cloud-provider picker guidance", "choose Google Drive, Dropbox or another connected storage app"]
 ];
 for (const [feature, marker] of requiredToolFeatures) {
   if (!toolRuntime.includes(marker)) errors.push("Missing tool feature: " + feature);
