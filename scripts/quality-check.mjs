@@ -33,6 +33,12 @@ function hasId(html, id) {
 checkJs(fs.readFileSync(path.join(root, "worker/index.js"), "utf8"), "worker/index.js");
 
 const toolRuntime = fs.readFileSync(path.join(root, "tool.html"), "utf8");
+const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
+for (const [feature, marker] of [
+  ["popular tools prioritized on homepage", "const homepagePopularIds=['merge','compress','split','images'"],
+  ["popular tools label", "Popular &amp; trending tools"],
+  ["browse all tools link", 'href="/all-tools.html">Browse all tools']
+]) if (!homeRuntime.includes(marker)) errors.push("Missing homepage feature: " + feature);
 const requiredToolFeatures = [
   ["file picker drag-and-drop", "shell.addEventListener('drop'"],
   ["PDF merge page mode", "window.q24MergePagesReady=true"],
@@ -41,11 +47,64 @@ const requiredToolFeatures = [
   ["split at selected page boundaries", "if(mode==='selected')"],
   ["independent PDF crop edges", "['Top edge to crop (points)','number','cropTop'"],
   ["signature image upload", "document.getElementById('signatureImage')"],
-  ["PDF output target-KB control", "targetKB','500"]
+  ["PDF output target-KB control", "targetKB','500"],
+  ["large colorful file picker", ".file-picker-button{display:inline-flex!important;align-items:center;justify-content:center;min-width:min(260px,85%)!important;min-height:60px!important"],
+  ["mobile cloud-provider picker guidance", "choose Google Drive, Dropbox or another connected storage app"],
+  ["tool-specific information section", "q24-tool-information"],
+  ["tool-specific feature lists", "const toolFeatures={"],
+  ["tool-specific FAQs", "const faqByTool={"],
+  ["rating and feedback controls", "q24-rating-stars"],
+  ["report a problem link", "Report a problem with this tool"]
 ];
 for (const [feature, marker] of requiredToolFeatures) {
   if (!toolRuntime.includes(marker)) errors.push("Missing tool feature: " + feature);
 }
+
+const registeredToolIds = [...toolRuntime.matchAll(/^\['([^']+)'/gm)].map(match => match[1]);
+const featureMap = toolRuntime.slice(toolRuntime.indexOf("const toolFeatures={"), toolRuntime.indexOf("const featureItems="));
+const faqMap = toolRuntime.slice(toolRuntime.indexOf("const faqByTool={"), toolRuntime.indexOf("const qa="));
+const featureIds = [...featureMap.matchAll(/^\s*'?([a-z][a-z0-9-]*)'?:\[/gm)].map(match => match[1]);
+const faqIds = [...faqMap.matchAll(/^\s*'?([a-z][a-z0-9-]*)'?:\[/gm)].map(match => match[1]);
+for (const id of registeredToolIds) {
+  if (!featureIds.includes(id)) errors.push("Missing tool-specific feature list for " + id);
+  if (!faqIds.includes(id)) errors.push("Missing tool-specific FAQ for " + id);
+  const route = toolRuntime.match(new RegExp('"' + id + '"\\s*:\\s*"([^"]+)"'));
+  if (!route) errors.push("Missing dedicated tool route for " + id);
+  else if (!fs.existsSync(path.join(root, route[1] + ".html"))) errors.push("Missing tool page file for " + id + ": " + route[1] + ".html");
+}
+if (registeredToolIds.length !== 41) errors.push("Expected 41 registered tools; found " + registeredToolIds.length);
+
+function catalogueIds(source, label) {
+  const start = source.indexOf("const tools=[");
+  const end = source.indexOf("const allTools=", start);
+  if (start < 0 || end < 0) {
+    errors.push("Could not read " + label + " tool catalogue.");
+    return [];
+  }
+  return [...source.slice(start, end).matchAll(/^\['([^']+)'/gm)].map(match => match[1]);
+}
+const allToolsRuntime = fs.readFileSync(path.join(root, "all-tools.html"), "utf8");
+for (const [label, source] of [["homepage", homeRuntime], ["All Tools page", allToolsRuntime]]) {
+  const ids = catalogueIds(source, label);
+  if (ids.length !== registeredToolIds.length || registeredToolIds.some(id => !ids.includes(id)) || ids.some(id => !registeredToolIds.includes(id))) {
+    errors.push(label + " catalogue does not exactly match the active runtime tool list.");
+  }
+  if (ids.includes("form") || ids.includes("rotateone")) errors.push(label + " still advertises retired tools.");
+  if (!source.includes("function toolPageUrl(id){return toolPagePaths[id] ? '/'+toolPagePaths[id]+'.html'")) {
+    errors.push(label + " cards do not link to dedicated, indexable tool landing pages.");
+  }
+}
+const sitemapText = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+for (const id of registeredToolIds) {
+  const route = toolRuntime.match(new RegExp('"' + id + '"\\\\s*:\\\\s*"([^"]+)"'));
+  if (route && !sitemapText.includes("https://quicktools24.in/" + route[1] + ".html")) {
+    errors.push("Active tool route missing from sitemap: " + id);
+  }
+}
+const mergeBranch = toolRuntime.indexOf("if(id==='merge'){", toolRuntime.indexOf("async function runTool"));
+const pdfLoader = toolRuntime.indexOf("doc=await loadPdf(files[0]);count=doc.getPageCount();", mergeBranch);
+if (mergeBranch < 0 || pdfLoader < 0 || pdfLoader < mergeBranch) errors.push("Merge regression: image inputs must be handled before loading the first file as PDF.");
+if (!toolRuntime.includes("if(item.isImage){const prepared=await q24PrepareImageForPdf")) errors.push("Merge regression: mixed PDF/image page processing is missing.");
 
 
 for (const file of htmlFiles) {
