@@ -106,7 +106,7 @@ for (const sitemapUrl of sitemapUrls) {
     continue;
   }
   const targetHtml = fs.readFileSync(target, "utf8");
-  if (/<meta\s+name=["']robots["']\\s+content=["'][^"']*noindex/i.test(targetHtml)) {
+  if (/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(targetHtml)) {
     errors.push("Noindex page must not be listed in sitemap: " + sitemapUrl);
   }
 }
