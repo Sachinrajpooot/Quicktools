@@ -60,6 +60,24 @@ for (const [feature, marker] of requiredToolFeatures) {
   if (!toolRuntime.includes(marker)) errors.push("Missing tool feature: " + feature);
 }
 
+const registeredToolIds = [...toolRuntime.matchAll(/^\\['([^']+)'/gm)].map(match => match[1]);
+const featureMap = toolRuntime.slice(toolRuntime.indexOf("const toolFeatures={"), toolRuntime.indexOf("const featureItems="));
+const faqMap = toolRuntime.slice(toolRuntime.indexOf("const faqByTool={"), toolRuntime.indexOf("const qa="));
+const featureIds = [...featureMap.matchAll(/^\\s*'?([a-z][a-z0-9-]*)'?:\\[/gm)].map(match => match[1]);
+const faqIds = [...faqMap.matchAll(/^\\s*'?([a-z][a-z0-9-]*)'?:\\[/gm)].map(match => match[1]);
+for (const id of registeredToolIds) {
+  if (!featureIds.includes(id)) errors.push("Missing tool-specific feature list for " + id);
+  if (!faqIds.includes(id)) errors.push("Missing tool-specific FAQ for " + id);
+  const route = toolRuntime.match(new RegExp('"' + id + '"\\s*:\\s*"([^"]+)"'));
+  if (!route) errors.push("Missing dedicated tool route for " + id);
+  else if (!fs.existsSync(path.join(root, route[1] + ".html"))) errors.push("Missing tool page file for " + id + ": " + route[1] + ".html");
+}
+if (registeredToolIds.length !== 41) errors.push("Expected 41 registered tools; found " + registeredToolIds.length);
+const mergeBranch = toolRuntime.indexOf("if(id==='merge'){", toolRuntime.indexOf("async function runTool"));
+const pdfLoader = toolRuntime.indexOf("doc=await loadPdf(files[0]);count=doc.getPageCount();", mergeBranch);
+if (mergeBranch < 0 || pdfLoader < 0 || pdfLoader < mergeBranch) errors.push("Merge regression: image inputs must be handled before loading the first file as PDF.");
+if (!toolRuntime.includes("if(item.isImage){const prepared=await q24PrepareImageForPdf")) errors.push("Merge regression: mixed PDF/image page processing is missing.");
+
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
