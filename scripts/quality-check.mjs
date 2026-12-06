@@ -31,6 +31,21 @@ function hasId(html, id) {
 }
 
 checkJs(fs.readFileSync(path.join(root, "worker/index.js"), "utf8"), "worker/index.js");
+checkJs(fs.readFileSync(path.join(root, "cloud-storage.js"), "utf8"), "cloud-storage.js");
+checkJs(fs.readFileSync(path.join(root, "cloud-storage-config.js"), "utf8"), "cloud-storage-config.js");
+const cloudRuntime = fs.readFileSync(path.join(root, "cloud-storage.js"), "utf8");
+const cloudConfig = fs.readFileSync(path.join(root, "cloud-storage-config.js"), "utf8");
+for (const [feature, marker] of [
+  ["Google Drive Picker OAuth flow", "google.accounts.oauth2.initTokenClient"],
+  ["narrow Google Drive file scope", "https://www.googleapis.com/auth/drive.file"],
+  ["Google Drive selected file download", "www.googleapis.com/drive/v3/files/"],
+  ["Dropbox Chooser direct download", "linkType: \"direct\""],
+  ["cloud buttons hidden until configured", "button.hidden = !configured(key)"],
+  ["cloud files passed into the active tool", "input.dispatchEvent(new Event(\"change\""]
+]) if (!cloudRuntime.includes(marker)) errors.push("Missing cloud integration feature: " + feature);
+if (!cloudConfig.includes('appId: ""') || !cloudConfig.includes('clientId: ""') || !cloudConfig.includes('apiKey: ""') || !cloudConfig.includes('appKey: ""')) {
+  errors.push("Cloud provider config must use explicit empty public-key placeholders until app credentials are configured.");
+}
 
 const toolRuntime = fs.readFileSync(path.join(root, "tool.html"), "utf8");
 const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
