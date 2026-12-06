@@ -2127,6 +2127,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
  let lastSelection=[],lastInput=null;
  document.addEventListener('change',event=>{
   const input=event.target;if(!input||input.id!=='files'||!input.files)return;
+  restoreProviderRow(input);
   if(lastInput!==input){lastInput=input;lastSelection=[];}
   const current=[...input.files],now=current.map(signature);
   const added=current.find(file=>!lastSelection.includes(signature(file)));
