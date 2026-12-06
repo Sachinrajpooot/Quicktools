@@ -2288,6 +2288,119 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
 #modal.toolpage-modal .q24-selected-visual .q24-selected-actions,
 #modal.toolpage-modal .q24-merge-file-grid .q24-file-actions{z-index:2!important}
 
+
+/* Clear, colour-coded guide hierarchy beneath the file picker on every tool. */
+#modal.toolpage-modal #toolSeoContent{
+ color:#334155!important;
+ background:#f8fafc!important;
+ border:1px solid #e2e8f0!important;
+ border-radius:14px!important;
+ padding:18px 20px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoHeading{
+ display:block!important;
+ width:100%!important;
+ margin:0 auto 9px!important;
+ padding:0 0 9px!important;
+ text-align:center!important;
+ color:#1d4ed8!important;
+ font-size:clamp(19px,2.4vw,25px)!important;
+ font-weight:800!important;
+ line-height:1.3!important;
+ border-bottom:2px solid #bfdbfe!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoIntro{
+ max-width:900px!important;
+ margin:0 auto 15px!important;
+ text-align:center!important;
+ color:#475569!important;
+ font-size:14px!important;
+ line-height:1.7!important;
+}
+#modal.toolpage-modal #toolSeoContent h3{
+ width:fit-content!important;
+ max-width:100%!important;
+ margin:16px auto 9px!important;
+ padding:6px 16px!important;
+ text-align:center!important;
+ color:#0f766e!important;
+ background:#ccfbf1!important;
+ border:1px solid #99f6e4!important;
+ border-radius:999px!important;
+ font-size:15px!important;
+ font-weight:800!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps{
+ max-width:850px!important;
+ margin:0 auto!important;
+ padding:0!important;
+ list-style:none!important;
+ counter-reset:q24-guide-step!important;
+ display:grid!important;
+ gap:8px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li{
+ counter-increment:q24-guide-step!important;
+ position:relative!important;
+ margin:0!important;
+ padding:10px 13px 10px 45px!important;
+ text-align:left!important;
+ color:#334155!important;
+ background:#fff!important;
+ border:1px solid #dbeafe!important;
+ border-left:4px solid #3b82f6!important;
+ border-radius:9px!important;
+ line-height:1.55!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li:before{
+ content:counter(q24-guide-step)!important;
+ position:absolute!important;
+ left:12px!important;
+ top:9px!important;
+ display:grid!important;
+ place-items:center!important;
+ width:23px!important;
+ height:23px!important;
+ border-radius:50%!important;
+ background:#dbeafe!important;
+ color:#1d4ed8!important;
+ font-size:12px!important;
+ font-weight:800!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq{
+ max-width:900px!important;
+ margin:0 auto!important;
+ display:grid!important;
+ gap:9px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq>div{
+ padding:11px 14px!important;
+ background:#fff!important;
+ border:1px solid #e2e8f0!important;
+ border-left:4px solid #14b8a6!important;
+ border-radius:9px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq h4{
+ color:#0f766e!important;
+ font-weight:800!important;
+ line-height:1.45!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq p{
+ margin-top:4px!important;
+ color:#475569!important;
+ line-height:1.6!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoRelated>h3{
+ color:#6d28d9!important;
+ background:#ede9fe!important;
+ border-color:#ddd6fe!important;
+}
+@media(max-width:640px){
+ #modal.toolpage-modal #toolSeoContent{padding:14px 11px!important}
+ #modal.toolpage-modal #toolSeoContent #toolSeoIntro{font-size:13px!important}
+ #modal.toolpage-modal #toolSeoContent #toolSeoSteps li{padding:9px 10px 9px 40px!important}
+}
+
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
