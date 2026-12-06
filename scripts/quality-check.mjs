@@ -49,9 +49,9 @@ const cloudValues = {
   apiKey: cloudConfig.match(/apiKey:\s*"([^"]*)"/)?.[1] || "",
   appKey: cloudConfig.match(/appKey:\s*"([^"]*)"/)?.[1] || ""
 };
-if (!/^\\d+$/.test(cloudValues.appId)) errors.push("Google Picker App ID must be a numeric project number.");
-if (!/^[0-9]+-[a-z0-9-]+\\.apps\\.googleusercontent\\.com$/.test(cloudValues.clientId)) errors.push("Google OAuth Web Client ID is missing or malformed.");
-if (!/^AIza[\\w-]{20,}$/.test(cloudValues.apiKey)) errors.push("Google browser API key is missing or malformed.");
+if (!/^\d+$/.test(cloudValues.appId)) errors.push("Google Picker App ID must be a numeric project number.");
+if (!/^[0-9]+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(cloudValues.clientId)) errors.push("Google OAuth Web Client ID is missing or malformed.");
+if (!/^AIza[\w-]{20,}$/.test(cloudValues.apiKey)) errors.push("Google browser API key is missing or malformed.");
 if (!/^[a-z0-9]{10,}$/.test(cloudValues.appKey)) errors.push("Dropbox Chooser App Key is missing or malformed.");
 if (/clientSecret|appSecret|refreshToken|accessToken/i.test(cloudConfig)) errors.push("Cloud browser config must not contain OAuth or Dropbox secrets/tokens.");
 
