@@ -2187,9 +2187,6 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
 })();
 </script>
 
-</body>
-</html>
-
 <style id="q24-pdf24-merge-header-layout">
 /* PDF24-inspired header and concise Merge PDF introduction */
 #modal.toolpage-modal .toolpage-main>.tool-brandbar.q24-tool-site-header{display:flex!important}
@@ -2228,3 +2225,7 @@ body.q24-tool-dark #modal.toolpage-modal .q24-tool-theme,body.q24-tool-dark #mod
 @media(max-width:640px){#modal.toolpage-modal .toolpage-main>.tool-brandbar{margin-bottom:20px!important;padding:8px 0!important}#modal.toolpage-modal .q24-tool-center-logo{width:40px!important;height:40px!important}#modal.toolpage-modal .q24-tool-center-logo img{width:38px!important;height:38px!important}#modal.toolpage-modal .q24-tool-theme,#modal.toolpage-modal .q24-tool-menu-button{width:36px!important;height:36px!important}#modal.toolpage-modal .q24-tool-benefits{gap:8px 13px!important}#modal.toolpage-modal .q24-tool-benefits span{font-size:12px!important}#modal.toolpage-modal .q24-picker-providers{gap:12px!important}}
 </style>
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
+</body>
+</html>
+
+
