@@ -256,6 +256,29 @@ for (const [brand, marker] of [
 if (!toolRuntime.includes("#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-add-files{display:none!important;}")) {
   errors.push("The Add files control must stay hidden until the selected-file workspace is shown.");
 }
+const filePreviewStart = toolRuntime.indexOf("function setupToolFilePreview");
+const filePreviewRuntime = toolRuntime.slice(filePreviewStart, filePreviewStart + 16000);
+if (!filePreviewRuntime.includes("let pdfCanvas=null;") || !filePreviewRuntime.includes("pdfCanvas.width=Math.ceil(vp.width)")) {
+  errors.push("PDF first-page previews must keep the canvas reference in scope after asynchronous loading.");
+}
+if (!filePreviewRuntime.includes("renderSelection().catch(error=>") || !filePreviewRuntime.includes("File selected, but its preview could not be loaded.")) {
+  errors.push("File selection must recover visibly if thumbnail generation fails.");
+}
+if (!filePreviewRuntime.includes("pickerLabel?.classList.add('q24-picker-has-selection')")) {
+  errors.push("The picker must only hide after the selected-file workspace is mounted.");
+}
+if (!filePreviewRuntime.includes("let filePreviewRun=0;")) {
+  errors.push("Merge preview must have an initialized per-tool render token.");
+}
+if (!filePreviewRuntime.includes("await Promise.all(previewTasks.map(task=>task()))")) {
+  errors.push("Selected PDF first-page previews must render concurrently instead of blocking later file cards.");
+}
+if (!filePreviewRuntime.includes("img.loading='eager'") || !filePreviewRuntime.includes("img.decoding='async'")) {
+  errors.push("Selected image previews must be requested immediately.");
+}
+if (!filePreviewRuntime.includes("All selected-file cards and image previews are mounted before any PDF is parsed.")) {
+  errors.push("All selected-file cards must mount before asynchronous PDF preview rendering begins.");
+}
 const workerRuntime = fs.readFileSync(path.join(root, "worker/index.js"), "utf8");
 for (const [feature, marker] of [
   ["rating submission endpoint", 'path==="/api/rating"'],

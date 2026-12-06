@@ -819,6 +819,7 @@ function setupToolActionButton(id){
 }
 function setupToolFilePreview(id){
  const fileInput=document.getElementById('files');if(!fileInput)return;
+ let filePreviewRun=0;
  const pickerLabel=fileInput.closest('.tool-field-label');const pickerContainer=pickerLabel?.parentElement||fileInput.parentElement;
  const selectionHost=document.createElement('div');selectionHost.id='q24SelectedFiles';selectionHost.className='q24-selected-files';selectionHost.setAttribute('aria-live','polite');pickerContainer.appendChild(selectionHost);
  const host=document.createElement('div');host.id='filePreviewArea';host.className='mt-3 q-file-preview-area';host.setAttribute('aria-live','polite');pickerContainer.appendChild(host);
@@ -832,26 +833,46 @@ function setupToolFilePreview(id){
     else selectionFiles=incoming;
    }
    const run=++selectionRun;previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];selectionHost.replaceChildren();
-   pickerLabel?.classList.toggle('q24-picker-has-selection',selectionFiles.length>0);
-   if(!selectionFiles.length)return;
+   if(!selectionFiles.length){pickerLabel?.classList.remove('q24-picker-has-selection');return;}
    const toolbar=document.createElement('div');toolbar.className='q24-selection-toolbar';
-   const count=document.createElement('span');count.className='q24-selection-count';count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · counting pages…';
+   const count=document.createElement('span');count.className='q24-selection-count';count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · preparing previews…';
    const sort=document.createElement('button');sort.type='button';sort.className='q24-selection-sort';sort.textContent='A–Z';sort.title='Sort files A to Z';
    sort.onclick=()=>{const sorted=[...selectionFiles].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));const dt=new DataTransfer();sorted.forEach(file=>dt.items.add(file));fileInput.files=dt.files;selectionSync=true;fileInput.dispatchEvent(new Event('change',{bubbles:true}));};
    const sortDesc=document.createElement('button');sortDesc.type='button';sortDesc.className='q24-selection-sort-desc';sortDesc.textContent='Z–A';sortDesc.title='Sort files Z to A';
    sortDesc.onclick=()=>{const sorted=[...selectionFiles].sort((a,b)=>b.name.localeCompare(a.name,undefined,{numeric:true,sensitivity:'base'}));const dt=new DataTransfer();sorted.forEach(file=>dt.items.add(file));fileInput.files=dt.files;selectionSync=true;fileInput.dispatchEvent(new Event('change',{bubbles:true}));};
-   
    const view=document.createElement('button');view.type='button';view.className='q24-selection-view';view.textContent='☷';view.title='Toggle list view';view.setAttribute('aria-label','Toggle list view');view.onclick=()=>{grid.classList.toggle('q24-selected-list-view');view.textContent=grid.classList.contains('q24-selected-list-view')?'▦':'☷'};
    toolbar.append(count,sort,sortDesc,view);selectionHost.appendChild(toolbar);
    const grid=document.createElement('div');grid.className='q24-selected-grid';selectionHost.appendChild(grid);
-   let totalPages=0,finished=0;
-   count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · loading page count…';
+   let totalPages=0;const previewTasks=[];
    for(const file of selectionFiles){
     const card=document.createElement('article');card.className='q24-selected-card';card.dataset.q24FileIndex=String(selectionFiles.indexOf(file));
     const visual=document.createElement('div');visual.className='q24-selected-visual';
-    const isImage=file.type.startsWith('image/');
-    if(isImage){const img=document.createElement('img');const url=URL.createObjectURL(file);previewUrls.push(url);img.src=url;img.alt='Preview of '+file.name;visual.appendChild(img);totalPages+=1;}
-    else{const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','PDF first-page preview');visual.appendChild(canvas);}
+    const isImage=file.type.startsWith('image/')||/\.(?:jpe?g|png|webp|gif|bmp|avif|heic)$/i.test(file.name);
+    const isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
+    let pdfCanvas=null;
+    if(isImage){
+     const img=document.createElement('img');const url=URL.createObjectURL(file);previewUrls.push(url);img.src=url;img.alt='Preview of '+file.name;img.loading='eager';img.decoding='async';
+     img.onerror=()=>{const fallback=document.createElement('span');fallback.className='q24-selected-filetype';fallback.textContent='IMAGE';img.replaceWith(fallback)};
+     visual.appendChild(img);totalPages+=1;
+    }else if(isPdf){
+     const loading=document.createElement('span');loading.className='q24-preview-loading';loading.textContent='Preparing PDF preview…';visual.appendChild(loading);
+     pdfCanvas=document.createElement('canvas');pdfCanvas.setAttribute('aria-label','PDF first-page preview');
+     previewTasks.push(async()=>{
+      try{
+       const pdf=await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;
+       if(run!==selectionRun)return;
+       totalPages+=pdf.numPages;
+       const page=await pdf.getPage(1),base=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(1,170/base.width,205/base.height)});
+       pdfCanvas.width=Math.ceil(vp.width);pdfCanvas.height=Math.ceil(vp.height);
+       await page.render({canvasContext:pdfCanvas.getContext('2d'),viewport:vp}).promise;
+       if(run===selectionRun)loading.replaceWith(pdfCanvas);
+      }catch(error){
+       if(run===selectionRun){const fallback=document.createElement('span');fallback.className='q24-selected-filetype';fallback.textContent='PDF';fallback.title='PDF preview unavailable';loading.replaceWith(fallback);}
+      }
+     });
+    }else{
+     const fallback=document.createElement('span');fallback.className='q24-selected-filetype';fallback.textContent=(file.name.split('.').pop()||'FILE').slice(0,5).toUpperCase();visual.appendChild(fallback);totalPages+=1;
+    }
     const actions=document.createElement('div');actions.className='q24-selected-actions';
     const zoom=document.createElement('button');zoom.type='button';zoom.className='q24-preview-action q24-preview-zoom';zoom.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5M10.5 7.5v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';zoom.title='Open preview and page tools';zoom.setAttribute('aria-label','Open preview and page tools for '+file.name);
     zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.className='q24-lightbox-close';close.textContent='×';close.setAttribute('aria-label','Close preview');close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=isImage?document.createElement('img'):document.createElement('iframe');preview.src=url;if(isImage)preview.alt=file.name;else preview.title=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay);};
@@ -860,15 +881,22 @@ function setupToolFilePreview(id){
     actions.append(zoom,remove);visual.appendChild(actions);
     const name=document.createElement('div');name.className='q24-selected-name';name.textContent=file.name;
     card.append(visual,name);grid.appendChild(card);
-    if(!isImage){
-     try{const pdf=await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;if(run!==selectionRun)return;totalPages+=pdf.numPages;const page=await pdf.getPage(1),base=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(1,170/base.width,205/base.height)});canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;}
-     catch(error){const fallback=document.createElement('span');fallback.className='q24-selected-filetype';fallback.textContent='PDF';canvas.replaceWith(fallback);}
-    }
-    finished++;if(run===selectionRun)count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · '+(totalPages+(selectionFiles.length-finished))+' pages';
    }
+   // All selected-file cards and image previews are mounted before any PDF is parsed.
+   pickerLabel?.classList.add('q24-picker-has-selection');
+   count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · previews loading…';
+   await Promise.all(previewTasks.map(task=>task()));
    if(run===selectionRun)count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · '+totalPages+' page'+(totalPages===1?'':'s');
   };
-  fileInput.addEventListener('change',renderSelection);
+  fileInput.addEventListener('change',()=>{
+   renderSelection().catch(error=>{
+    selectionHost.replaceChildren();pickerLabel?.classList.remove('q24-picker-has-selection');
+    const fallback=document.createElement('p');fallback.className='q24-preview-error';
+    fallback.textContent='File selected, but its preview could not be loaded. You can still try processing the file.';
+    selectionHost.appendChild(fallback);
+    const status=document.getElementById('status');if(status)status.textContent='Preview warning: '+(error?.message||'The selected file could not be previewed.');
+   });
+  });
  }
  if(id==='merge'){
   fileInput.addEventListener('change',async()=>{
@@ -883,6 +911,7 @@ function setupToolFilePreview(id){
    const zaButton=document.createElement('button');zaButton.type='button';zaButton.textContent='Z–A';
    const addButton=document.createElement('button');addButton.type='button';addButton.textContent='+ Add files';addButton.onclick=()=>fileInput.click();
    toolbar.append(fileCount,viewButton,azButton,zaButton,addButton);host.appendChild(toolbar);
+   pickerLabel?.classList.add('q24-picker-has-selection');
    const list=document.createElement('div');list.className='q24-merge-file-grid';host.appendChild(list);
    viewButton.onclick=()=>{const compact=list.classList.toggle('q24-merge-list-view');viewButton.textContent=compact?'▦ Grid':'☷ List'};
    const sortFiles=direction=>{const rows=[...list.children].sort((a,b)=>sourceFiles[Number(a.dataset.i)].name.localeCompare(sourceFiles[Number(b.dataset.i)].name,undefined,{numeric:true,sensitivity:'base'})*direction);rows.forEach(row=>list.appendChild(row));sync()};
@@ -903,7 +932,7 @@ function setupToolFilePreview(id){
     none.onclick=()=>{window.q24MergePages.forEach(item=>item.include=false);syncSelection()};
     for(const file of orderedFiles()){
      if(run!==filePreviewRun||pageRun!==pageRenderToken)return;
-     const isImage=file.type.startsWith('image/');const pdf=isImage?null:await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;
+     const isImage=file.type.startsWith('image/')||/\.(?:jpe?g|png|webp|gif|bmp|avif|heic)$/i.test(file.name);const pdf=isImage?null:await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;
      const pageCount=pdf?pdf.numPages:1;
      for(let n=1;n<=pageCount;n++){
       if(run!==filePreviewRun||pageRun!==pageRenderToken)return;
@@ -929,11 +958,11 @@ function setupToolFilePreview(id){
     const row=document.createElement('div');row.className='q-sort-file';row.draggable=true;row.dataset.i=i;
     const grip=document.createElement('span');grip.textContent='☷';
     const thumb=document.createElement('canvas');thumb.width=92;thumb.height=118;thumb.style.cssText='width:58px;height:76px;object-fit:contain;background:#f1f5f9;border-radius:7px';row.appendChild(thumb);
-    if(file.type.startsWith('image/')){createImageBitmap(file).then(bitmap=>{const scale=Math.min(.22,92/bitmap.width,118/bitmap.height);thumb.width=Math.max(1,Math.ceil(bitmap.width*scale));thumb.height=Math.max(1,Math.ceil(bitmap.height*scale));thumb.getContext('2d').drawImage(bitmap,0,0,thumb.width,thumb.height);bitmap.close?.()}).catch(()=>{thumb.replaceWith(el('span',{class:'q-file-type'},'IMG'))})}else{file.arrayBuffer().then(buf=>pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(buf)}).promise).then(async pdf=>{const pg=await pdf.getPage(1),base=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(.22,92/base.width,118/base.height)});thumb.width=Math.ceil(vp.width);thumb.height=Math.ceil(vp.height);await pg.render({canvasContext:thumb.getContext('2d'),viewport:vp}).promise}).catch(()=>{thumb.replaceWith(el('span',{class:'q-file-type'},'PDF'))})}
+    if(file.type.startsWith('image/')||/\.(?:jpe?g|png|webp|gif|bmp|avif|heic)$/i.test(file.name)){createImageBitmap(file).then(bitmap=>{const scale=Math.min(.22,92/bitmap.width,118/bitmap.height);thumb.width=Math.max(1,Math.ceil(bitmap.width*scale));thumb.height=Math.max(1,Math.ceil(bitmap.height*scale));thumb.getContext('2d').drawImage(bitmap,0,0,thumb.width,thumb.height);bitmap.close?.()}).catch(()=>{thumb.replaceWith(el('span',{class:'q-file-type'},'IMG'))})}else{file.arrayBuffer().then(buf=>pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(buf)}).promise).then(async pdf=>{const pg=await pdf.getPage(1),base=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(.22,92/base.width,118/base.height)});thumb.width=Math.ceil(vp.width);thumb.height=Math.ceil(vp.height);await pg.render({canvasContext:thumb.getContext('2d'),viewport:vp}).promise}).catch(()=>{thumb.replaceWith(el('span',{class:'q-file-type'},'PDF'))})}
     const name=document.createElement('span');name.className='q-sort-name';name.textContent=file.name;
     const actions=document.createElement('div');actions.className='q24-file-actions';
     const zoom=document.createElement('button');zoom.type='button';zoom.className='q24-preview-zoom';zoom.textContent='⌕';zoom.title='Zoom file and open editor';zoom.setAttribute('aria-label','Zoom and edit '+file.name);
-    zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.textContent='×';close.className='q24-lightbox-close';close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=file.type.startsWith('image/')?document.createElement('img'):document.createElement('iframe');preview.src=url;preview.alt=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay)};
+    zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.textContent='×';close.className='q24-lightbox-close';close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=(file.type.startsWith('image/')||/\.(?:jpe?g|png|webp|gif|bmp|avif|heic)$/i.test(file.name))?document.createElement('img'):document.createElement('iframe');preview.src=url;preview.alt=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay)};
     const remove=document.createElement('button');remove.type='button';remove.textContent='⌫';remove.title='Remove file';remove.setAttribute('aria-label','Remove '+file.name);
     remove.onclick=()=>{row.remove();refresh()};
     const up=document.createElement('button');up.type='button';up.textContent='↑';up.title='Move up';const down=document.createElement('button');down.type='button';down.textContent='↓';down.title='Move down';
@@ -1555,7 +1584,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
 #modal.toolpage-modal .q24-selected-visual{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:205px;overflow:hidden;border:1px solid #e1e6e1;border-radius:8px;background:#f5f6f3}
 #modal.toolpage-modal .q24-selected-visual>img{width:100%;height:100%;object-fit:contain;background:#f5f6f3}
 #modal.toolpage-modal .q24-selected-visual>canvas{display:block;max-width:100%;max-height:100%;object-fit:contain;background:#fff}
-#modal.toolpage-modal .q24-selected-filetype{font-size:32px;font-weight:900;color:#bd5b43}
+.q24-preview-loading{display:grid;place-items:center;min-width:100px;min-height:90px;padding:12px;text-align:center;color:#64756a;font-size:12px;font-weight:750;background:linear-gradient(110deg,#eef3ef 25%,#f8faf8 38%,#eef3ef 60%);background-size:200% 100%;animation:q24-preview-shimmer 1.2s ease-in-out infinite}@keyframes q24-preview-shimmer{to{background-position-x:-200%}}\n#modal.toolpage-modal .q24-selected-filetype{font-size:32px;font-weight:900;color:#bd5b43}
 #modal.toolpage-modal .q24-selected-actions{position:absolute;top:7px;right:7px;display:flex;gap:5px}
 #modal.toolpage-modal .q24-selected-actions button{display:grid;place-items:center;width:31px;height:31px;border:0;border-radius:7px;background:#fff;color:#34443c;font-size:19px;box-shadow:0 2px 8px #0002}
 #modal.toolpage-modal .q24-selected-actions button:last-child{color:#c44837}
@@ -1714,7 +1743,8 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   const modal=document.getElementById('modal');
   const row=modal?.querySelector('.q24-picker-providers');
   const label=input?.closest('#filePickerTop')?.querySelector('.tool-field-label');
-  if(label)label.classList.toggle('q24-picker-has-selection',!!input?.files?.length);
+  // Preview handlers decide when it is safe to hide the picker. Do not hide it
+  // in this capture-phase listener before the preview workspace is ready.
   if(!row)return;
   if(label&&!label.contains(row))label.appendChild(row);
   row.dataset.q24Moved='';
