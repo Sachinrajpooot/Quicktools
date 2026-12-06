@@ -2190,10 +2190,37 @@ body.q24-tool-dark #modal.toolpage-modal .q24-picker-providers .q24-cloud-button
 body.q24-tool-dark #modal.toolpage-modal .q24-picker-providers .q24-add-files{
  background:transparent!important;
 }
+
+/* Centre the four benefit labels as one compact row with equal side spacing. */
+#modal.toolpage-modal .tool-page-intro .q24-tool-benefits{
+ width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+ justify-content:center!important;justify-items:center!important;
+ margin-left:auto!important;margin-right:auto!important;
+ padding-left:8px!important;padding-right:8px!important;
+}
+/* Pale-blue outer upload frame; preserve the existing Choose File button colour. */
+#modal.toolpage-modal #filePickerTop .tool-field-label{
+ background:#eef6ff!important;border-color:#d8e8f8!important;
+}
+/* Keep Drive, Dropbox and Add Files controls transparent and aligned right. */
+#modal.toolpage-modal #filePickerTop .q24-picker-providers{
+ display:flex!important;width:100%!important;justify-content:flex-end!important;
+ margin-left:auto!important;margin-right:0!important;padding:0!important;
+ align-self:stretch!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-cloud-button,
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-add-files{
+ background:transparent!important;background-color:transparent!important;
+ border-color:transparent!important;box-shadow:none!important;
+}
+body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-cloud-button,
+body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-add-files{
+ background:transparent!important;background-color:transparent!important;
+ border-color:transparent!important;box-shadow:none!important;
+}
+
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
 </body>
 </html>
-
-
