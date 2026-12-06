@@ -1420,5 +1420,90 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
 .q24-merge-settings{margin-top:12px;border:1px solid #dbe3ef;border-radius:12px;background:#fff}.q24-merge-settings summary{padding:12px 14px;font-size:14px;font-weight:750;cursor:pointer;list-style:none}.q24-merge-settings summary::-webkit-details-marker{display:none}.q24-merge-settings-body{padding:0 14px 14px}.q24-merge-settings-body label{display:block;font-size:13px;font-weight:650}.q24-merge-settings-body input{display:block;width:100%;max-width:420px;margin-top:6px;padding:10px;border:1px solid #cbd5e1;border-radius:8px}.q24-merge-toolbar button{min-height:38px}.q24-merge-toolbar button span{font-weight:900}
 
 </style>
+
+<style id="q24-direct-fullscreen-workspace">
+/* Tool links open this existing workspace directly; no landing page, iframe, or modal card. */
+#modal.toolpage-modal{
+ position:fixed!important;inset:0!important;z-index:1000!important;
+ display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
+ width:100%!important;height:100dvh!important;max-width:none!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:#f7f8fc!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+#modal.toolpage-modal>.toolpage-shell{
+ display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+ min-height:100dvh!important;height:auto!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:#f7f8fc!important;
+ box-shadow:none!important;overflow:visible!important;
+}
+#modal.toolpage-modal .toolpage-sidebar{display:none!important}
+#modal.toolpage-modal .toolpage-main{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;max-width:1120px!important;min-height:100dvh!important;
+ margin:0 auto!important;padding:clamp(12px,2.5vw,30px)!important;
+ box-sizing:border-box!important;background:transparent!important;
+}
+#modal.toolpage-modal .toolpage-main>.tool-brandbar,
+#modal.toolpage-modal .toolpage-main>.tool-page-intro,
+#modal.toolpage-modal .toolpage-main>#filePickerTop,
+#modal.toolpage-modal .toolpage-main>.tool-workspace{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;
+}
+#modal.toolpage-modal .toolpage-main>.tool-workspace{
+ flex:1 0 auto!important;margin-bottom:24px!important;
+ border:1px solid #e5e7eb!important;border-radius:12px!important;
+ box-shadow:none!important;background:#fff!important;
+}
+#modal.toolpage-modal .tool-workspace-inner{padding:clamp(14px,2.5vw,28px)!important}
+#modal.toolpage-modal .toolpage-main>.tool-brandbar{margin-bottom:14px!important}
+#modal.toolpage-modal .tool-brand-home{display:inline-flex!important}
+@media(max-width:700px){
+ #modal.toolpage-modal .toolpage-main{padding:10px!important}
+ #modal.toolpage-modal .toolpage-main>.tool-workspace{border-radius:10px!important}
+ #modal.toolpage-modal .tool-workspace-inner{padding:12px!important}
+}
+</style>
+<style id="q24-pdf24-tool-header-final">
+/* Tool top bar and workspace header: logo/name in a compact, clean header */
+#modal.toolpage-modal{background:#f3f5f7!important}
+#modal.toolpage-modal .toolpage-main{max-width:1180px!important;padding:18px clamp(14px,3vw,32px)!important}
+#modal.toolpage-modal .tool-brandbar{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;
+ width:100%!important;min-height:62px!important;margin:0 0 18px!important;padding:10px 14px!important;
+ border:1px solid #e0e4e8!important;border-radius:8px!important;background:#fff!important;
+ box-shadow:0 1px 2px #17203308!important;box-sizing:border-box!important
+}
+#modal.toolpage-modal .tool-brand{display:flex!important;align-items:center!important;gap:10px!important;text-decoration:none!important}
+#modal.toolpage-modal .tool-brand img{width:42px!important;height:42px!important;object-fit:contain!important}
+#modal.toolpage-modal .tool-brand-name{font-size:21px!important;font-weight:800!important;letter-spacing:-.5px!important;color:#202124!important;line-height:1.1!important}
+#modal.toolpage-modal .tool-brand-name span{color:#e87524!important}
+#modal.toolpage-modal .tool-brand-tag{font-size:10px!important;letter-spacing:.02em!important;color:#69727d!important;margin-top:3px!important}
+#modal.toolpage-modal .tool-brand-home{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 12px!important;border:1px solid #d7dde3!important;border-radius:6px!important;background:#fff!important;color:#374151!important;font-size:12px!important;font-weight:650!important;text-decoration:none!important}
+#modal.toolpage-modal .tool-page-intro{margin:0 0 16px!important;padding:0!important}
+#modal.toolpage-modal .tool-page-intro h2{font-size:24px!important;line-height:1.25!important;font-weight:750!important;color:#202124!important}
+#modal.toolpage-modal .tool-page-intro p{font-size:13px!important;line-height:1.55!important;color:#5f6872!important}
+#modal.toolpage-modal .tool-workspace{border:1px solid #dce1e6!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important}
+#modal.toolpage-modal .tool-workspace-heading{align-items:center!important;gap:12px!important}
+#modal.toolpage-modal .tool-workspace-icon{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:7px!important;background:#fff1e6!important;color:#b45309!important;font-size:23px!important}
+#modal.toolpage-modal #mtitle{font-size:20px!important;font-weight:750!important;color:#202124!important}
+#modal.toolpage-modal #mdesc{font-size:12px!important;color:#66717d!important;line-height:1.5!important}
+#modal.toolpage-modal #run{min-height:48px!important;padding:11px 24px!important;border:0!important;border-radius:6px!important;background:#e87524!important;color:#fff!important;font-size:15px!important;font-weight:750!important;box-shadow:none!important}
+#modal.toolpage-modal #run:hover{background:#d96517!important}
+@media(max-width:700px){
+ #modal.toolpage-modal .toolpage-main{padding:8px!important}
+ #modal.toolpage-modal .tool-brandbar{min-height:54px!important;margin-bottom:12px!important;padding:7px 9px!important;border-radius:6px!important}
+ #modal.toolpage-modal .tool-brand img{width:36px!important;height:36px!important}
+ #modal.toolpage-modal .tool-brand-name{font-size:18px!important}
+ #modal.toolpage-modal .tool-brand-tag{font-size:9px!important}
+ #modal.toolpage-modal .tool-brand-home{min-height:34px!important;padding:6px 9px!important;font-size:11px!important}
+ #modal.toolpage-modal .tool-page-intro{margin-bottom:11px!important}
+ #modal.toolpage-modal .tool-page-intro h2{font-size:20px!important}
+ #modal.toolpage-modal .tool-workspace{border-radius:7px!important}
+ #modal.toolpage-modal .tool-workspace-heading{gap:9px!important}
+ #modal.toolpage-modal .tool-workspace-icon{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:20px!important}
+ #modal.toolpage-modal #mtitle{font-size:18px!important}
+}
+</style>
 </body>
 </html>
