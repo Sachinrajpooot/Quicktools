@@ -328,27 +328,7 @@ body{background:#fff!important;color:#202124!important}#modal.toolpage-modal{bac
 </style>
 <script src="/cloud-storage-config.js"></script>
 <script src="/cloud-storage.js"></script>
-<style id="q24-final-pdf24-tool-layout">
-/* PDF24-like upload-first tool workspace */
-#modal.toolpage-modal .toolpage-sidebar,#modal.toolpage-modal .toolpage-main>.tool-brandbar,#modal.toolpage-modal .tool-brand-home{display:none!important}
-#modal.toolpage-modal .toolpage-main{padding:clamp(12px,2.5vw,28px)!important;background:#fff!important}
-#modal.toolpage-modal .toolpage-main>.tool-page-intro{order:1!important;width:min(100%,920px)!important;margin:0 auto 20px!important;padding:0 10px!important;text-align:center!important}
-#modal.toolpage-modal .toolpage-main>.tool-page-intro h1,#modal.toolpage-modal .toolpage-main>.tool-page-intro h2{font-size:clamp(25px,3.6vw,34px)!important;font-weight:700!important;letter-spacing:-.025em!important;color:#202124!important}
-#modal.toolpage-modal .toolpage-main>.tool-page-intro .tool-workspace-subtitle{color:#5f6368!important;font-size:14px!important}
-#modal.toolpage-modal .toolpage-main>#filePickerTop{order:2!important;width:min(100%,920px)!important;max-width:920px!important;margin:0 auto 22px!important}
-#modal.toolpage-modal #filePickerTop .tool-field-label{display:block!important;width:100%!important;padding:clamp(14px,2.5vw,24px)!important;border:1px solid #e2e5e9!important;border-radius:10px!important;background:#f6f7f8!important;box-shadow:none!important;color:#202124!important;font-size:14px!important;font-weight:650!important;text-align:center!important;box-sizing:border-box!important}
-#modal.toolpage-modal #filePickerTop .file-picker-shell{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:100%!important;min-height:178px!important;margin:12px 0 0!important;padding:22px!important;border:1px dashed #aeb4bc!important;border-radius:8px!important;background:#fff!important;color:#111!important;box-shadow:none!important;font-size:17px!important;font-weight:800!important;letter-spacing:0!important}
-#modal.toolpage-modal #filePickerTop .file-picker-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:min(100%,280px)!important;min-height:58px!important;padding:14px 28px!important;border:1px solid #e56b25!important;border-radius:6px!important;background:#f58220!important;color:#111!important;font-size:18px!important;font-weight:850!important;line-height:1.2!important;text-shadow:none!important;box-shadow:0 2px 4px rgba(0,0,0,.12)!important}
-#modal.toolpage-modal #filePickerTop .file-picker-button:before{content:'↑'!important;display:inline-grid!important;place-items:center!important;width:24px!important;height:24px!important;margin:0 10px 0 0!important;border-radius:50%!important;background:#fff5e9!important;color:#111!important;font-size:18px!important}
-#modal.toolpage-modal #filePickerTop .file-picker-shell:after{content:'or drop files here'!important;color:#555!important;font-size:13px!important;font-weight:500!important}
-#modal.toolpage-modal #filePickerTop .file-picker-drop-hint{display:none!important}
-#modal.toolpage-modal #filePickerTop .file-picker-provider-hint{display:block!important;margin-top:4px!important;color:#555!important;font-size:12px!important;font-weight:500!important}
-#modal.toolpage-modal #filePickerTop .file-picker-name{color:#333!important;font-size:12px!important;font-weight:600!important}
-#modal.toolpage-modal .toolpage-main>.tool-workspace{order:3!important;width:min(100%,920px)!important;max-width:920px!important;margin:0 auto 28px!important;border:1px solid #e5e7eb!important;border-radius:10px!important;box-shadow:0 3px 12px rgba(0,0,0,.04)!important}
-#modal.toolpage-modal .q24-picker-providers{justify-content:center!important;margin-top:14px!important}
-#modal.toolpage-modal .q24-cloud-button{background:#fff!important;border:1px solid #d8dde3!important;border-radius:7px!important}
-@media(max-width:640px){#modal.toolpage-modal .toolpage-main{padding:10px!important}#modal.toolpage-modal .toolpage-main>.tool-page-intro{margin-bottom:14px!important}#modal.toolpage-modal #filePickerTop .tool-field-label{padding:11px!important}#modal.toolpage-modal #filePickerTop .file-picker-shell{min-height:154px!important;padding:16px!important}#modal.toolpage-modal #filePickerTop .file-picker-button{width:100%!important;max-width:320px!important;min-height:56px!important;font-size:17px!important}}
-</style>
+
 </head>
 <body class="min-h-screen">
 <header class="bg-white border-b sticky top-0 z-20"><div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"><a href="#" class="font-black text-2xl tracking-tight text-indigo-700">⚡ QuickTools<span class="text-slate-800">24</span></a><nav class="text-sm font-semibold flex gap-5"><a href="#tools">All Tools</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav></div></header>
@@ -1747,6 +1727,29 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
 #modal.toolpage-modal .q24-add-files span{display:none!important}
 #modal.toolpage-modal .toolpage-main{grid-column:1/-1!important;max-width:1180px!important;width:100%!important;margin:0 auto!important}
 #modal.toolpage-modal .toolpage-sidebar{display:none!important}
+</style>
+<style id="q24-final-pdf24-tool-layout">
+id="q24-final-pdf24-tool-layout">
+/* PDF24-like upload-first tool workspace */
+#modal.toolpage-modal .toolpage-sidebar,#modal.toolpage-modal .toolpage-main>.tool-brandbar,#modal.toolpage-modal .tool-brand-home{display:none!important}
+#modal.toolpage-modal .toolpage-main{padding:clamp(12px,2.5vw,28px)!important;background:#fff!important}
+#modal.toolpage-modal .toolpage-main>.tool-page-intro{order:1!important;width:min(100%,920px)!important;margin:0 auto 20px!important;padding:0 10px!important;text-align:center!important}
+#modal.toolpage-modal .toolpage-main>.tool-page-intro h1,#modal.toolpage-modal .toolpage-main>.tool-page-intro h2{font-size:clamp(25px,3.6vw,34px)!important;font-weight:700!important;letter-spacing:-.025em!important;color:#202124!important}
+#modal.toolpage-modal .toolpage-main>.tool-page-intro .tool-workspace-subtitle{color:#5f6368!important;font-size:14px!important}
+#modal.toolpage-modal .toolpage-main>#filePickerTop{order:2!important;width:min(100%,920px)!important;max-width:920px!important;margin:0 auto 22px!important}
+#modal.toolpage-modal #filePickerTop .tool-field-label{display:block!important;width:100%!important;padding:clamp(14px,2.5vw,24px)!important;border:1px solid #e2e5e9!important;border-radius:10px!important;background:#f6f7f8!important;box-shadow:none!important;color:#202124!important;font-size:14px!important;font-weight:650!important;text-align:center!important;box-sizing:border-box!important}
+#modal.toolpage-modal #filePickerTop .file-picker-shell{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:100%!important;min-height:178px!important;margin:12px 0 0!important;padding:22px!important;border:1px dashed #aeb4bc!important;border-radius:8px!important;background:#fff!important;color:#111!important;box-shadow:none!important;font-size:17px!important;font-weight:800!important;letter-spacing:0!important}
+#modal.toolpage-modal #filePickerTop .file-picker-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:min(100%,280px)!important;min-height:58px!important;padding:14px 28px!important;border:1px solid #e56b25!important;border-radius:6px!important;background:#f58220!important;color:#111!important;font-size:18px!important;font-weight:850!important;line-height:1.2!important;text-shadow:none!important;box-shadow:0 2px 4px rgba(0,0,0,.12)!important}
+#modal.toolpage-modal #filePickerTop .file-picker-button:before{content:'↑'!important;display:inline-grid!important;place-items:center!important;width:24px!important;height:24px!important;margin:0 10px 0 0!important;border-radius:50%!important;background:#fff5e9!important;color:#111!important;font-size:18px!important}
+#modal.toolpage-modal #filePickerTop .file-picker-shell:after{content:'or drop files here'!important;color:#555!important;font-size:13px!important;font-weight:500!important}
+#modal.toolpage-modal #filePickerTop .file-picker-drop-hint{display:none!important}
+#modal.toolpage-modal #filePickerTop .file-picker-provider-hint{display:block!important;margin-top:4px!important;color:#555!important;font-size:12px!important;font-weight:500!important}
+#modal.toolpage-modal #filePickerTop .file-picker-name{color:#333!important;font-size:12px!important;font-weight:600!important}
+#modal.toolpage-modal .toolpage-main>.tool-workspace{order:3!important;width:min(100%,920px)!important;max-width:920px!important;margin:0 auto 28px!important;border:1px solid #e5e7eb!important;border-radius:10px!important;box-shadow:0 3px 12px rgba(0,0,0,.04)!important}
+#modal.toolpage-modal .q24-picker-providers{justify-content:center!important;margin-top:14px!important}
+#modal.toolpage-modal .q24-cloud-button{background:#fff!important;border:1px solid #d8dde3!important;border-radius:7px!important}
+@media(max-width:640px){#modal.toolpage-modal .toolpage-main{padding:10px!important}#modal.toolpage-modal .toolpage-main>.tool-page-intro{margin-bottom:14px!important}#modal.toolpage-modal #filePickerTop .tool-field-label{padding:11px!important}#modal.toolpage-modal #filePickerTop .file-picker-shell{min-height:154px!important;padding:16px!important}#modal.toolpage-modal #filePickerTop .file-picker-button{width:100%!important;max-width:320px!important;min-height:56px!important;font-size:17px!important}}
+
 </style>
 </body>
 </html>
