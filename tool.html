@@ -601,7 +601,7 @@ function setToolSeo(tool,id){
   'img-bw':['Convert Photo to Black and White','Create a grayscale version of an image and download the black-and-white result.','black and white photo, grayscale image'],
   'img-rotate':['Rotate Image Online Free','Rotate a picture by 90, 180 or 270 degrees and save the corrected image.','rotate image, photo rotator'],
   'img-watermark':['Add Watermark to Photo Online','Add custom text over an image to label or identify your picture, then download it.','image watermark, add text watermark to photo'],
-  'img-compress':['Compress Image to Target KB Online','Reduce a photo toward a custom target file size in KB. The final size depends on image content and browser compression limits.','compress image to KB, photo compressor, target image size'],
+  'img-compress':['Compress Image by Quality Online','Reduce image file size by choosing JPEG quality. Lower quality can make a smaller file, while target dimensions remain unchanged.','compress image online, image compressor, reduce JPG file size'],
   'img-flip':['Flip Image Online Free','Flip a picture horizontally or vertically and download the changed image.','flip image, mirror photo'],
   'img-passport':['Passport Photo Maker Online','Prepare a passport-size photo canvas with a selectable background colour. Check the required photo specifications before submitting.','passport photo maker, passport size photo'],
   'img-pngjpg':['Convert PNG to JPG Online','Convert a PNG picture into JPG format and download the converted image.','PNG to JPG, convert PNG image to JPEG'],
@@ -658,7 +658,7 @@ function setToolSeo(tool,id){
   'img-bw':[['Can I make a photo black and white?','Yes. The tool converts the image to grayscale.'],['Can I adjust individual colours?','Selective colour and threshold controls are not currently included.']],
   'img-rotate':[['Can I rotate by 90 degrees?','Yes. Choose 90, 180 or 270 degrees.'],['Will the output dimensions change?','For quarter-turn rotations, width and height are swapped as needed.']],
   'img-watermark':[['Can I change watermark position?','Yes. Choose from the available positions and set text size and opacity.'],['Can I use a logo as watermark?','This image watermark tool currently adds text; logo-image watermarking is not included.']],
-  'img-compress':[['Can I choose a target size in KB?','Yes. Enter a custom target size in KB. The final size is best effort.'],['What if the image cannot reach that size?','The tool avoids unlimited quality loss; the output may remain larger than the requested target.']],
+  'img-compress':[['Can I control JPEG quality?','Yes. Choose a quality value from 10 to 100. Higher values generally preserve more detail and create larger files.'],['Does this tool target an exact KB size?','No. It adjusts JPEG quality only. Use Photo Size Reducer when an upload form specifies a target KB size.']],
   'img-flip':[['Can I mirror a photo?','Yes. Choose horizontal or vertical flipping.'],['Will the original file change?','No. The flipped result is downloaded as a separate file.']],
   'img-passport':[['What size does the tool create?','It creates a 3.5 × 4.5 cm photo canvas.'],['Is the photo guaranteed to meet official rules?','No. Check the current photo requirements of the authority receiving your application.']],
   'img-pngjpg':[['What happens to transparent pixels?','JPEG has no transparency, so transparent areas are filled with white.'],['Does conversion improve image quality?','No. It changes the file format and does not restore lost detail.']],
@@ -708,7 +708,7 @@ function setToolSeo(tool,id){
   'img-bw':['Convert the image to grayscale','Preview and download the black-and-white result'],
   'img-rotate':['Rotate by 90°, 180° or 270°','Preview the rotated image','Download the corrected picture'],
   'img-watermark':['Add custom text to a photo','Choose position, text size and opacity','Preview and download the watermarked image'],
-  'img-compress':['Set a custom target image size in KB','Automatic quality adjustment and resizing','Target size is best effort and depends on image content'],
+  'img-compress':['Choose JPEG quality from 10 to 100','Preview and compare the compressed image','Download a smaller JPEG copy; output size depends on image content'],
   'img-flip':['Flip horizontally or vertically','Preview the mirrored image','Download the result'],
   'img-passport':['Create a 3.5 × 4.5 cm photo canvas','Choose background colour and fit mode','Check the receiving authority’s photo rules before use'],
   'img-pngjpg':['Convert PNG to JPEG','Transparent areas are filled with white','Download the JPEG image'],
@@ -765,7 +765,7 @@ const configs={
 'img-convert':[['Output format','select','format','image/png']],
 'img-bw':[], 'img-rotate':[['Rotation','select','angle','90']],
 'img-watermark':[['Watermark text','text','watermark','QuickTools24'],['Text size','number','fontsize','28'],['Position','select','position','bottom-right'],['Visibility (0.05–1)','number','opacity','0.65']],
-'img-compress':[['Target size in KB','number','targetkb','200']],
+'img-compress':[['JPEG quality (10–100)','number','quality','75']],
 'img-flip':[['Flip direction','select','flip','horizontal']],
 'img-passport':[['Background color (white/blue)','text','bg','white'],['Photo fit','select','imageFit','cover']],
 'img-pngjpg':[], 'img-jpgpng':[], 'bg-remove':[],
@@ -1190,9 +1190,9 @@ else if(id==='img-resize'||id==='img-passport'){const fit=val('imageFit')||(id==
 else {ctx.drawImage(bitmap,0,0,w,h)}
 if(id==='img-bw'){const d=ctx.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const g=.299*d.data[i]+.587*d.data[i+1]+.114*d.data[i+2];d.data[i]=d.data[i+1]=d.data[i+2]=g}ctx.putImageData(d,0,0)}
 if(id==='img-watermark'){const size=Math.max(8,Number(val('fontsize'))||28),t=val('watermark')||'QuickTools24',pos=val('position')||'bottom-right',opacity=Math.max(.05,Math.min(1,Number(val('opacity'))||.65));ctx.font='bold '+size+'px Arial';const tw=ctx.measureText(t).width,pad=Math.max(12,size*.6),x=pos.endsWith('left')?pad:pos.endsWith('right')?Math.max(pad,w-pad-tw):(w-tw)/2,y=pos.startsWith('top')?pad+size:pos.startsWith('middle')?(h+size)/2:h-pad;ctx.globalAlpha=opacity;ctx.fillStyle='#ffffff';ctx.strokeStyle='rgba(0,0,0,.65)';ctx.lineWidth=Math.max(2,size/12);ctx.strokeText(t,x,y);ctx.fillText(t,x,y);ctx.globalAlpha=1}
-if(id==='img-resizekb'||id==='img-compress'||id==='img-convert'||id==='img-pngjpg'||id==='img-jpgpng'){mime=id==='img-convert'?val('format'):id==='img-jpgpng'?'image/png':'image/jpeg';quality=.82;if(mime==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.globalCompositeOperation='destination-over';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='source-over'}}
+if(id==='img-resizekb'||id==='img-compress'||id==='img-convert'||id==='img-pngjpg'||id==='img-jpgpng'){mime=id==='img-convert'?val('format'):id==='img-jpgpng'?'image/png':'image/jpeg';quality=id==='img-compress'?Math.max(.1,Math.min(1,(Number(val('quality'))||75)/100)):.82;if(mime==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.globalCompositeOperation='destination-over';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='source-over'}}
 let blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,quality));if(!blob)throw new Error('Your browser could not export this image. Try a smaller image or another browser.');
-if(id==='img-resizekb'||id==='img-compress'){const target=Math.max(10,Number(val('targetkb'))||200)*1024;for(let q=.82;q>=.22&&blob.size>target;q-=.1)blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',q));while(blob.size>target&&(canvas.width>320||canvas.height>320)){const scale=Math.max(.65,Math.min(.9,Math.sqrt(target/blob.size)*.92)),next=document.createElement('canvas');next.width=Math.max(320,Math.round(canvas.width*scale));next.height=Math.max(320,Math.round(canvas.height*scale));next.getContext('2d').drawImage(canvas,0,0,next.width,next.height);canvas=next;w=canvas.width;h=canvas.height;blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.72))}if(blob.size>target)targetSizeNote=' Requested '+Math.round(target/1024)+' KB target could not be reached without more quality loss.';}
+if(id==='img-resizekb'){const target=Math.max(10,Number(val('targetkb'))||200)*1024;for(let q=.82;q>=.22&&blob.size>target;q-=.1)blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',q));while(blob.size>target&&(canvas.width>320||canvas.height>320)){const scale=Math.max(.65,Math.min(.9,Math.sqrt(target/blob.size)*.92)),next=document.createElement('canvas');next.width=Math.max(320,Math.round(canvas.width*scale));next.height=Math.max(320,Math.round(canvas.height*scale));next.getContext('2d').drawImage(canvas,0,0,next.width,next.height);canvas=next;w=canvas.width;h=canvas.height;blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.72))}if(blob.size>target)targetSizeNote=' Requested '+Math.round(target/1024)+' KB target could not be reached without more quality loss.';}
 if(id==='img-passport')mime='image/jpeg',blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,.92));
 const ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg',stem=(file.name||'image').replace(/\.[^.]+$/,'');download(await blob.arrayBuffer(),stem+'-processed.'+ext,mime);
 return 'Image processed: '+canvas.width+' × '+canvas.height+' px · '+Math.round(blob.size/1024)+' KB.'+targetSizeNote;
