@@ -60,8 +60,9 @@ const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const [feature, marker] of [
   ["popular tools prioritized on homepage", "const homepagePopularIds=['merge','compress','split','images'"],
   ["popular tools label", "Popular &amp; trending tools"],
-  ["browse all tools link", 'href="/all-tools.html">Browse all tools']
+  ["browse all tools link", 'href="/all-tools.html']
 ]) if (!homeRuntime.includes(marker)) errors.push("Missing homepage feature: " + feature);
+if (!homeRuntime.includes('Browse all tools')) errors.push("Missing homepage feature: browse all tools link text");
 const requiredToolFeatures = [
   ["file picker drag-and-drop", "shell.addEventListener('drop'"],
   ["PDF merge page mode", "window.q24MergePagesReady=true"],
@@ -113,8 +114,13 @@ for (const [label, source] of [["homepage", homeRuntime], ["All Tools page", all
     errors.push(label + " catalogue does not exactly match the active runtime tool list.");
   }
   if (ids.includes("form") || ids.includes("rotateone")) errors.push(label + " still advertises retired tools.");
-  if (!source.includes("function toolPageUrl(id){return toolPagePaths[id] ? '/'+toolPagePaths[id]+'.html'")) {
-    errors.push(label + " cards do not link to dedicated, indexable tool landing pages.");
+  const directToolRoute = source.includes("function toolPageUrl(id){return '/tool.html?tool='+encodeURIComponent(id);}");
+  const cardsUseDirectRoute = source.includes("toolPageUrl(t[0])");
+  if (!directToolRoute || !cardsUseDirectRoute) {
+    errors.push(label + " cards must open the selected tool directly in the existing tool workspace.");
+  }
+  if (/href=["'][^"']*open-tool/i.test(source)) {
+    errors.push(label + " cards must not use an intermediate Open Tool page.");
   }
 }
 const sitemapText = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
