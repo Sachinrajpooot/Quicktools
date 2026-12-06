@@ -541,7 +541,7 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
    input.addEventListener('change',async()=>{
     extraHost.replaceChildren();
     for(const file of [...input.files]){
-     const card=document.createElement('article');card.className='q24-selected-card';card.dataset.q24FileIndex=String(selectionFiles.indexOf(file));
+     const card=document.createElement('article');card.className='q24-selected-card';
      const visual=document.createElement('div');visual.className='q24-selected-visual';
      const isImage=file.type.startsWith('image/');
      if(isImage){const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Preview of '+file.name;visual.appendChild(img);}
@@ -847,7 +847,7 @@ function setupToolFilePreview(id){
    let totalPages=0,finished=0;
    count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · loading page count…';
    for(const file of selectionFiles){
-    const card=document.createElement('article');card.className='q24-selected-card';
+    const card=document.createElement('article');card.className='q24-selected-card';card.dataset.q24FileIndex=String(selectionFiles.indexOf(file));
     const visual=document.createElement('div');visual.className='q24-selected-visual';
     const isImage=file.type.startsWith('image/');
     if(isImage){const img=document.createElement('img');const url=URL.createObjectURL(file);previewUrls.push(url);img.src=url;img.alt='Preview of '+file.name;visual.appendChild(img);totalPages+=1;}
