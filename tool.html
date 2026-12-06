@@ -2040,9 +2040,16 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   if(!row||row.dataset.q24Moved==='1')return;
   const toolbar=modal.querySelector('#q24SelectedFiles .q24-selection-toolbar, #filePreviewArea .q24-merge-toolbar');
   if(!toolbar)return;
-  const add=row.querySelector('.q24-add-files');
+  let add=row.querySelector('.q24-add-files');
   const drive=row.querySelector('.q24-google-drive');
   const dropbox=row.querySelector('.q24-dropbox');
+  if(toolbar.classList.contains('q24-merge-toolbar')){
+   const existingAdd=[...toolbar.querySelectorAll('button')].find(button=>/add files/i.test(button.textContent||'')&&!row.contains(button));
+   if(existingAdd){
+    if(add)add.remove();
+    add=existingAdd;add.classList.add('q24-add-files');add.textContent='+';add.title='Add files';add.setAttribute('aria-label','Add files');
+   }
+  }
   if(add)row.appendChild(add);
   if(drive)row.appendChild(drive);
   if(dropbox)row.appendChild(dropbox);
