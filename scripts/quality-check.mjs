@@ -43,9 +43,17 @@ for (const [feature, marker] of [
   ["cloud buttons hidden until configured", "button.hidden = !configured(key)"],
   ["cloud files passed into the active tool", "input.dispatchEvent(new Event(\"change\""]
 ]) if (!cloudRuntime.includes(marker)) errors.push("Missing cloud integration feature: " + feature);
-if (!cloudConfig.includes('appId: ""') || !cloudConfig.includes('clientId: ""') || !cloudConfig.includes('apiKey: ""') || !cloudConfig.includes('appKey: ""')) {
-  errors.push("Cloud provider config must use explicit empty public-key placeholders until app credentials are configured.");
-}
+const cloudValues = {
+  appId: cloudConfig.match(/appId:\s*"([^"]*)"/)?.[1] || "",
+  clientId: cloudConfig.match(/clientId:\s*"([^"]*)"/)?.[1] || "",
+  apiKey: cloudConfig.match(/apiKey:\s*"([^"]*)"/)?.[1] || "",
+  appKey: cloudConfig.match(/appKey:\s*"([^"]*)"/)?.[1] || ""
+};
+if (!/^\\d+$/.test(cloudValues.appId)) errors.push("Google Picker App ID must be a numeric project number.");
+if (!/^[0-9]+-[a-z0-9-]+\\.apps\\.googleusercontent\\.com$/.test(cloudValues.clientId)) errors.push("Google OAuth Web Client ID is missing or malformed.");
+if (!/^AIza[\\w-]{20,}$/.test(cloudValues.apiKey)) errors.push("Google browser API key is missing or malformed.");
+if (!/^[a-z0-9]{10,}$/.test(cloudValues.appKey)) errors.push("Dropbox Chooser App Key is missing or malformed.");
+if (/clientSecret|appSecret|refreshToken|accessToken/i.test(cloudConfig)) errors.push("Cloud browser config must not contain OAuth or Dropbox secrets/tokens.");
 
 const toolRuntime = fs.readFileSync(path.join(root, "tool.html"), "utf8");
 const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
