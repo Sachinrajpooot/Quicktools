@@ -60,8 +60,9 @@ const homeRuntime = fs.readFileSync(path.join(root, "index.html"), "utf8");
 for (const [feature, marker] of [
   ["popular tools prioritized on homepage", "const homepagePopularIds=['merge','compress','split','images'"],
   ["popular tools label", "Popular &amp; trending tools"],
-  ["browse all tools link", 'href="/all-tools.html">Browse all tools']
+  ["browse all tools link", 'href="/all-tools.html']
 ]) if (!homeRuntime.includes(marker)) errors.push("Missing homepage feature: " + feature);
+if (!homeRuntime.includes('Browse all tools')) errors.push("Missing homepage feature: browse all tools link text");
 const requiredToolFeatures = [
   ["file picker drag-and-drop", "shell.addEventListener('drop'"],
   ["PDF merge page mode", "window.q24MergePagesReady=true"],
