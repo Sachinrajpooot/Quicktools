@@ -1801,9 +1801,6 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
     node=parent;
    }
   });
-  root.querySelectorAll('.toolpage-main .tool-workspace-inner > div').forEach(node=>{
-   if(node.querySelector('#run[hidden]')&&!hasMeaningfulContent(node))node.remove();
-  });
  };
  clean();
  new MutationObserver(clean).observe(root,{childList:true,subtree:true});
