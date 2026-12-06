@@ -1783,11 +1783,18 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
  root.dataset.q24CancelCleanup='1';
  const clean=()=>{
   root.querySelectorAll('button,[role="button"],input[type="button"],input[type="reset"]').forEach(el=>{
-   const label=((el.innerText||el.textContent||el.value||el.getAttribute('aria-label')||'')+'').trim().replace(/\\s+/g,' ').toLowerCase();
+   const label=((el.innerText||el.textContent||el.value||el.getAttribute('aria-label')||'')+'').trim().replace(/\s+/g,' ').toLowerCase();
    if(label!=='cancel')return;
-   const parent=el.parentElement;
-   el.remove();
-   if(parent&&parent!==root&&parent.children.length===0&&!parent.textContent.trim())parent.remove();
+   let node=el;
+   for(let depth=0;depth<4&&node&&node!==root;depth++){
+    const parent=node.parentElement;
+    node.remove();
+    if(!parent||parent===root)break;
+    const hasText=!!(parent.textContent||'').trim();
+    const hasUsefulChild=!!parent.querySelector('button,[role="button"],input,a,select,textarea,img,svg,canvas');
+    if(hasText||hasUsefulChild)break;
+    node=parent;
+   }
   });
  };
  clean();
