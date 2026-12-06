@@ -838,7 +838,7 @@ function setupToolFilePreview(id){
     const grip=document.createElement('span');grip.textContent='☷';
     const thumb=document.createElement('canvas');thumb.width=92;thumb.height=118;thumb.style.cssText='width:58px;height:76px;object-fit:contain;background:#f1f5f9;border-radius:7px';row.appendChild(thumb);
     if(file.type.startsWith('image/')){createImageBitmap(file).then(bitmap=>{const scale=Math.min(.22,92/bitmap.width,118/bitmap.height);thumb.width=Math.max(1,Math.ceil(bitmap.width*scale));thumb.height=Math.max(1,Math.ceil(bitmap.height*scale));thumb.getContext('2d').drawImage(bitmap,0,0,thumb.width,thumb.height);bitmap.close?.()}).catch(()=>{thumb.replaceWith(el('span',{class:'q-file-type'},'IMG'))})}else{file.arrayBuffer().then(buf=>pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(buf)}).promise).then(async pdf=>{const pg=await pdf.getPage(1),base=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(.22,92/base.width,118/base.height)});thumb.width=Math.ceil(vp.width);thumb.height=Math.ceil(vp.height);await pg.render({canvasContext:thumb.getContext('2d'),viewport:vp}).promise}).catch(()=>{thumb.replaceWith(el('span',{class:'q-file-type'},'PDF'))})}
-    const name=document.createElement('span');name.className='q-sort-name';name.textContent=file.name+' · '+formatBytes(file.size);
+    const name=document.createElement('span');name.className='q-sort-name';name.textContent=file.name;
     const actions=document.createElement('div');actions.className='q24-file-actions';
     const zoom=document.createElement('button');zoom.type='button';zoom.textContent='⌕';zoom.title='Preview file';zoom.setAttribute('aria-label','Preview '+file.name);
     zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.textContent='×';close.className='q24-lightbox-close';close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=file.type.startsWith('image/')?document.createElement('img'):document.createElement('iframe');preview.src=url;preview.alt=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay)};
@@ -850,7 +850,7 @@ function setupToolFilePreview(id){
     down.onclick=()=>{if(row.nextElementSibling){list.insertBefore(row.nextElementSibling,row);refresh()}};
     row.addEventListener('dragstart',()=>row.classList.add('dragging'));row.addEventListener('dragend',()=>{row.classList.remove('dragging');refresh()});
     row.addEventListener('dragover',event=>{event.preventDefault();const moving=list.querySelector('.dragging');if(moving&&moving!==row){const bounds=row.getBoundingClientRect();list.insertBefore(moving,event.clientY<bounds.top+bounds.height/2?row:row.nextSibling)}});
-    actions.append(zoom,remove,up,down);row.append(grip,thumb,name,actions);list.appendChild(row);
+    actions.append(zoom,remove);row.append(grip,thumb,name,actions);list.appendChild(row);
    });
    sync();
   });
