@@ -372,7 +372,7 @@ body{background:#fff!important;color:#202124!important}#modal.toolpage-modal{bac
  </div>
 </section>
 </main>
-<div id="modal" class="hidden fixed inset-0 bg-slate-950/60 z-40 p-3 overflow-y-auto"><div class="toolpage-shell bg-white shadow-2xl"><aside class="toolpage-sidebar"><a class="toolpage-back" href="/">← All tools</a><h3 class="font-black text-lg mb-3">QuickTools24</h3><p class="text-xs muted mb-3">Choose another tool</p><div id="toolSidebar" class="toolpage-sidebar-list"></div></aside><div class="toolpage-main"><div class="tool-brandbar"><a href="/" class="tool-brand" aria-label="QuickTools24 home"><img src="/favicon.svg" alt="QuickTools24 logo"><div><div class="tool-brand-name">QuickTools24</div><div class="tool-brand-tag">Simple tools. Smart results.</div></div></a><a class="tool-brand-home" href="/">⌂ <span>All tools</span></a></div><div id="filePickerTop" class="file-picker-top" aria-live="polite"></div><div class="max-w-4xl bg-white rounded-2xl p-5 md:p-7 tool-workspace"><div class="tool-workspace-inner"><div class="flex justify-between gap-3"><div><div class="tool-workspace-heading"><span id="toolWorkspaceIcon" class="tool-workspace-icon">✦</span><div><h2 id="mtitle" class="text-xl font-extrabold"></h2><p id="mdesc" class="tool-workspace-subtitle mt-1"></p></div></div></div><button onclick="closeModal()" class="text-2xl leading-none" aria-label="Close">×</button></div><div id="fields" class="space-y-3 mt-6"></div><div id="status" class="text-sm mt-4 muted" aria-live="polite"></div><div class="flex gap-3 mt-5"><button id="run" class="btn" onclick="runTool()">Process PDF</button><button class="border rounded-xl px-4 py-2 font-semibold" onclick="cancelToHome()">Cancel</button></div>
+<div id="modal" class="hidden fixed inset-0 bg-slate-950/60 z-40 p-3 overflow-y-auto"><div class="toolpage-shell bg-white shadow-2xl"><aside class="toolpage-sidebar"><a class="toolpage-back" href="/">← All tools</a><h3 class="font-black text-lg mb-3">QuickTools24</h3><p class="text-xs muted mb-3">Choose another tool</p><div id="toolSidebar" class="toolpage-sidebar-list"></div></aside><div class="toolpage-main"><div class="tool-brandbar"><a href="/" class="tool-brand" aria-label="QuickTools24 home"><img src="/favicon.svg" alt="QuickTools24 logo"><div><div class="tool-brand-name">QuickTools24</div><div class="tool-brand-tag">Simple tools. Smart results.</div></div></a><a class="tool-brand-home" href="/">⌂ <span>All tools</span></a></div><div id="filePickerTop" class="file-picker-top" aria-live="polite"></div><div class="max-w-4xl bg-white rounded-2xl p-5 md:p-7 tool-workspace"><div class="tool-workspace-inner"><div class="flex justify-between gap-3"><div><div class="tool-workspace-heading"><span id="toolWorkspaceIcon" class="tool-workspace-icon">✦</span><div><h2 id="mtitle" class="text-xl font-extrabold"></h2><p id="mdesc" class="tool-workspace-subtitle mt-1"></p></div></div></div><button onclick="closeModal()" class="text-2xl leading-none" aria-label="Close">×</button></div><div id="fields" class="space-y-3 mt-6"></div><div id="status" class="text-sm mt-4 muted" aria-live="polite"></div><div class="flex gap-3 mt-5"><button id="run" class="btn" type="button" onclick="runTool()" hidden>Merge PDF</button><button class="border rounded-xl px-4 py-2 font-semibold" onclick="cancelToHome()">Cancel</button></div>
 
 <section id="toolSeoContent" class="mt-8 border-t pt-6" aria-label="Tool guide">
 <h2 id="toolSeoHeading" class="text-lg font-extrabold mb-2"></h2><p id="toolSeoIntro" class="text-sm muted"></p>
@@ -462,10 +462,11 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
   const filename=document.createElement('span');filename.className='file-picker-name';filename.textContent='No file selected';if(active&&active[0]==='bg-remove')filename.style.display='none';
   input.addEventListener('change',()=>{const files=[...input.files];filename.textContent=files.length?files.map(file=>file.name).join(', '):'No file selected';});
   wrap.append(shell,filename);
-  if(toolId==='merge'){
+  if(type==='file'){
    const providers=document.createElement('div');providers.className='q24-picker-providers';
-   [['Google Drive','▲','google'],['Dropbox','◆','dropbox']].forEach(([name,mark,key])=>{const provider=document.createElement('button');provider.type='button';provider.dataset.cloudProvider=key;provider.textContent=mark+' '+name;provider.title='Choose files directly from '+name;provider.onclick=()=>window.Q24CloudStorage?.open(key,input);providers.appendChild(provider)});
-   wrap.appendChild(providers);
+   const drive=document.createElement('button');drive.type='button';drive.className='q24-cloud-button q24-google-drive';drive.dataset.cloudProvider='google';drive.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#00832d" d="M15.2 2h11.2L11.2 28H0z"/><path fill="#0066da" d="M15.2 2h11.2L48 39H36.8z"/><path fill="#00ac47" d="M0 28h11.2l6.4 11H6.4z"/><path fill="#2684fc" d="M17.6 28H48l-6.4 11H24z"/><path fill="#ffba00" d="M26.4 2 48 39H36.8L15.2 2z" opacity=".0"/></svg><span>Google Drive</span>';drive.title='Choose files from Google Drive';drive.onclick=()=>window.Q24CloudStorage?.open('google',input);
+   const dropbox=document.createElement('button');dropbox.type='button';dropbox.className='q24-cloud-button q24-dropbox';dropbox.dataset.cloudProvider='dropbox';dropbox.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#0061ff" d="m14 2 10 7-10 7L4 9zm20 0 10 7-10 7-10-7zM4 22l10-7 10 7-10 7zm30-7 10 7-10 7-10-7zM14 32l10-7 10 7-10 7z"/></svg><span>Dropbox</span>';dropbox.title='Choose files from Dropbox';dropbox.onclick=()=>window.Q24CloudStorage?.open('dropbox',input);
+   providers.append(drive,dropbox);wrap.appendChild(providers);
   }
  }else{
   input=document.createElement('input');input.type=type;input.id=id;input.placeholder=placeholder;input.className='field mt-1';
@@ -664,7 +665,7 @@ function ensureToolBrandbar(target){
  target.prepend(bar);
 }
 function ensureToolPageIntro(){const main=document.querySelector('#modal .toolpage-main');if(!main)return null;let intro=main.querySelector(':scope > .tool-page-intro');if(!intro){intro=document.createElement('section');intro.className='tool-page-intro';const workspace=main.querySelector(':scope > .tool-workspace');const row=workspace?.querySelector('.tool-workspace-inner > .flex.justify-between');if(row){const content=row.firstElementChild;if(content)intro.appendChild(content);row.remove();}const brand=main.querySelector(':scope > .tool-brandbar');brand?.after(intro);}return intro;}
-function openTool(id){active=allTools.find(t=>t[0]===id);if(!active)return;if(typeof gtag==='function')gtag('event','tool_open',{tool_id:id,tool_name:active[1]});selected=[];if(id==='merge'){window.q24MergeFiles=[];window.q24MergePages=[];window.q24MergePagesReady=false;}window.quickTargetPages=[];window.quickPagePlacement={};outputFiles.forEach(x=>URL.revokeObjectURL(x.url));outputFiles=[];document.getElementById('outputPanel')?.remove();history.pushState({},'', '?tool='+encodeURIComponent(id));setToolSeo(active,id);document.querySelectorAll('main>section').forEach(x=>x.style.display='none');document.querySelector('header').style.display='none';document.querySelector('footer').style.display='none';document.getElementById('toolSidebar').innerHTML=allTools.map(t=>'<a class="toolpage-link '+(t[0]===id?'active':'')+'" href="'+('/tool.html?tool='+encodeURIComponent(t[0]))+'">'+t[3]+' '+t[1]+'</a>').join('');document.getElementById('modal').classList.add('toolpage-modal');document.querySelectorAll('#modal .tool-hero,#modal .tool-hero-banner,#modal .tool-banner').forEach(node=>node.remove());const topPicker=document.getElementById('filePickerTop');if(topPicker)topPicker.replaceChildren();ensureToolBrandbar(document.querySelector('.toolpage-main'));const toolIntro=ensureToolPageIntro();document.getElementById('mtitle').textContent=active[1];document.getElementById('mdesc').textContent=active[2];document.getElementById('toolWorkspaceIcon').textContent=active[3]||'✦';document.getElementById('fields').innerHTML='';document.getElementById('status').textContent='';document.getElementById('run').textContent=id.startsWith('img-')?'Process Image':id.startsWith('txt-')?'Process Text':id==='create'?'Create PDF':'Process PDF';document.getElementById('run').style.display=id==='bg-remove'?'none':'';
+function openTool(id){active=allTools.find(t=>t[0]===id);if(!active)return;if(typeof gtag==='function')gtag('event','tool_open',{tool_id:id,tool_name:active[1]});selected=[];if(id==='merge'){window.q24MergeFiles=[];window.q24MergePages=[];window.q24MergePagesReady=false;}window.quickTargetPages=[];window.quickPagePlacement={};outputFiles.forEach(x=>URL.revokeObjectURL(x.url));outputFiles=[];document.getElementById('outputPanel')?.remove();history.pushState({},'', '?tool='+encodeURIComponent(id));setToolSeo(active,id);document.querySelectorAll('main>section').forEach(x=>x.style.display='none');document.querySelector('header').style.display='none';document.querySelector('footer').style.display='none';document.getElementById('toolSidebar').innerHTML=allTools.map(t=>'<a class="toolpage-link '+(t[0]===id?'active':'')+'" href="'+('/tool.html?tool='+encodeURIComponent(t[0]))+'">'+t[3]+' '+t[1]+'</a>').join('');document.getElementById('modal').classList.add('toolpage-modal');document.querySelectorAll('#modal .tool-hero,#modal .tool-hero-banner,#modal .tool-banner').forEach(node=>node.remove());const topPicker=document.getElementById('filePickerTop');if(topPicker)topPicker.replaceChildren();ensureToolBrandbar(document.querySelector('.toolpage-main'));const toolIntro=ensureToolPageIntro();document.getElementById('mtitle').textContent=active[1];document.getElementById('mdesc').textContent=active[2];document.getElementById('toolWorkspaceIcon').textContent=active[3]||'✦';document.getElementById('fields').innerHTML='';document.getElementById('status').textContent='';const actionButton=document.getElementById('run');actionButton.textContent=id==='bg-remove'?'Remove Background':active[1];actionButton.hidden=true;actionButton.style.display='';actionButton.dataset.toolId=id;
 if(id==='create'||id.startsWith('txt-')){addField('Enter or paste your text','textarea','txt','Type or paste your text');if(id==='create'){addField('Font size','number','fontSize','12');addField('Page margin (points)','number','margin','45')}}
 else if(id==='images'||id.startsWith('img-')||id==='bg-remove'){const imageInput=addField(id==='bg-remove'?'Choose file':'Choose image'+(id==='images'?'s':''),'file','files','',id==='images','filePickerTop');imageInput.accept=id==='images'?'image/png,image/jpeg':'image/*';if(id==='images'){addField('PDF target size (KB)','number','targetPdfKB','500');addField('Image fitting','select','imageFit','contain')}}
 else {const documentInput=addField(id==='merge'?'Choose PDF files or images':'Choose PDF file'+(active[4]===2?'s':''),'file','files','',active[4]===2,'filePickerTop');documentInput.accept=id==='merge'?'application/pdf,image/jpeg,image/png':'application/pdf';}
@@ -707,11 +708,26 @@ if(id==='bg-remove'){const picker=document.getElementById('files');if(picker){pi
 if(id==='signature')addField('Signature font style','select','signatureStyle','script');
 if(false){}
 setupToolFilePreview(id);
+setupToolActionButton(id);
 document.getElementById('modal').classList.remove('hidden')}
 
 function setupSignaturePad(){
  window.quickSignatureData='';
  const wrap=document.createElement('div');wrap.className='tool-field-label mt-3';const title=document.createElement('span');title.textContent='Draw your signature with finger or mouse';const canvas=document.createElement('canvas');canvas.width=900;canvas.height=240;canvas.style.cssText='display:block;width:100%;height:150px;margin-top:8px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;touch-action:none';const ctx=canvas.getContext('2d');ctx.strokeStyle='#172554';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';let drawing=false,hasInk=false;canvas.addEventListener('pointerdown',ev=>{ev.preventDefault();drawing=true;canvas.setPointerCapture(ev.pointerId);const r=canvas.getBoundingClientRect();ctx.beginPath();ctx.moveTo((ev.clientX-r.left)*canvas.width/r.width,(ev.clientY-r.top)*canvas.height/r.height)});canvas.addEventListener('pointermove',ev=>{if(!drawing)return;const r=canvas.getBoundingClientRect();ctx.lineTo((ev.clientX-r.left)*canvas.width/r.width,(ev.clientY-r.top)*canvas.height/r.height);ctx.stroke();hasInk=true});const finish=()=>{if(!drawing)return;drawing=false;if(hasInk)window.quickSignatureData=canvas.toDataURL('image/png')};canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);const clear=document.createElement('button');clear.type='button';clear.className='btn btn-secondary mt-2';clear.textContent='Clear signature';clear.onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hasInk=false;window.quickSignatureData=''};wrap.append(title,canvas,clear);document.getElementById('fields').appendChild(wrap)
+}
+function setupToolActionButton(id){
+ const button=document.getElementById('run');if(!button)return;
+ const textInput=document.getElementById('txt');
+ const fileInput=document.getElementById('files');
+ const refresh=()=>{
+  const hasFiles=!!fileInput&&fileInput.files&&fileInput.files.length>0;
+  const hasText=!!textInput&&textInput.value.trim().length>0;
+  const ready=(id==='create'||id.startsWith('txt-'))?hasText:hasFiles;
+  button.hidden=!ready;
+ };
+ if(fileInput){fileInput.addEventListener('change',refresh);fileInput.addEventListener('input',refresh);}
+ if(textInput){textInput.addEventListener('input',refresh);textInput.addEventListener('change',refresh);}
+ refresh();
 }
 function setupToolFilePreview(id){
  const fileInput=document.getElementById('files');if(!fileInput)return;
@@ -728,9 +744,7 @@ function setupToolFilePreview(id){
    const azButton=document.createElement('button');azButton.type='button';azButton.textContent='A–Z';
    const zaButton=document.createElement('button');zaButton.type='button';zaButton.textContent='Z–A';
    const addButton=document.createElement('button');addButton.type='button';addButton.textContent='+ Add files';addButton.onclick=()=>fileInput.click();
-   const driveButton=document.createElement('button');driveButton.type='button';driveButton.dataset.cloudProvider='google';driveButton.innerHTML='<span aria-hidden="true">▲</span> Drive';driveButton.title='Choose files directly from Google Drive';driveButton.onclick=()=>window.Q24CloudStorage?.open('google',fileInput);
-   const dropboxButton=document.createElement('button');dropboxButton.type='button';dropboxButton.dataset.cloudProvider='dropbox';dropboxButton.innerHTML='<span aria-hidden="true">◆</span> Dropbox';dropboxButton.title='Choose files directly from Dropbox';dropboxButton.onclick=()=>window.Q24CloudStorage?.open('dropbox',fileInput);
-   toolbar.append(viewButton,azButton,zaButton,addButton,driveButton,dropboxButton);host.appendChild(toolbar);
+   toolbar.append(viewButton,azButton,zaButton,addButton);host.appendChild(toolbar);
    const list=document.createElement('div');list.className='q24-merge-file-grid';host.appendChild(list);
    viewButton.onclick=()=>{const compact=list.classList.toggle('q24-merge-list-view');viewButton.textContent=compact?'▦ Grid':'☷ List'};
    const sortFiles=direction=>{const rows=[...list.children].sort((a,b)=>sourceFiles[Number(a.dataset.i)].name.localeCompare(sourceFiles[Number(b.dataset.i)].name,undefined,{numeric:true,sensitivity:'base'})*direction);rows.forEach(row=>list.appendChild(row));sync()};
@@ -1503,6 +1517,86 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
  #modal.toolpage-modal .tool-workspace-heading{gap:9px!important}
  #modal.toolpage-modal .tool-workspace-icon{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:20px!important}
  #modal.toolpage-modal #mtitle{font-size:18px!important}
+}
+</style>
+<style id="q24-tool-specific-action-final">
+#modal.toolpage-modal #run[hidden]{display:none!important}
+#modal.toolpage-modal #run:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center}
+</style>
+<style id="q24-complete-tool-workspace-refresh">
+:root{--q24-ink:#243a34;--q24-green:#287d68;--q24-orange:#e56b4a;--q24-paper:#f7f5ef}
+#modal.toolpage-modal{background:#f5f3ed!important}
+#modal.toolpage-modal>.toolpage-shell{background:#f5f3ed!important}
+#modal.toolpage-modal .toolpage-main{max-width:1180px!important;padding:clamp(12px,2.6vw,30px)!important}
+#modal.toolpage-modal .toolpage-main>.tool-brandbar{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ padding:15px 18px!important;margin:0 0 14px!important;border:1px solid #e7dfd4!important;
+ border-radius:15px!important;background:linear-gradient(105deg,#24483e 0%,#286e5d 70%,#d96d4b 150%)!important;
+ box-shadow:0 8px 22px #243a3418!important
+}
+#modal.toolpage-modal .tool-brand{gap:12px!important}
+#modal.toolpage-modal .tool-brand img{width:48px!important;height:48px!important;border:2px solid #ffffffaa!important;border-radius:12px!important;box-shadow:none!important;background:#fff!important}
+#modal.toolpage-modal .tool-brand-name,#modal.toolpage-modal .tool-brand-name span{color:#fff!important;font-size:23px!important;font-weight:900!important;letter-spacing:-.04em!important}
+#modal.toolpage-modal .tool-brand-tag{color:#e4f1eb!important;font-size:10px!important;letter-spacing:.08em!important}
+#modal.toolpage-modal .tool-brand-home{border:1px solid #ffffff66!important;background:#ffffff18!important;color:#fff!important;border-radius:9px!important;padding:9px 13px!important}
+#modal.toolpage-modal .tool-brand-home:hover{background:#ffffff2b!important;color:#fff!important}
+#modal.toolpage-modal .tool-page-intro{margin:4px 0 16px!important;padding:0 2px!important}
+#modal.toolpage-modal .tool-page-intro h2{font-size:clamp(23px,3vw,31px)!important;line-height:1.15!important;font-weight:850!important;letter-spacing:-.035em!important;color:var(--q24-ink)!important}
+#modal.toolpage-modal .tool-page-intro p{font-size:14px!important;line-height:1.55!important;color:#687970!important}
+#modal.toolpage-modal .tool-workspace{
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ margin:0 auto 20px!important;padding:0!important;overflow:visible!important
+}
+#modal.toolpage-modal .tool-workspace-inner{padding:0!important}
+#modal.toolpage-modal .tool-workspace-heading{margin:0 0 10px!important}
+#modal.toolpage-modal .tool-workspace-heading .tool-workspace-icon{display:grid!important;width:42px!important;height:42px!important;border-radius:12px!important;background:#e5f1e9!important;color:var(--q24-green)!important}
+#modal.toolpage-modal .tool-workspace-heading h2{font-size:20px!important;font-weight:800!important;color:var(--q24-ink)!important}
+#modal.toolpage-modal .tool-workspace-subtitle{color:#687970!important}
+#modal.toolpage-modal .tool-workspace #fields{margin-top:16px!important}
+#modal.toolpage-modal .tool-workspace #toolSeoContent{margin-top:24px!important;padding:18px 0 0!important;border-color:#e3ddd3!important}
+#modal.toolpage-modal .tool-workspace #toolSeoContent h2,#modal.toolpage-modal .tool-workspace #toolSeoContent h3{color:var(--q24-ink)!important}
+#modal.toolpage-modal .toolpage-main>#filePickerTop{margin:0 0 16px!important;padding:14px!important;border:1px solid #d9e8df!important;border-radius:14px!important;background:linear-gradient(120deg,#edf6ef,#fff5eb)!important;box-shadow:0 5px 16px #243a3409!important}
+#modal.toolpage-modal #filePickerTop .tool-field-label{color:var(--q24-ink)!important;font-size:14px!important;font-weight:800!important}
+#modal.toolpage-modal .file-picker-shell{
+ min-height:88px!important;margin-top:9px!important;padding:16px!important;
+ border:2px dashed #80b8a1!important;border-radius:12px!important;
+ background:linear-gradient(115deg,#fffefa,#f4faf5)!important;color:var(--q24-green)!important;
+ box-shadow:none!important;flex-direction:column!important;gap:3px!important
+}
+#modal.toolpage-modal .file-picker-button{font-size:16px!important;font-weight:850!important;color:var(--q24-green)!important}
+#modal.toolpage-modal .file-picker-drop-hint{color:#718178!important;font-size:12px!important}
+#modal.toolpage-modal .file-picker-provider-hint{display:none!important}
+#modal.toolpage-modal .file-picker-name{color:#65776e!important}
+#modal.toolpage-modal .q24-picker-providers{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:10px!important;margin:12px 0 0!important}
+#modal.toolpage-modal .q24-cloud-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:42px!important;padding:7px 14px!important;border:1px solid #e0e6df!important;border-radius:10px!important;background:#fffefa!important;color:#354b42!important;font-size:13px!important;font-weight:750!important;box-shadow:0 2px 6px #243a3408!important}
+#modal.toolpage-modal .q24-cloud-button:hover{border-color:#9bbdaa!important;background:#f8fcf8!important}
+#modal.toolpage-modal .q24-cloud-button svg{width:22px!important;height:20px!important;flex:0 0 auto!important}
+#modal.toolpage-modal .q24-cloud-button[hidden]{display:none!important}
+#modal.toolpage-modal .q24-merge-toolbar{display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:10px!important;border:1px solid #e5e0d7!important;border-radius:12px!important;background:#f3f2ec!important}
+#modal.toolpage-modal .q24-merge-toolbar button{border:1px solid #d8ddd6!important;border-radius:8px!important;background:#fffefa!important;color:#354b42!important;padding:8px 12px!important;font-size:12px!important;font-weight:800!important}
+#modal.toolpage-modal .q24-merge-toolbar button:hover{border-color:#e5a084!important;color:#bd593b!important}
+#modal.toolpage-modal .q24-merge-file-grid{border-color:#e0e7df!important;background:#eef4ee!important}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file{border-color:#dfe5dc!important;border-radius:10px!important;background:#fffefa!important}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file canvas{background:#f7f5ef!important;border-color:#e5e0d7!important}
+#modal.toolpage-modal .btn,#modal.toolpage-modal #run{background:var(--q24-orange)!important;border:1px solid var(--q24-orange)!important;color:#fff!important;border-radius:10px!important;font-weight:850!important;box-shadow:0 5px 12px #e56b4a2b!important}
+#modal.toolpage-modal .btn:hover,#modal.toolpage-modal #run:hover{background:#d95d3e!important}
+#modal.toolpage-modal .field,#modal.toolpage-modal input:not([type=file]),#modal.toolpage-modal select,#modal.toolpage-modal textarea{border:1px solid #d8dfd7!important;border-radius:9px!important;background:#fffefa!important;color:#243a34!important}
+#modal.toolpage-modal .muted{color:#687970!important}
+#modal.toolpage-modal #run[hidden]{display:none!important}
+#modal.toolpage-modal #run:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#modal.toolpage-modal .output-panel,#modal.toolpage-modal .output-card{border-color:#e1e4da!important;background:#fffefa!important}
+@media(max-width:640px){
+ #modal.toolpage-modal .toolpage-main{padding:10px!important}
+ #modal.toolpage-modal .toolpage-main>.tool-brandbar{padding:11px!important;border-radius:12px!important}
+ #modal.toolpage-modal .tool-brand img{width:40px!important;height:40px!important}
+ #modal.toolpage-modal .tool-brand-name,#modal.toolpage-modal .tool-brand-name span{font-size:19px!important}
+ #modal.toolpage-modal .tool-brand-tag{font-size:9px!important}
+ #modal.toolpage-modal .tool-brand-home{padding:8px 10px!important;font-size:12px!important}
+ #modal.toolpage-modal .tool-page-intro h2{font-size:23px!important}
+ #modal.toolpage-modal .toolpage-main>#filePickerTop{padding:10px!important}
+ #modal.toolpage-modal .file-picker-shell{min-height:82px!important}
+ #modal.toolpage-modal .q24-cloud-button{flex:1 1 130px!important}
+ #modal.toolpage-modal .tool-workspace-inner{padding:0!important}
 }
 </style>
 </body>
