@@ -514,7 +514,7 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
  let input;
  if(type==='select'){
   input=document.createElement('select');input.id=id;input.className='field mt-1';
-  const choices=id==='fontFamily'?[['Helvetica','Helvetica'],['Helvetica Bold','HelveticaBold'],['Times Roman','TimesRoman'],['Times Italic','TimesRomanItalic'],['Courier','Courier']]:id==='textAlign'?[['Left','left'],['Centre','center'],['Right','right']]:id==='format'?[['PNG','image/png'],['JPEG','image/jpeg'],['WebP','image/webp']]:id==='angle'?[['90°','90'],['180°','180'],['270°','270']]:id==='flip'?[['Horizontal','horizontal'],['Vertical','vertical']]:id==='case'?[['UPPERCASE','upper'],['lowercase','lower'],['Title Case','title']]:id==='splitMode'?[['Pages per PDF','pages'],['Split after selected pages','selected'],['Even / Odd pages','evenodd'],['Halve PDF','halve'],['By file size (KB)','size'],['Custom page ranges','custom']]:id==='insertWhere'?[['Before page','before'],['After page','after'],['Beginning','first'],['End','last']]:id==='position'?[['Top left','top-left'],['Top centre','top-center'],['Top right','top-right'],['Middle left','middle-left'],['Centre','middle-center'],['Middle right','middle-right'],['Bottom left','bottom-left'],['Bottom centre','bottom-center'],['Bottom right','bottom-right']]:id==='watermarkType'?[['Text','text'],['Image','image']]:id==='imageFit'?[['Fit inside (no crop)','contain'],['Fill area (crop edges)','cover'],['Stretch to exact size','stretch']]:id==='pageSize'?[['Original image size','original'],['A4 page','a4'],['US Letter','letter'],['Custom size','custom']]:id==='renderScale'?[['Standard · 1×','1'],['High · 1.5×','1.5'],['Very high · 2×','2'],['Ultra · 3×','3']]:id==='numberFormat'?[['Standard page number','standard'],['Custom format','custom']]:id==='bgColor'?[['Transparent','transparent'],['White','white'],['Black','black'],['Blue','blue'],['Green','green'],['Red','red'],['Custom colour','custom']]:id==='brushMode'?[['Erase background','erase'],['Restore pixels','restore']]:id==='signatureStyle'?[['Standard','standard'],['Bold','bold'],['Italic','italic'],['Script style','script']]:id==='signatureStyle'?[['Standard','standard'],['Bold','bold'],['Italic','italic'],['Script-like','script']]:id==='reverseMode'?[['Reverse characters','chars'],['Reverse words','words'],['Reverse lines','lines']]:id==='sortOrder'?[['A to Z','asc'],['Z to A','desc']]:id==='duplicateMode'?[['Exact duplicates','exact'],['Ignore letter case','case']]:id==='cleanMode'?[['Clean spaces and remove blank lines','full'],['Keep blank lines','keep'],['Trim each line only','trim']]:id==='color'?[['Black','#111111'],['Dark blue','#1e3a8a'],['Blue','#1d4ed8'],['Red','#b91c1c'],['Grey','#64748b']]:[];
+  const choices=id==='fontFamily'?[['Helvetica','Helvetica'],['Helvetica Bold','HelveticaBold'],['Times Roman','TimesRoman'],['Times Italic','TimesRomanItalic'],['Courier','Courier']]:id==='textAlign'?[['Left','left'],['Centre','center'],['Right','right']]:id==='format'?[['PNG','image/png'],['JPEG','image/jpeg'],['WebP','image/webp']]:id==='angle'?[['90°','90'],['180°','180'],['270°','270']]:id==='flip'?[['Horizontal','horizontal'],['Vertical','vertical']]:id==='case'?[['UPPERCASE','upper'],['lowercase','lower'],['Title Case','title']]:id==='splitMode'?[['Pages per PDF','pages'],['Split after selected pages','selected'],['Even / Odd pages','evenodd'],['Halve PDF','halve'],['By file size (KB)','size'],['Custom page ranges','custom']]:id==='insertWhere'?[['Before page','before'],['After page','after'],['Beginning','first'],['End','last']]:id==='position'?[['Top left','top-left'],['Top centre','top-center'],['Top right','top-right'],['Middle left','middle-left'],['Centre','middle-center'],['Middle right','middle-right'],['Bottom left','bottom-left'],['Bottom centre','bottom-center'],['Bottom right','bottom-right']]:id==='watermarkType'?[['Text','text'],['Image','image']]:id==='imageFit'?[['Fit inside (no crop)','contain'],['Fill area (crop edges)','cover'],['Stretch to exact size','stretch']]:id==='pageSize'?[['Original image size','original'],['A4 page','a4'],['US Letter','letter'],['Custom size','custom']]:id==='renderScale'?[['Standard · 1×','1'],['High · 1.5×','1.5'],['Very high · 2×','2'],['Ultra · 3×','3']]:id==='dpi'?[['96 DPI · Standard','96'],['150 DPI · High','150'],['200 DPI · Very high','200'],['300 DPI · Print','300']]:id==='quality'?[['Small file · 55%','0.55'],['Balanced · 75%','0.75'],['High quality · 90%','0.9']]: id==='numberFormat'?[['Standard page number','standard'],['Custom format','custom']]:id==='bgColor'?[['Transparent','transparent'],['White','white'],['Black','black'],['Blue','blue'],['Green','green'],['Red','red'],['Custom colour','custom']]:id==='brushMode'?[['Erase background','erase'],['Restore pixels','restore']]:id==='signatureStyle'?[['Standard','standard'],['Bold','bold'],['Italic','italic'],['Script style','script']]:id==='signatureStyle'?[['Standard','standard'],['Bold','bold'],['Italic','italic'],['Script-like','script']]:id==='reverseMode'?[['Reverse characters','chars'],['Reverse words','words'],['Reverse lines','lines']]:id==='sortOrder'?[['A to Z','asc'],['Z to A','desc']]:id==='duplicateMode'?[['Exact duplicates','exact'],['Ignore letter case','case']]:id==='cleanMode'?[['Clean spaces and remove blank lines','full'],['Keep blank lines','keep'],['Trim each line only','trim']]:id==='color'?[['Black','#111111'],['Dark blue','#1e3a8a'],['Blue','#1d4ed8'],['Red','#b91c1c'],['Grey','#64748b']]:[];
   choices.forEach(([name,value])=>{const option=document.createElement('option');option.value=value;option.textContent=name;input.appendChild(option)});
   if(placeholder)input.value=placeholder;
   wrap.appendChild(input);
@@ -530,10 +530,10 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
   wrap.append(shell,filename);
   if(type==='file'){
    const providers=document.createElement('div');providers.className='q24-picker-providers';
-   const drive=document.createElement('button');drive.type='button';drive.className='q24-cloud-button q24-google-drive';drive.dataset.cloudProvider='google';drive.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#00832d" d="M15.2 2h11.2L11.2 28H0z"/><path fill="#0066da" d="M15.2 2h11.2L48 39H36.8z"/><path fill="#00ac47" d="M0 28h11.2l6.4 11H6.4z"/><path fill="#2684fc" d="M17.6 28H48l-6.4 11H24z"/><path fill="#ffba00" d="M26.4 2 48 39H36.8L15.2 2z" opacity=".0"/></svg>';drive.title='Choose files from Google Drive';drive.setAttribute('aria-label','Google Drive');drive.onclick=()=>window.Q24CloudStorage?.open('google',input);
+   const drive=document.createElement('button');drive.type='button';drive.className='q24-cloud-button q24-google-drive';drive.dataset.cloudProvider='google';drive.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true" focusable="false"><path fill="#00832d" d="M15.2 2h11.2L11.2 28H0z"/><path fill="#ffba00" d="M26.4 2h11.2L48 28H36.8z"/><path fill="#0066da" d="M11.2 28H48l-6.4 11H6.4z"/></svg>';drive.title='Choose files from Google Drive';drive.setAttribute('aria-label','Google Drive');drive.onclick=()=>window.Q24CloudStorage?.open('google',input);
    const dropbox=document.createElement('button');dropbox.type='button';dropbox.className='q24-cloud-button q24-dropbox';dropbox.dataset.cloudProvider='dropbox';dropbox.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#0061ff" d="m14 2 10 7-10 7L4 9zm20 0 10 7-10 7-10-7zM4 22l10-7 10 7-10 7zm30-7 10 7-10 7-10-7zM14 32l10-7 10 7-10 7z"/></svg>';dropbox.title='Choose files from Dropbox';dropbox.setAttribute('aria-label','Dropbox');dropbox.onclick=()=>window.Q24CloudStorage?.open('dropbox',input);
    const add=document.createElement('button');add.type='button';add.className='q24-cloud-button q24-add-files';add.textContent='+';add.title='Add files';add.setAttribute('aria-label','Add files');add.onclick=()=>input.click();
-   drive.innerHTML+='<span class="provider-label">Google Drive</span>';dropbox.innerHTML+='<span class="provider-label">Dropbox</span>';providers.append(drive,dropbox,add);wrap.appendChild(providers);
+   providers.append(drive,dropbox,add);wrap.appendChild(providers);
   }
   // Extra file fields (such as a signature image) also receive the same large preview.
   if(id!=='files'){
@@ -732,11 +732,10 @@ function setToolSeo(tool,id){
  const privacy=document.createElement('p');privacy.className='q24-privacy-note';privacy.textContent='Privacy: selected files are processed in your browser by this tool. QuickTools24 does not intentionally upload your document contents to its own server. The page may load scripts and libraries from third-party CDNs.';infoSection.appendChild(privacy);
  const feedback=document.createElement('div');feedback.className='q24-feedback-panel';
  const feedbackTitle=document.createElement('h3');feedbackTitle.textContent='Was this tool useful?';feedbackTitle.className='q24-feedback-title';feedback.appendChild(feedbackTitle);
- const feedbackHint=document.createElement('p');feedbackHint.className='q24-info-sub';feedbackHint.textContent='Choose a rating and send your feedback to the QuickTools24 team.';feedback.appendChild(feedbackHint);
+ const feedbackHint=document.createElement('p');feedbackHint.className='q24-info-sub';feedbackHint.textContent='Choose a rating. Your rating will be saved securely on QuickTools24.';feedback.appendChild(feedbackHint);
  const stars=document.createElement('div');stars.className='q24-rating-stars';stars.setAttribute('role','group');stars.setAttribute('aria-label','Rate this tool from one to five stars');
- const ratingLink=document.createElement('a');ratingLink.className='q24-feedback-link';ratingLink.textContent='Send rating by email';ratingLink.href='mailto:sachindonmuz@gmail.com?subject='+encodeURIComponent('QuickTools24 feedback: '+tool[1]);
- let chosenRating=0;for(let n=1;n<=5;n++){const star=document.createElement('button');star.type='button';star.textContent='☆';star.setAttribute('aria-label','Rate '+n+' out of 5');star.addEventListener('click',()=>{chosenRating=n;[...stars.children].forEach((node,i)=>{node.textContent=i<n?'★':'☆';node.classList.toggle('selected',i<n)});ratingLink.href='mailto:sachindonmuz@gmail.com?subject='+encodeURIComponent('QuickTools24 rating: '+tool[1])+'&body='+encodeURIComponent('I rate '+tool[1]+' '+chosenRating+'/5.\n\nFeedback: ');ratingLink.textContent='Send '+chosenRating+'/5 rating by email';});stars.appendChild(star)}
- feedback.append(stars,ratingLink);
+ let ratingSent=false;for(let n=1;n<=5;n++){const star=document.createElement('button');star.type='button';star.textContent='☆';star.setAttribute('aria-label','Rate '+n+' out of 5');star.addEventListener('click',async()=>{if(ratingSent)return;stars.querySelectorAll('button').forEach((node,i)=>{node.disabled=true;node.textContent=i<n?'★':'☆';node.classList.toggle('selected',i<n)});feedbackHint.textContent='Saving your rating…';try{const response=await fetch('/api/rating',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tool:id,rating:n})});const result=await response.json();if(!response.ok)throw Error(result.error||'Could not save rating.');ratingSent=true;feedbackHint.remove();stars.remove();const thankYou=document.createElement('div');thankYou.className='q24-rating-thankyou';const smile=document.createElement('div');smile.className='q24-rating-smile';smile.textContent='😊';smile.setAttribute('aria-hidden','true');const message=document.createElement('p');message.className='q24-rating-thankyou-message';message.textContent='Thank you, that makes us really happy!';const question=document.createElement('p');question.className='q24-rating-share-question';question.textContent='Do you know someone QuickTools24 could help too?';const detail=document.createElement('p');detail.className='q24-rating-share-detail';detail.textContent='Telling others about us is the nicest thank-you we could get.';const share=document.createElement('button');share.type='button';share.className='q24-rating-share';share.textContent='Share';share.addEventListener('click',async()=>{const shareData={title:'QuickTools24',text:'Try QuickTools24 — free online PDF and image tools.',url:location.href};try{if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.text+' '+shareData.url);share.textContent='Link copied!'}else{share.textContent='Copy unavailable'}}catch(e){if(e.name!=='AbortError')share.textContent='Please try sharing again'}});thankYou.append(smile,message,question,detail,share);feedback.insertBefore(thankYou,report);}catch(error){stars.querySelectorAll('button').forEach(node=>node.disabled=false);feedbackHint.textContent=error.message||'Rating could not be saved. Please try again.';}});stars.appendChild(star)}
+ feedback.appendChild(stars);
  const report=document.createElement('a');report.className='q24-report-link';report.textContent='Report a problem with this tool';report.href='mailto:sachindonmuz@gmail.com?subject='+encodeURIComponent('QuickTools24 problem report: '+tool[1]);feedback.appendChild(report);
  infoSection.appendChild(feedback);
  const seoContent=document.getElementById('toolSeoContent');seoContent.appendChild(infoSection);
@@ -756,16 +755,16 @@ function ensureToolBrandbar(target){
 function ensureToolPageIntro(){const main=document.querySelector('#modal .toolpage-main');if(!main)return null;let intro=main.querySelector(':scope > .tool-page-intro');if(!intro){intro=document.createElement('section');intro.className='tool-page-intro';const workspace=main.querySelector(':scope > .tool-workspace');const row=workspace?.querySelector('.tool-workspace-inner > .flex.justify-between');if(row){const content=row.firstElementChild;if(content)intro.appendChild(content);row.remove();}const brand=main.querySelector(':scope > .tool-brandbar');if(brand){brand.after(intro);}else{main.prepend(intro);}}if(!intro.querySelector('.q24-tool-benefits')){const benefits=document.createElement('div');benefits.className='q24-tool-benefits';benefits.innerHTML='<span><b aria-hidden="true">✓</b> Free</span><span><b aria-hidden="true">✓</b> Online</span><span><b aria-hidden="true">✓</b> No limits</span><span><b aria-hidden="true">✓</b> Secure</span>';intro.appendChild(benefits);}return intro;}
 function openTool(id){active=allTools.find(t=>t[0]===id);if(!active)return;if(typeof gtag==='function')gtag('event','tool_open',{tool_id:id,tool_name:active[1]});selected=[];if(id==='merge'){window.q24MergeFiles=[];window.q24MergePages=[];window.q24MergePagesReady=false;}window.quickTargetPages=[];window.quickPagePlacement={};outputFiles.forEach(x=>URL.revokeObjectURL(x.url));outputFiles=[];document.getElementById('outputPanel')?.remove();history.pushState({},'', '?tool='+encodeURIComponent(id));setToolSeo(active,id);document.querySelectorAll('main>section').forEach(x=>x.style.display='none');document.querySelector('header').style.display='none';/* Keep the shared site footer visible below the tool information. */document.querySelector('footer').style.display='';document.getElementById('toolSidebar').innerHTML=allTools.map(t=>'<a class="toolpage-link '+(t[0]===id?'active':'')+'" href="'+('/tool.html?tool='+encodeURIComponent(t[0]))+'">'+t[3]+' '+t[1]+'</a>').join('');document.getElementById('modal').classList.add('toolpage-modal');document.querySelectorAll('#modal .tool-hero,#modal .tool-hero-banner,#modal .tool-banner').forEach(node=>node.remove());const topPicker=document.getElementById('filePickerTop');if(topPicker)topPicker.replaceChildren();const toolIntro=ensureToolPageIntro();document.getElementById('mtitle').textContent=active[1];document.getElementById('mdesc').textContent=id==='merge'?'Combine multiple PDF files into one PDF without losing quality. You can also add JPG and PNG images, arrange your files, and merge them in your browser.':active[2];document.getElementById('toolWorkspaceIcon').textContent=active[3]||'✦';document.getElementById('fields').innerHTML='';document.getElementById('status').textContent='';const actionButton=document.getElementById('run');actionButton.textContent=id==='bg-remove'?'Remove Background':active[1];actionButton.hidden=true;actionButton.style.display='';actionButton.dataset.toolId=id;
 if(id==='create'||id.startsWith('txt-')){addField('Enter or paste your text','textarea','txt','Type or paste your text');if(id==='create'){addField('Font size','number','fontSize','12');addField('Page margin (points)','number','margin','45')}}
-else if(id==='images'||id.startsWith('img-')||id==='bg-remove'){const imageInput=addField(id==='bg-remove'?'Choose file':'Choose image'+(id==='images'?'s':''),'file','files','',id==='images','filePickerTop');imageInput.accept=id==='images'?'image/png,image/jpeg':'image/*';if(id==='images'){addField('PDF target size (KB)','number','targetPdfKB','500');addField('Image fitting','select','imageFit','contain')}}
+else if(id==='images'||id.startsWith('img-')||id==='bg-remove'){const imageInput=addField(id==='bg-remove'?'Choose file':'Choose image'+(id==='images'?'s':''),'file','files','',id==='images','filePickerTop');imageInput.accept=id==='images'?'image/png,image/jpeg':'image/*';if(id==='images'){addField('Custom PDF size (KB)','number','targetPdfKB','500');addField('Image fitting','select','imageFit','contain');addField('Resolution (DPI)','select','dpi','150');addField('PDF image quality','select','quality','0.75')}}
 else {const documentInput=addField(id==='merge'?'Choose PDF files or images':'Choose PDF file'+(active[4]===2?'s':''),'file','files','',active[4]===2,'filePickerTop');documentInput.accept=id==='merge'?'application/pdf,image/jpeg,image/png':'application/pdf';}
 const configs={
-'img-resizekb':[['Target size in KB','number','targetkb','200']],
+'img-resizekb':[['Custom photo size (KB)','number','targetkb','200'],['Image quality','select','quality','0.75']],
 'img-resize':[['Width in pixels','number','width','800'],['Height in pixels','number','height','800'],['Image fit','select','imageFit','contain']],
 'img-crop':[['X position (px)','number','x','0'],['Y position (px)','number','y','0'],['Crop width (px)','number','cw','500'],['Crop height (px)','number','ch','500']],
 'img-convert':[['Output format','select','format','image/png']],
 'img-bw':[], 'img-rotate':[['Rotation','select','angle','90']],
 'img-watermark':[['Watermark text','text','watermark','QuickTools24'],['Text size','number','fontsize','28'],['Position','select','position','bottom-right'],['Visibility (0.05–1)','number','opacity','0.65']],
-'img-compress':[['Target size in KB','number','targetkb','200']],
+'img-compress':[['Custom photo size (KB)','number','targetkb','200'],['Image quality','select','quality','0.75']],
 'img-flip':[['Flip direction','select','flip','horizontal']],
 'img-passport':[['Background color (white/blue)','text','bg','white'],['Photo fit','select','imageFit','cover']],
 'img-pngjpg':[], 'img-jpgpng':[], 'bg-remove':[],
@@ -783,8 +782,8 @@ pagenum:[['Numbering format','select','numberFormat','standard'],['Custom format
 text:[['Text to add','text','value','Your text'],['Font family','select','fontFamily','Helvetica'],['Text alignment','select','textAlign','left'],['Font size','number','fontSize','14'],['Text colour','select','color','#111111'],['Apply to pages (blank = all)','text','targetPages','']],
 signature:[['Signature text','text','value','Your Name'],['Position','select','position','bottom-right'],['Font size','number','fontSize','18'],['Text colour','select','color','#1e3a8a'],['Apply to pages (blank = all)','text','targetPages','']],
 metadata:[['Title','text','title',''],['Author','text','author',''],['Subject','text','subject','']],
-textout:[['Page range (blank = all)','text','textPages','']],inspect:[],render:[['Target image size (KB, optional)','number','targetImageKB','0'],['Page range (blank = all)','text','textPages',''],['Output file name','text','outputName','pdf-page']],grayscale:[['Image resolution','select','renderScale','1.4']],
-compress:[['Target output size (KB)','number','targetKB','500']],
+textout:[['Page range (blank = all)','text','textPages','']],inspect:[],render:[['Custom image size (KB, optional)','number','targetImageKB','0'],['Resolution (DPI)','select','dpi','150'],['Image quality','select','quality','0.75'],['Page range (blank = all)','text','textPages',''],['Output file name','text','outputName','pdf-page']],grayscale:[['Image resolution','select','renderScale','1.4']],
+compress:[['Custom PDF size (KB)','number','targetKB','500'],['PDF resolution (DPI)','select','dpi','150'],['PDF image quality','select','quality','0.55']],
 flatten:[],
 header:[['Header text','text','header',''],['Footer text','text','footer',''],['Position','select','position','top-left'],['Font size','number','fontSize','10'],['Text colour','select','color','#111111']],
 
@@ -833,6 +832,7 @@ function setupToolFilePreview(id){
     else selectionFiles=incoming;
    }
    const run=++selectionRun;previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];selectionHost.replaceChildren();
+   pickerLabel?.classList.toggle('q24-picker-has-selection',selectionFiles.length>0);
    if(!selectionFiles.length)return;
    const toolbar=document.createElement('div');toolbar.className='q24-selection-toolbar';
    const count=document.createElement('span');count.className='q24-selection-count';count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · counting pages…';
@@ -924,7 +924,7 @@ function setupToolFilePreview(id){
     }
     const note=document.createElement('p');note.className='text-xs muted mt-2';note.textContent=window.q24MergePages.length+' pages loaded. Excluded pages will not be added to the merged PDF.';fileCount.textContent=sourceFiles.length+' files · '+window.q24MergePages.length+' pages';pagePanel.appendChild(note);window.q24MergePagesReady=true;
    };
-   const sync=()=>{const dt=new DataTransfer(),ordered=orderedFiles();ordered.forEach(file=>dt.items.add(file));fileInput.files=dt.files;window.q24MergeFiles=ordered;renderPages().catch(error=>{window.q24MergePagesReady=false;const note=document.createElement('p');note.className='text-sm muted';note.textContent='Page previews could not be loaded: '+error.message;pagePanel.replaceChildren(note)})};
+   const sync=()=>{const dt=new DataTransfer(),ordered=orderedFiles();ordered.forEach(file=>dt.items.add(file));fileInput.files=dt.files;window.q24MergeFiles=ordered;[...list.children].forEach((row,index)=>row.dataset.q24FileIndex=String(index));renderPages().catch(error=>{window.q24MergePagesReady=false;const note=document.createElement('p');note.className='text-sm muted';note.textContent='Page previews could not be loaded: '+error.message;pagePanel.replaceChildren(note)})};
    sourceFiles.forEach((file,i)=>{
     const row=document.createElement('div');row.className='q-sort-file';row.draggable=true;row.dataset.i=i;
     const grip=document.createElement('span');grip.textContent='☷';
@@ -932,12 +932,12 @@ function setupToolFilePreview(id){
     if(file.type.startsWith('image/')){createImageBitmap(file).then(bitmap=>{const scale=Math.min(.22,92/bitmap.width,118/bitmap.height);thumb.width=Math.max(1,Math.ceil(bitmap.width*scale));thumb.height=Math.max(1,Math.ceil(bitmap.height*scale));thumb.getContext('2d').drawImage(bitmap,0,0,thumb.width,thumb.height);bitmap.close?.()}).catch(()=>{thumb.replaceWith(el('span',{class:'q-file-type'},'IMG'))})}else{file.arrayBuffer().then(buf=>pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(buf)}).promise).then(async pdf=>{const pg=await pdf.getPage(1),base=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(.22,92/base.width,118/base.height)});thumb.width=Math.ceil(vp.width);thumb.height=Math.ceil(vp.height);await pg.render({canvasContext:thumb.getContext('2d'),viewport:vp}).promise}).catch(()=>{thumb.replaceWith(el('span',{class:'q-file-type'},'PDF'))})}
     const name=document.createElement('span');name.className='q-sort-name';name.textContent=file.name;
     const actions=document.createElement('div');actions.className='q24-file-actions';
-    const zoom=document.createElement('button');zoom.type='button';zoom.textContent='⌕';zoom.title='Preview file';zoom.setAttribute('aria-label','Preview '+file.name);
+    const zoom=document.createElement('button');zoom.type='button';zoom.className='q24-preview-zoom';zoom.textContent='⌕';zoom.title='Zoom file and open editor';zoom.setAttribute('aria-label','Zoom and edit '+file.name);
     zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.textContent='×';close.className='q24-lightbox-close';close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=file.type.startsWith('image/')?document.createElement('img'):document.createElement('iframe');preview.src=url;preview.alt=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay)};
     const remove=document.createElement('button');remove.type='button';remove.textContent='⌫';remove.title='Remove file';remove.setAttribute('aria-label','Remove '+file.name);
     remove.onclick=()=>{row.remove();refresh()};
     const up=document.createElement('button');up.type='button';up.textContent='↑';up.title='Move up';const down=document.createElement('button');down.type='button';down.textContent='↓';down.title='Move down';
-    const refresh=()=>{const ordered=orderedFiles(),dt=new DataTransfer();ordered.forEach(f=>dt.items.add(f));fileInput.files=dt.files;window.q24MergeFiles=ordered;[...list.children].forEach((x,j)=>x.querySelector('.q-sort-name').textContent=ordered[j].name+' · '+formatBytes(ordered[j].size));sync();if(!ordered.length){host.replaceChildren();window.q24MergePages=[];window.q24MergePagesReady=false;}};
+    const refresh=()=>{const ordered=orderedFiles(),dt=new DataTransfer();ordered.forEach(f=>dt.items.add(f));fileInput.files=dt.files;window.q24MergeFiles=ordered;pickerLabel?.classList.toggle('q24-picker-has-selection',ordered.length>0);[...list.children].forEach((x,j)=>{x.dataset.q24FileIndex=String(j);x.querySelector('.q-sort-name').textContent=ordered[j].name+' · '+formatBytes(ordered[j].size)});sync();if(!ordered.length){const providerRow=host.querySelector('.q24-picker-providers');if(providerRow&&pickerLabel)pickerLabel.appendChild(providerRow);pickerLabel?.classList.remove('q24-picker-has-selection');host.replaceChildren();window.q24MergePages=[];window.q24MergePagesReady=false;}};
     up.onclick=()=>{if(row.previousElementSibling){list.insertBefore(row,row.previousElementSibling);refresh()}};
     down.onclick=()=>{if(row.nextElementSibling){list.insertBefore(row.nextElementSibling,row);refresh()}};
     row.addEventListener('dragstart',()=>row.classList.add('dragging'));row.addEventListener('dragend',()=>{row.classList.remove('dragging');refresh()});
@@ -1190,9 +1190,9 @@ else if(id==='img-resize'||id==='img-passport'){const fit=val('imageFit')||(id==
 else {ctx.drawImage(bitmap,0,0,w,h)}
 if(id==='img-bw'){const d=ctx.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const g=.299*d.data[i]+.587*d.data[i+1]+.114*d.data[i+2];d.data[i]=d.data[i+1]=d.data[i+2]=g}ctx.putImageData(d,0,0)}
 if(id==='img-watermark'){const size=Math.max(8,Number(val('fontsize'))||28),t=val('watermark')||'QuickTools24',pos=val('position')||'bottom-right',opacity=Math.max(.05,Math.min(1,Number(val('opacity'))||.65));ctx.font='bold '+size+'px Arial';const tw=ctx.measureText(t).width,pad=Math.max(12,size*.6),x=pos.endsWith('left')?pad:pos.endsWith('right')?Math.max(pad,w-pad-tw):(w-tw)/2,y=pos.startsWith('top')?pad+size:pos.startsWith('middle')?(h+size)/2:h-pad;ctx.globalAlpha=opacity;ctx.fillStyle='#ffffff';ctx.strokeStyle='rgba(0,0,0,.65)';ctx.lineWidth=Math.max(2,size/12);ctx.strokeText(t,x,y);ctx.fillText(t,x,y);ctx.globalAlpha=1}
-if(id==='img-resizekb'||id==='img-compress'||id==='img-convert'||id==='img-pngjpg'||id==='img-jpgpng'){mime=id==='img-convert'?val('format'):id==='img-jpgpng'?'image/png':'image/jpeg';quality=.82;if(mime==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.globalCompositeOperation='destination-over';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='source-over'}}
+if(id==='img-resizekb'||id==='img-compress'||id==='img-convert'||id==='img-pngjpg'||id==='img-jpgpng'){mime=id==='img-convert'?val('format'):id==='img-jpgpng'?'image/png':'image/jpeg';quality=Number(val('quality'))||.75;if(mime==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.globalCompositeOperation='destination-over';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='source-over'}}
 let blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,quality));if(!blob)throw new Error('Your browser could not export this image. Try a smaller image or another browser.');
-if(id==='img-resizekb'||id==='img-compress'){const target=Math.max(10,Number(val('targetkb'))||200)*1024;for(let q=.82;q>=.22&&blob.size>target;q-=.1)blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',q));while(blob.size>target&&(canvas.width>320||canvas.height>320)){const scale=Math.max(.65,Math.min(.9,Math.sqrt(target/blob.size)*.92)),next=document.createElement('canvas');next.width=Math.max(320,Math.round(canvas.width*scale));next.height=Math.max(320,Math.round(canvas.height*scale));next.getContext('2d').drawImage(canvas,0,0,next.width,next.height);canvas=next;w=canvas.width;h=canvas.height;blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.72))}if(blob.size>target)targetSizeNote=' Requested '+Math.round(target/1024)+' KB target could not be reached without more quality loss.';}
+if(id==='img-resizekb'||id==='img-compress'){const target=Math.max(10,Number(val('targetkb'))||200)*1024;for(let q=(Number(val('quality'))||.75);q>=.22&&blob.size>target;q-=.1)blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',q));while(blob.size>target&&(canvas.width>320||canvas.height>320)){const scale=Math.max(.65,Math.min(.9,Math.sqrt(target/blob.size)*.92)),next=document.createElement('canvas');next.width=Math.max(320,Math.round(canvas.width*scale));next.height=Math.max(320,Math.round(canvas.height*scale));next.getContext('2d').drawImage(canvas,0,0,next.width,next.height);canvas=next;w=canvas.width;h=canvas.height;blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.72))}if(blob.size>target)targetSizeNote=' Requested '+Math.round(target/1024)+' KB target could not be reached without more quality loss.';}
 if(id==='img-passport')mime='image/jpeg',blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,.92));
 const ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg',stem=(file.name||'image').replace(/\.[^.]+$/,'');download(await blob.arrayBuffer(),stem+'-processed.'+ext,mime);
 return 'Image processed: '+canvas.width+' × '+canvas.height+' px · '+Math.round(blob.size/1024)+' KB.'+targetSizeNote;
@@ -1297,7 +1297,7 @@ if(id==='bg-remove'){if(!files[0])throw Error('Choose a photo first.');await run
 if(id.startsWith('img-')){if(!files[0])throw Error('Choose an image first.');status.textContent=await processImage(id,files[0]);return}
 if(id.startsWith('txt-')){if(id!=='txt-count'&&!val('txt'))throw Error('Enter some text first.');status.textContent=await processText(id);return}
 if(id==='create'){if(!val('txt').trim())throw Error('Enter some text before creating a PDF.');if(val('txt').length>Q24_LIMITS.textChars)throw Error('Text is too long. Please keep it under 100,000 characters.');doc=await PDFDocument.create();const font=await doc.embedFont(StandardFonts.Helvetica),fs=Math.max(6,Math.min(48,Number(val('fontSize'))||12)),margin=Math.max(20,Math.min(120,Number(val('margin'))||45));let page=doc.addPage(),y=page.getHeight()-margin,lines=val('txt').split(/\r?\n/);for(const raw of lines){const words=raw.split(/\s+/);let line='';for(const word of words){const next=line?line+' '+word:word;if(font.widthOfTextAtSize(next,fs)>page.getWidth()-2*margin&&line){if(y<margin+fs){page=doc.addPage();y=page.getHeight()-margin}page.drawText(line,{x:margin,y,size:fs,font});y-=fs*1.45;line=word}else line=next}if(y<margin+fs){page=doc.addPage();y=page.getHeight()-margin}if(line){page.drawText(line,{x:margin,y,size:fs,font});y-=fs*1.45}}out=await doc.save();}
-else if(id==='images'){if(!files.length)throw Error('Please choose at least one image.');if(files.some(f=>!['image/png','image/jpeg'].includes(f.type)))throw Error('Images to PDF currently supports PNG and JPG files only.');const target=Math.max(0,Number(val('targetPdfKB'))||0)*1024;const build=async(q,scaleFactor)=>{const pdfDoc=await PDFDocument.create();for(const f of files){const bitmap=await createImageBitmap(f),w=Math.max(1,Math.round(bitmap.width*scaleFactor)),h=Math.max(1,Math.round(bitmap.height*scaleFactor));q24AssertCanvas(w,h);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(bitmap,0,0,w,h);bitmap.close?.();const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg',q)),img=await pdfDoc.embedJpg(await blob.arrayBuffer()),page=pdfDoc.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}return pdfDoc.save()};let quality=.86,factor=1;out=await build(quality,factor);for(let attempt=0;target&&out.length>target&&attempt<7;attempt++){quality=Math.max(.25,quality-.1);factor=Math.max(.25,factor*.88);out=await build(quality,factor)}if(target&&out.length>target)completionNote='Requested PDF target could not be reached without further image quality loss.';}
+else if(id==='images'){if(!files.length)throw Error('Please choose at least one image.');if(files.some(f=>!['image/png','image/jpeg'].includes(f.type)))throw Error('Images to PDF currently supports PNG and JPG files only.');const target=Math.max(0,Number(val('targetPdfKB'))||0)*1024;const dpiScale=(Number(val('dpi'))||150)/150;const build=async(q,scaleFactor)=>{const pdfDoc=await PDFDocument.create();for(const f of files){const bitmap=await createImageBitmap(f),w=Math.max(1,Math.round(bitmap.width*scaleFactor)),h=Math.max(1,Math.round(bitmap.height*scaleFactor));q24AssertCanvas(w,h);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(bitmap,0,0,w,h);bitmap.close?.();const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg',q)),img=await pdfDoc.embedJpg(await blob.arrayBuffer()),page=pdfDoc.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}return pdfDoc.save()};let quality=Number(val('quality'))||.75,factor=dpiScale;out=await build(quality,factor);for(let attempt=0;target&&out.length>target&&attempt<7;attempt++){quality=Math.max(.25,quality-.1);factor=Math.max(.25,factor*.88);out=await build(quality,factor)}if(target&&out.length>target)completionNote='Requested PDF target could not be reached without further image quality loss.';}
 else {if(!files.length)throw Error('Please choose a PDF file.');let count=0;
 if(id==='merge'){if(!window.q24MergePagesReady)throw Error('Wait for all PDF page previews to finish loading before merging.');doc=await PDFDocument.create();let mergedPages=0;const pageMode=window.q24MergePages||[];const bookmarkStarts=[];if(pageMode.length){const chosenPages=pageMode.filter(item=>item.include);if(!chosenPages.length)throw Error('Select at least one page to merge.');const cache=new Map(),seenFiles=new Set();for(const item of chosenPages){if(!seenFiles.has(item.file)){seenFiles.add(item.file);bookmarkStarts.push({title:item.file.name.replace(/\.[^.]+$/,''),pageIndex:mergedPages})}mergedPages++;if(mergedPages>Q24_LIMITS.pdfPages)throw Error('Merged PDF would exceed 300 pages. Split the source files and merge fewer pages at a time.');if(item.isImage){const prepared=await q24PrepareImageForPdf(item.file),image=prepared.type==='image/png'?await doc.embedPng(prepared.bytes):await doc.embedJpg(prepared.bytes),page=doc.addPage([image.width,image.height]);page.drawImage(image,{x:0,y:0,width:image.width,height:image.height});continue;}let src=cache.get(item.file);if(!src){src=await loadPdf(item.file);cache.set(item.file,src)}const copied=await doc.copyPages(src,[item.pageIndex]);doc.addPage(copied[0])}}else{for(const f of files){const src=await loadPdf(f);mergedPages+=src.getPageCount();if(mergedPages>Q24_LIMITS.pdfPages)throw Error('Merged PDF would exceed 300 pages. Split the source files and merge fewer pages at a time.');bookmarkStarts.push({title:f.name.replace(/\.[^.]+$/,''),pageIndex:mergedPages-src.getPageCount()});const copied=await doc.copyPages(src,src.getPageIndices());copied.forEach(p=>doc.addPage(p))}}if(document.getElementById('mergeCreateBookmarks')?.checked&&bookmarkStarts.length){const {PDFDict,PDFName,PDFString,PDFNumber,PDFArray}=PDFLib;if(!PDFDict||!PDFName||!PDFString||!PDFNumber||!PDFArray)throw Error('Bookmark creation is unavailable in the current PDF engine.');const context=doc.context,outline=context.obj({Type:'Outlines',Count:bookmarkStarts.length}),outlineRef=context.register(outline),items=bookmarkStarts.map((entry,index)=>{const pageRef=doc.getPages()[entry.pageIndex]?.ref;if(!pageRef)throw Error('Could not create a bookmark for '+entry.title);const item=PDFDict.withContext(context);item.set(PDFName.of('Title'),PDFString.of(entry.title||('File '+(index+1))));item.set(PDFName.of('Parent'),outlineRef);item.set(PDFName.of('Dest'),context.obj([pageRef,PDFName.of('Fit')]));return context.register(item)});outline.set(PDFName.of('First'),items[0]);outline.set(PDFName.of('Last'),items[items.length-1]);items.forEach((ref,index)=>{const item=context.lookup(ref,PDFDict);if(index>0)item.set(PDFName.of('Prev'),items[index-1]);if(index<items.length-1)item.set(PDFName.of('Next'),items[index+1])});doc.catalog.set(PDFName.of('Outlines'),outlineRef);doc.catalog.set(PDFName.of('PageMode'),PDFName.of('UseOutlines'))}name=(document.getElementById('mergeFileName')?.value||'merged.pdf').trim().replace(/[\\/:*?"<>|]/g,'-');if(!name.toLowerCase().endsWith('.pdf'))name+='.pdf';if(name==='.pdf')name='merged.pdf';}else{doc=await loadPdf(files[0]);count=doc.getPageCount();}
 if(id==='split'){
@@ -1358,8 +1358,8 @@ if(id==='inspect'){const info='Pages: '+count+'\nTitle: '+doc.getTitle()+'\nAuth
 if(id==='textout'||id==='render'||id==='grayscale'||id==='compress'){
  const pdf=await pdfjsLib.getDocument({isEvalSupported:false,data:await fileBytes(files[0])}).promise,chosen=pageIndexes(val('textPages')||'',pdf.numPages);if(['render','grayscale','compress'].includes(id)&&chosen.length>Q24_LIMITS.rasterPages)throw Error('This operation supports up to 60 pages at a time.');
  if(id==='textout'){let all='';for(const idx of chosen){const n=idx+1,page=await pdf.getPage(n),tc=await page.getTextContent();all+='--- Page '+n+' ---\n'+tc.items.map(x=>x.str).join(' ')+'\n\n'}download(new Blob([all],{type:'text/plain'}),'extracted-text.txt','text/plain');const preview=document.createElement('textarea');preview.className='field mt-3';preview.style.cssText='font-size:16px;line-height:1.65;min-height:260px;white-space:pre-wrap';preview.readOnly=true;preview.value=all;document.querySelector('.toolpage-main')?.appendChild(preview);status.textContent='Text extracted from '+chosen.length+' page(s). Read the larger preview or download the TXT file.';return}
- if(id==='render'){const scale=1.5,base=(val('outputName')||'pdf-page').replace(/[^a-z0-9_-]/gi,'-'),target=Math.max(0,Number(val('targetImageKB'))||0)*1024,zip=typeof JSZip!=='undefined'?new JSZip():null;for(const idx of chosen){const n=idx+1,page=await pdf.getPage(n),vp=page.getViewport({scale});q24AssertCanvas(Math.ceil(vp.width),Math.ceil(vp.height));const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;let mime=target?'image/jpeg':'image/png',blob=await new Promise(r=>canvas.toBlob(r,mime,target?0.82:undefined));if(target){for(let q=.72;q>=.28&&blob.size>target;q-=.12)blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',q));}const ext=target?'jpg':'png',bytes=await blob.arrayBuffer();download(bytes,base+'-'+n+'.'+ext,mime);if(zip)zip.file(base+'-'+n+'.'+ext,bytes)}if(zip)download(await zip.generateAsync({type:'blob'}),base+'-all-pages.zip','application/zip');status.textContent='Exported '+chosen.length+' page image(s)'+(target?' with a '+(target/1024)+' KB target (may vary by page).':' as PNG')+(zip?' and one ZIP containing all pages.':'.');return}
- const nd=await PDFDocument.create(),scale=Math.max(.5,Math.min(3,Number(val('renderScale'))||(id==='compress'?1.1:1.4))),quality=id==='compress'?Math.max(.2,Math.min(.9,Number(val('quality'))||.6)):.88;
+ if(id==='render'){const scale=(Number(val('dpi'))||150)/96,exportQuality=Number(val('quality'))||.75,base=(val('outputName')||'pdf-page').replace(/[^a-z0-9_-]/gi,'-'),target=Math.max(0,Number(val('targetImageKB'))||0)*1024,zip=typeof JSZip!=='undefined'?new JSZip():null;for(const idx of chosen){const n=idx+1,page=await pdf.getPage(n),vp=page.getViewport({scale});q24AssertCanvas(Math.ceil(vp.width),Math.ceil(vp.height));const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;let mime='image/jpeg',blob=await new Promise(r=>canvas.toBlob(r,mime,exportQuality));if(target){for(let q=exportQuality-.1;q>=.28&&blob.size>target;q-=.12)blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',q));}const ext='jpg',bytes=await blob.arrayBuffer();download(bytes,base+'-'+n+'.'+ext,mime);if(zip)zip.file(base+'-'+n+'.'+ext,bytes)}if(zip)download(await zip.generateAsync({type:'blob'}),base+'-all-pages.zip','application/zip');status.textContent='Exported '+chosen.length+' page image(s)'+(target?' with a '+(target/1024)+' KB target (may vary by page).':' as JPG')+(zip?' and one ZIP containing all pages.':'.');return}
+ const nd=await PDFDocument.create(),scale=id==='compress'?Math.max(.5,Math.min(3,(Number(val('dpi'))||150)/96)):Math.max(.5,Math.min(3,Number(val('renderScale'))||1.4)),quality=id==='compress'?Math.max(.2,Math.min(.9,Number(val('quality'))||.6)):.88;
  for(const idx of chosen){const n=idx+1,page=await pdf.getPage(n),vp=page.getViewport({scale});q24AssertCanvas(Math.ceil(vp.width),Math.ceil(vp.height));const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);const ctx=canvas.getContext('2d');await page.render({canvasContext:ctx,viewport:vp}).promise;if(id==='grayscale'){const d=ctx.getImageData(0,0,canvas.width,canvas.height);for(let j=0;j<d.data.length;j+=4){const g=.299*d.data[j]+.587*d.data[j+1]+.114*d.data[j+2];d.data[j]=d.data[j+1]=d.data[j+2]=g}ctx.putImageData(d,0,0)}const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',quality)),img=await nd.embedJpg(await blob.arrayBuffer()),p=nd.addPage([img.width,img.height]);p.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}
  doc=nd;name=id==='compress'?'compressed-raster.pdf':id==='grayscale'?'grayscale.pdf':'selected-pages.pdf';
  if(id==='compress'&&Number(val('targetKB'))>0){const target=Math.max(10,Number(val('targetKB')))*1024;let best=await doc.save();let q=quality,sc=scale;for(let attempt=0;attempt<5&&best.length>target;attempt++){q=Math.max(.18,q-.12);sc=Math.max(.45,sc*.88);const retry=await PDFDocument.create();for(const idx of chosen){const n=idx+1,pg=await pdf.getPage(n),vp=pg.getViewport({scale:sc}),cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg',q)),im=await retry.embedJpg(await blob.arrayBuffer()),rp=retry.addPage([im.width,im.height]);rp.drawImage(im,{x:0,y:0,width:im.width,height:im.height})}const bytes=await retry.save();if(bytes.length<best.length){best=bytes;doc=retry}}if(best.length>target)status.textContent='Compression completed. Target size could not be reached without further quality loss; best available file is being saved.';}
@@ -1489,6 +1489,8 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
 .q24-rating-stars button.selected{color:#e28a16}
 .q24-feedback-link,.q24-report-link{display:inline-block;margin:6px 8px;color:#a45108;text-decoration:underline;font-size:12px;font-weight:750}
 @media(max-width:760px){.q24-info-grid{grid-template-columns:1fr}.q24-info-card{padding:14px}.q24-info-heading{font-size:21px}.q24-rating-stars button{font-size:28px}}
+
+.q24-feedback-panel{text-align:center!important}.q24-feedback-panel .q24-rating-stars{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important}.q24-rating-thankyou{text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:18px 12px 8px}.q24-rating-smile{font-size:42px;line-height:1.25;margin:0 0 10px}.q24-rating-thankyou-message{font-size:19px;font-weight:750;text-align:center!important;margin:0 0 16px}.q24-rating-share-question{font-size:17px;font-weight:700;text-align:center!important;margin:0 0 7px}.q24-rating-share-detail{font-size:15px;line-height:1.6;text-align:center!important;margin:0 auto 16px;max-width:560px}.q24-rating-share{display:block!important;align-self:center!important;margin:0 auto!important;border:0;border-radius:8px;background:#3157c8;color:#fff;font-size:16px;font-weight:700;padding:11px 30px;cursor:pointer}.q24-rating-share:hover{filter:brightness(.94)}
 </style>
 
 <style id="q24-merge-responsive-styles">
@@ -1711,8 +1713,9 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
  function restoreProviderRow(input){
   const modal=document.getElementById('modal');
   const row=modal?.querySelector('.q24-picker-providers');
-  if(!row)return;
   const label=input?.closest('#filePickerTop')?.querySelector('.tool-field-label');
+  if(label)label.classList.toggle('q24-picker-has-selection',!!input?.files?.length);
+  if(!row)return;
   if(label&&!label.contains(row))label.appendChild(row);
   row.dataset.q24Moved='';
  }
@@ -2253,8 +2256,309 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
  #modal.toolpage-modal .q24-preview-toolbar .q24-preview-file-name{flex:1 1 100%!important;max-width:100%!important;text-align:center!important}
 }
 
+
+/* Dark upload/drop surface across every tool; keep the orange Choose File button unchanged. */
+#modal.toolpage-modal #filePickerTop .file-picker-shell{
+ background:#263238!important;
+ border-color:#52616b!important;
+ color:#edf2f5!important;
+ box-shadow:inset 0 1px 0 #ffffff0a!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-drop-hint{
+ color:#d4dde3!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-name{
+ color:#cbd5e1!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-shell:before{
+ background:#394a55!important;
+ color:#dbeafe!important;
+}
+
+
+/* Once files are selected, replace the upload panel with the file thumbnail workspace. */
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection{display:none!important}
+#modal.toolpage-modal .q24-selected-files:not(:empty),
+#modal.toolpage-modal #filePreviewArea:not(:empty){width:100%!important;margin-top:12px!important}
+#modal.toolpage-modal .q24-selection-toolbar,
+#modal.toolpage-modal .q24-merge-toolbar{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin-left:auto!important}
+#modal.toolpage-modal .q24-selected-visual,
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file{position:relative!important}
+#modal.toolpage-modal .q24-selected-visual .q24-selected-actions,
+#modal.toolpage-modal .q24-merge-file-grid .q24-file-actions{z-index:2!important}
+
+
+/* Preserve Google Drive's native green, yellow and blue logo colours. */
+#modal.toolpage-modal .q24-picker-providers .q24-google-drive svg,
+#modal.toolpage-modal .q24-picker-providers .q24-google-drive svg path{
+ filter:none!important;opacity:1!important;
+}
+/* Slightly larger Choose File action on every tool, desktop and mobile. */
+#modal.toolpage-modal #filePickerTop .file-picker-button{
+ min-width:240px!important;
+ min-height:60px!important;
+ padding:14px 30px!important;
+ font-size:18px!important;
+ line-height:1.25!important;
+ border-radius:7px!important;
+}
+@media(max-width:640px){
+ #modal.toolpage-modal #filePickerTop .file-picker-button{
+  min-width:min(100%,250px)!important;
+  min-height:56px!important;
+  padding:13px 24px!important;
+  font-size:17px!important;
+ }
+}
+/* Compact PDF24-style settings cards: readable labels and small custom-value boxes. */
+#modal.toolpage-modal #fields{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px 12px!important;
+ align-items:start!important;
+ margin-top:14px!important;
+ padding:14px!important;
+ background:#f8fafc!important;
+ border:1px solid #e2e8f0!important;
+ border-radius:12px!important;
+}
+#modal.toolpage-modal #fields>.tool-field-label{
+ display:flex!important;
+ flex-direction:column!important;
+ min-width:0!important;
+ gap:5px!important;
+ padding:9px 10px!important;
+ color:#334155!important;
+ background:#fff!important;
+ border:1px solid #dbe3ec!important;
+ border-radius:8px!important;
+ font-size:12px!important;
+ font-weight:750!important;
+ line-height:1.35!important;
+}
+#modal.toolpage-modal #fields .field,
+#modal.toolpage-modal #fields input:not([type=file]),
+#modal.toolpage-modal #fields select{
+ width:100%!important;
+ min-width:0!important;
+ min-height:36px!important;
+ margin:0!important;
+ padding:7px 9px!important;
+ color:#1e293b!important;
+ background:#fff!important;
+ border:1px solid #cbd5e1!important;
+ border-radius:6px!important;
+ font-size:13px!important;
+ font-weight:600!important;
+ box-shadow:none!important;
+}
+#modal.toolpage-modal #fields input[type=number]{max-width:150px!important}
+#modal.toolpage-modal #fields input:focus,
+#modal.toolpage-modal #fields select:focus{outline:2px solid #93c5fd!important;border-color:#3b82f6!important}
+@media(max-width:560px){
+ #modal.toolpage-modal #fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:9px!important}
+ #modal.toolpage-modal #fields>.tool-field-label{padding:8px!important;font-size:11px!important}
+ #modal.toolpage-modal #fields .field,
+ #modal.toolpage-modal #fields input:not([type=file]),
+ #modal.toolpage-modal #fields select{font-size:12px!important;min-height:34px!important}
+}
+/* Clear, colour-coded guide hierarchy beneath the file picker on every tool. */
+#modal.toolpage-modal #toolSeoContent{
+ color:#334155!important;
+ background:#f8fafc!important;
+ border:1px solid #e2e8f0!important;
+ border-radius:14px!important;
+ padding:18px 20px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoHeading{
+ display:block!important;
+ width:100%!important;
+ margin:0 auto 9px!important;
+ padding:0 0 9px!important;
+ text-align:center!important;
+ color:#1d4ed8!important;
+ font-size:clamp(19px,2.4vw,25px)!important;
+ font-weight:800!important;
+ line-height:1.3!important;
+ border-bottom:2px solid #bfdbfe!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoIntro{
+ max-width:900px!important;
+ margin:0 auto 15px!important;
+ text-align:center!important;
+ color:#475569!important;
+ font-size:14px!important;
+ line-height:1.7!important;
+}
+#modal.toolpage-modal #toolSeoContent h3{
+ width:fit-content!important;
+ max-width:100%!important;
+ margin:16px auto 9px!important;
+ padding:6px 16px!important;
+ text-align:center!important;
+ color:#0f766e!important;
+ background:#ccfbf1!important;
+ border:1px solid #99f6e4!important;
+ border-radius:999px!important;
+ font-size:15px!important;
+ font-weight:800!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps{
+ max-width:850px!important;
+ margin:0 auto!important;
+ padding:0!important;
+ list-style:none!important;
+ counter-reset:q24-guide-step!important;
+ display:grid!important;
+ gap:8px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li{
+ counter-increment:q24-guide-step!important;
+ position:relative!important;
+ margin:0!important;
+ padding:10px 13px 10px 45px!important;
+ text-align:left!important;
+ color:#334155!important;
+ background:#fff!important;
+ border:1px solid #dbeafe!important;
+ border-left:4px solid #3b82f6!important;
+ border-radius:9px!important;
+ line-height:1.55!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li:before{
+ content:counter(q24-guide-step)!important;
+ position:absolute!important;
+ left:12px!important;
+ top:9px!important;
+ display:grid!important;
+ place-items:center!important;
+ width:23px!important;
+ height:23px!important;
+ border-radius:50%!important;
+ background:#dbeafe!important;
+ color:#1d4ed8!important;
+ font-size:12px!important;
+ font-weight:800!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq{
+ max-width:900px!important;
+ margin:0 auto!important;
+ display:grid!important;
+ gap:9px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq>div{
+ padding:11px 14px!important;
+ background:#fff!important;
+ border:1px solid #e2e8f0!important;
+ border-left:4px solid #14b8a6!important;
+ border-radius:9px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq h4{
+ color:#0f766e!important;
+ font-weight:800!important;
+ line-height:1.45!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq p{
+ margin-top:4px!important;
+ color:#475569!important;
+ line-height:1.6!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoRelated>h3{
+ color:#6d28d9!important;
+ background:#ede9fe!important;
+ border-color:#ddd6fe!important;
+}
+@media(max-width:640px){
+ #modal.toolpage-modal #toolSeoContent{padding:14px 11px!important}
+ #modal.toolpage-modal #toolSeoContent #toolSeoIntro{font-size:13px!important}
+ #modal.toolpage-modal #toolSeoContent #toolSeoSteps li{padding:9px 10px 9px 40px!important}
+}
+
+
+/* Center every instruction, guide, FAQ and related-content text consistently. */
+#modal.toolpage-modal #toolSeoContent,
+#modal.toolpage-modal #toolSeoContent *{
+ text-align:center!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoIntro{
+ font-size:16px!important;
+ line-height:1.75!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li{
+ padding:12px 14px!important;
+ font-size:16px!important;
+ line-height:1.7!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li:before{
+ left:50%!important;
+ top:-7px!important;
+ transform:translateX(-50%)!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq h4{
+ font-size:16px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq p,
+#modal.toolpage-modal #toolSeoContent p,
+#modal.toolpage-modal #toolSeoContent li,
+#modal.toolpage-modal #toolSeoContent a{
+ font-size:16px!important;
+ line-height:1.7!important;
+}
+@media(max-width:640px){
+ #modal.toolpage-modal #toolSeoContent #toolSeoIntro,
+ #modal.toolpage-modal #toolSeoContent #toolSeoSteps li,
+ #modal.toolpage-modal #toolSeoContent #toolSeoFaq h4,
+ #modal.toolpage-modal #toolSeoContent #toolSeoFaq p,
+ #modal.toolpage-modal #toolSeoContent p,
+ #modal.toolpage-modal #toolSeoContent li,
+ #modal.toolpage-modal #toolSeoContent a{
+  font-size:15px!important;
+ }
+ #modal.toolpage-modal #toolSeoContent #toolSeoSteps li{padding:15px 10px 10px!important}
+}
+
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
+
+<style id="q24-green-orange-theme">
+/* QuickTools24 tool workspace theme; original Drive/Dropbox/service logo colours remain untouched. */
+:root{--q24-green:#087f68;--q24-green-dark:#145b4b;--q24-green-soft:#eaf7f1;--q24-orange:#e56b2f;--q24-orange-soft:#fff1e7;--q24-ink:#203b36;--q24-muted:#687b73;--q24-border:#dce9e1}
+body{background:#fbfaf6!important;color:var(--q24-ink)!important}
+.tool-brand-name{color:var(--q24-ink)!important}.tool-brand-name span{color:var(--q24-orange)!important}
+.tool-brand-home{border-color:var(--q24-border)!important;color:var(--q24-green-dark)!important}
+.tool-brand-home:hover{border-color:#9acdb5!important;color:var(--q24-green)!important;background:var(--q24-green-soft)!important}
+.tool-hero{background:radial-gradient(circle at 88% 12%,#f7b98c66,transparent 30%),linear-gradient(120deg,#145b4b 0%,#087f68 62%,#0b9275 100%)!important;box-shadow:0 18px 42px #145b4b26!important}
+.tool-hero-kicker{color:#c9f0dc!important}.tool-hero p{color:#e2f5e9!important}
+.tool-hero-pills span{border-color:#ffffff45!important;background:#ffffff14!important;color:#f2fff7!important}
+.tool-workspace{border-color:var(--q24-border)!important}
+.tool-workspace-heading .tool-workspace-icon{background:var(--q24-green-soft)!important;color:var(--q24-green)!important}
+.tool-workspace-heading h2{color:var(--q24-ink)!important}
+.toolpage-modal{background:#f4f8f4!important}
+.toolpage-sidebar{border-color:var(--q24-border)!important}
+.toolpage-link:hover,.toolpage-link.active{background:var(--q24-green-soft)!important;color:var(--q24-green-dark)!important}
+.toolpage-back{color:var(--q24-green)!important}
+.btn{background:var(--q24-green)!important;color:#fff!important}
+.btn:hover{background:var(--q24-green-dark)!important}
+.file-picker-shell{border-color:#9acdb5!important;background:#eaf7f1!important;color:var(--q24-green-dark)!important}
+.file-picker-shell:focus-within{outline-color:#bce8d3!important}
+#modal.toolpage-modal #filePickerTop .file-picker-button{background:var(--q24-orange)!important;color:#fff!important}
+#modal.toolpage-modal #filePickerTop .file-picker-button:hover{background:#c95722!important}
+#modal.toolpage-modal #fields{background:#f3f8f4!important;border-color:var(--q24-border)!important}
+#modal.toolpage-modal #fields>.tool-field-label{border-color:var(--q24-border)!important}
+#modal.toolpage-modal #fields input:focus,#modal.toolpage-modal #fields select:focus{outline-color:#9acdb5!important;border-color:var(--q24-green)!important}
+#modal.toolpage-modal #toolSeoContent{background:#f4faf6!important;border-color:var(--q24-border)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoHeading{color:var(--q24-green-dark)!important;border-color:#bce8d3!important}
+#modal.toolpage-modal #toolSeoContent h3{color:var(--q24-green-dark)!important;background:#e3f5eb!important;border-color:#bce8d3!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li{border-color:#d9eade!important;border-left-color:var(--q24-green)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li:before{background:var(--q24-green-soft)!important;color:var(--q24-green-dark)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq>div{border-color:var(--q24-border)!important;border-left-color:var(--q24-green)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq h4{color:var(--q24-green-dark)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoRelated>h3{color:#a94d1d!important;background:var(--q24-orange-soft)!important;border-color:#f2c7a7!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#9acdb5!important}
+</style>
+
 </body>
 </html>

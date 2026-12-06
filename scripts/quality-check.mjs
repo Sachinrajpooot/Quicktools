@@ -67,7 +67,7 @@ const requiredToolFeatures = [
   ["file picker drag-and-drop", "shell.addEventListener('drop'"],
   ["PDF merge page mode", "window.q24MergePagesReady=true"],
   ["JPG/PNG input for PDF merge", "application/pdf,image/png,image/jpeg"],
-  ["custom-KB image compression", "'img-compress':[['Target size in KB'"],
+  ["custom-KB image compression", "'img-compress':[['Custom photo size (KB)'"],
   ["split at selected page boundaries", "if(mode==='selected')"],
   ["independent PDF crop edges", "['Top edge to crop (points)','number','cropTop'"],
   ["signature image upload", "document.getElementById('signatureImage')"],
@@ -81,7 +81,7 @@ const requiredToolFeatures = [
   ["existing page preview controls", "q24-preview-dialog"],
   ["existing PDF page rotation controls", "const rotateLeft=document.createElement('button')"],
   ["existing merge settings", "q24-merge-settings"],
-  ["visible Google Drive and Dropbox picker options", "drive.innerHTML+='<span class=\"provider-label\">Google Drive</span>'"],
+  ["visible Google Drive and Dropbox picker options", "drive.className='q24-cloud-button q24-google-drive'"],
   ["large file preview popup", "overlay.className='q24-file-lightbox'"],
   ["tool-specific information section", "q24-tool-information"],
   ["tool-specific feature lists", "const toolFeatures={"],
@@ -222,6 +222,49 @@ for (const sitemapUrl of sitemapUrls) {
   if (/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(targetHtml)) {
     errors.push("Noindex page must not be listed in sitemap: " + sitemapUrl);
   }
+}
+
+// Homepage banner and logo-only cloud picker regression checks.
+const bannerPath = path.join(root, "assets", "quicktools24-home-banner.svg");
+if (!fs.existsSync(bannerPath)) {
+  errors.push("Missing approved single-banner artwork: assets/quicktools24-home-banner.svg");
+} else {
+  const bannerSvg = fs.readFileSync(bannerPath, "utf8");
+  if (!bannerSvg.includes("<svg") || !bannerSvg.includes("viewBox=") || !bannerSvg.includes("QuickTools24")) {
+    errors.push("Homepage banner artwork is not a valid QuickTools24 SVG asset.");
+  }
+}
+if (!homeRuntime.includes('src="/assets/quicktools24-home-banner.svg"')) {
+  errors.push("Homepage must render the single responsive QuickTools24 banner.");
+}
+if (homeRuntime.includes('<div class="q24-home-mascot"')) {
+  errors.push("Old multi-mascot homepage artwork must be removed.");
+}
+if (!homeRuntime.includes("q24-responsive-home-banner") || !homeRuntime.includes("width:100vw!important")) {
+  errors.push("Homepage banner must use the full viewport width.");
+}
+if (toolRuntime.includes('drive.innerHTML+=\'<span class="provider-label">Google Drive</span>\'' ) ||
+    toolRuntime.includes('dropbox.innerHTML+=\'<span class="provider-label">Dropbox</span>\'')) {
+  errors.push("Google Drive and Dropbox picker buttons must remain logo-only.");
+}
+for (const [brand, marker] of [
+  ["Google Drive green", 'fill="#00832d"'],
+  ["Google Drive yellow", 'fill="#ffba00"'],
+  ["Google Drive blue", 'fill="#0066da"'],
+  ["Dropbox blue", 'fill="#0061ff"']
+]) if (!toolRuntime.includes(marker)) errors.push("Missing original-colour cloud logo component: " + brand);
+if (!toolRuntime.includes("#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-add-files{display:none!important;}")) {
+  errors.push("The Add files control must stay hidden until the selected-file workspace is shown.");
+}
+const workerRuntime = fs.readFileSync(path.join(root, "worker/index.js"), "utf8");
+for (const [feature, marker] of [
+  ["rating submission endpoint", 'path==="/api/rating"'],
+  ["admin-only ratings endpoint", 'path==="/api/ratings"'],
+  ["daily rating limit", 'rating-rate:'],
+  ["rating storage", '"rating:"+id']
+]) if (!workerRuntime.includes(marker)) errors.push("Missing rating backend feature: " + feature);
+if (!workerRuntime.includes('const s=await session(request,env);if(!s)return json({error:"Please sign in again."},401);')) {
+  errors.push("Tool ratings must remain behind admin authentication.");
 }
 
 if (errors.length) {
