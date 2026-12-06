@@ -67,7 +67,7 @@ const requiredToolFeatures = [
   ["file picker drag-and-drop", "shell.addEventListener('drop'"],
   ["PDF merge page mode", "window.q24MergePagesReady=true"],
   ["JPG/PNG input for PDF merge", "application/pdf,image/png,image/jpeg"],
-  ["custom-KB image compression", "'img-compress':[['Target size in KB'"],
+  ["custom-KB image compression", "'img-compress':[['Custom photo size (KB)'"],
   ["split at selected page boundaries", "if(mode==='selected')"],
   ["independent PDF crop edges", "['Top edge to crop (points)','number','cropTop'"],
   ["signature image upload", "document.getElementById('signatureImage')"],
