@@ -1077,7 +1077,7 @@ async function q24ImageDimensions(file,kind){
  if(!width||!height||!Number.isFinite(width*height))throw new Error('Could not safely read image dimensions. Save the image as JPG or PNG and try again.');
  return {width,height};
 }
-function q24AssertCanvas(width,height){if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1||width>Q24_LIMITS.canvasSide||height>Q24_LIMITS.canvasSide||width*height>Q24_LIMITS.canvasPixels)throw new Error('This image is too large for safe processing on this device. Reduce the dimensions and try again (maximum 4096 px per side and 12 megapixels).')}
+function q24AssertCanvas(width,height){if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1||width>Q24_LIMITS.canvasSide||height>Q24_LIMITS.canvasSide||width*height>Q24_LIMITS.canvasPixels)throw new Error('This image is larger than the processing limit. Reduce the dimensions and try again (maximum 4096 px per side and 12 megapixels).')}
 async function q24ValidateFiles(id,files){
  const imageMode=id==='images'||id==='bg-remove'||id.startsWith('img-');
  const expectedKind=id==='merge'?'mixed':imageMode?'image':(id==='create'||id.startsWith('txt-')?'text':'pdf');
@@ -1088,7 +1088,7 @@ async function q24ValidateFiles(id,files){
  if(imageMode){
   if(files.length>Q24_LIMITS.imageCount)throw new Error('Please select no more than 40 images at a time.');
   const total=files.reduce((n,f)=>n+f.size,0);if(total>Q24_LIMITS.imageTotal)throw new Error('Selected images exceed the 40 MB total limit.');
-  let totalPixels=0;for(const f of files){if(f.size>Q24_LIMITS.imageFile)throw new Error('Each image must be 15 MB or smaller: '+f.name);const kind=await q24ImageKind(f);if(!kind)throw new Error('Unsupported or invalid image file: '+f.name);if(id==='images'&&!['png','jpeg'].includes(kind))throw new Error('Images to PDF accepts PNG and JPG files only.');const dimensions=await q24ImageDimensions(f,kind),pixels=dimensions.width*dimensions.height;if(id!=='images'&&pixels>Q24_LIMITS.imagePixels)throw new Error('An image exceeds the 24-megapixel source limit: '+f.name);totalPixels+=pixels;if(id==='images'&&total>Q24_LIMITS.imageTotal)throw new Error('Selected images exceed the 40 MB total limit.');if(id==='bg-remove'&&pixels>8000000)throw new Error('Background removal is limited to 8 megapixels to protect mobile devices.');}
+  let totalPixels=0;for(const f of files){if(f.size>Q24_LIMITS.imageFile)throw new Error('Each image must be 15 MB or smaller: '+f.name);const kind=await q24ImageKind(f);if(!kind)throw new Error('Unsupported or invalid image file: '+f.name);if(id==='images'&&!['png','jpeg'].includes(kind))throw new Error('Images to PDF accepts PNG and JPG files only.');const dimensions=await q24ImageDimensions(f,kind),pixels=dimensions.width*dimensions.height;if(id!=='images'&&pixels>Q24_LIMITS.imagePixels)throw new Error('An image exceeds the 24-megapixel source limit: '+f.name);totalPixels+=pixels;if(id==='images'&&total>Q24_LIMITS.imageTotal)throw new Error('Selected images exceed the 40 MB total limit.');if(id==='bg-remove'&&pixels>8000000)throw new Error('Background removal supports images up to 8 megapixels.');}
   return;
  }
  if(id==='merge'&&files.length<2)throw new Error('Choose at least two PDF or image files to merge.');
