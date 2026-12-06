@@ -925,7 +925,7 @@ function setupToolFilePreview(id){
     }
     const note=document.createElement('p');note.className='text-xs muted mt-2';note.textContent=window.q24MergePages.length+' pages loaded. Excluded pages will not be added to the merged PDF.';fileCount.textContent=sourceFiles.length+' files · '+window.q24MergePages.length+' pages';pagePanel.appendChild(note);window.q24MergePagesReady=true;
    };
-   const sync=()=>{const dt=new DataTransfer(),ordered=orderedFiles();ordered.forEach(file=>dt.items.add(file));fileInput.files=dt.files;window.q24MergeFiles=ordered;renderPages().catch(error=>{window.q24MergePagesReady=false;const note=document.createElement('p');note.className='text-sm muted';note.textContent='Page previews could not be loaded: '+error.message;pagePanel.replaceChildren(note)})};
+   const sync=()=>{const dt=new DataTransfer(),ordered=orderedFiles();ordered.forEach(file=>dt.items.add(file));fileInput.files=dt.files;window.q24MergeFiles=ordered;[...list.children].forEach((row,index)=>row.dataset.q24FileIndex=String(index));renderPages().catch(error=>{window.q24MergePagesReady=false;const note=document.createElement('p');note.className='text-sm muted';note.textContent='Page previews could not be loaded: '+error.message;pagePanel.replaceChildren(note)})};
    sourceFiles.forEach((file,i)=>{
     const row=document.createElement('div');row.className='q-sort-file';row.draggable=true;row.dataset.i=i;
     const grip=document.createElement('span');grip.textContent='☷';
