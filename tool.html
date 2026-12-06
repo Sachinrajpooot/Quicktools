@@ -762,7 +762,7 @@ function setupToolFilePreview(id){
  if(id!=='merge'){
   let selectionFiles=[],selectionSync=false,selectionRun=0,previewUrls=[];
   const renderSelection=async()=>{
-   if(selectionSync){selectionSync=false;selectionFiles=[...fileInput.files];}
+   if(selectionSync||fileInput.dataset.q24ReplaceFiles==='1'){selectionSync=false;delete fileInput.dataset.q24ReplaceFiles;selectionFiles=[...fileInput.files];}
    else{
     const incoming=[...fileInput.files];
     if(fileInput.multiple&&selectionFiles.length){const merged=[...selectionFiles];incoming.forEach(file=>{if(!merged.some(old=>old.name===file.name&&old.size===file.size&&old.lastModified===file.lastModified))merged.push(file)});const dt=new DataTransfer();merged.forEach(file=>dt.items.add(file));fileInput.files=dt.files;selectionFiles=merged;}
@@ -2115,7 +2115,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
     const bytes=await doc.save();const updated=new File([bytes],file.name,{type:'application/pdf',lastModified:Date.now()});
     const all=[...(input.files||[])];const match=all.findIndex(item=>item===file||signature(item)===signature(file));if(match>=0)all[match]=updated;
     const dt=new DataTransfer();all.forEach(item=>dt.items.add(item));state.files[ state.index ]=updated;
-    window.q24SuppressAutoViewer=true;input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(()=>{window.q24SuppressAutoViewer=false},0);
+    window.q24SuppressAutoViewer=true;input.dataset.q24ReplaceFiles='1';input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(()=>{window.q24SuppressAutoViewer=false},0);
     render();
    }catch(error){alert('This PDF page could not be rotated: '+(error?.message||'Unknown error'));}
   }
