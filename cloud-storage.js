@@ -21,11 +21,11 @@
   }
   function addFiles(input, files) {
     if (!files.length) return;
-    const previous = input.multiple && input.id === "files"
-      ? (window.q24MergeFiles || [])
-      : [...input.files];
+    const isMerge = input.multiple && document.getElementById("mtitle")?.textContent === "Merge PDF";
+    const previous = !input.multiple ? [] : (isMerge ? (window.q24MergeFiles || []) : [...input.files]);
+    const incoming = input.multiple ? files : files.slice(0, 1);
     const unique = [...previous];
-    for (const file of files) {
+    for (const file of incoming) {
       if (!unique.some(old => old.name === file.name && old.size === file.size && old.lastModified === file.lastModified)) unique.push(file);
     }
     const transfer = new DataTransfer();
