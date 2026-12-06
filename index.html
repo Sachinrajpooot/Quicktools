@@ -493,7 +493,7 @@ function toolPageUrl(id){return '/tool.html?tool='+encodeURIComponent(id);}
 
 let active=null, selected=[];
 const homepagePopularIds=['merge','compress','split','images','render','crop','signature','img-resizekb','img-compress','img-crop'];
-function renderTools(list=allTools){const query=document.getElementById('search')?.value.trim();const ordered=query?list:[...homepagePopularIds.map(id=>list.find(t=>t[0]===id)).filter(Boolean),...list.filter(t=>!homepagePopularIds.includes(t[0]))];document.getElementById('grid').innerHTML=ordered.map((t,index)=>{const category=t[0].startsWith('img-')||t[0]==='bg-remove'||t[0]==='images'?'Image':t[0].startsWith('txt-')?'Text':'PDF';return '<a class="tool-card" data-tool="'+t[0]+'" href="'+toolPageUrl(t[0])+'"><div class="tool-card-top"><span class="tool-card-icon">'+t[3]+'</span><span class="tool-card-category">'+category+'</span></div><div class="tool-card-title">'+t[1]+'</div><div class="tool-card-desc">'+t[2]+'</div><div class="tool-card-action"><span>Choose File</span><span aria-hidden="true">→</span></div></a>'}).join('')}
+function renderTools(list=allTools){const query=document.getElementById('search')?.value.trim();const ordered=query?list:[...homepagePopularIds.map(id=>list.find(t=>t[0]===id)).filter(Boolean),...list.filter(t=>!homepagePopularIds.includes(t[0]))];document.getElementById('grid').innerHTML=ordered.map((t,index)=>{const category=t[0].startsWith('img-')||t[0]==='bg-remove'||t[0]==='images'?'Image':t[0].startsWith('txt-')?'Text':'PDF';return '<a class="tool-card" data-tool="'+t[0]+'" href="'+toolPageUrl(t[0])+'"><div class="tool-card-top"><span class="tool-card-icon">'+t[3]+'</span><span class="tool-card-category">'+category+'</span></div><div class="tool-card-title">'+t[1]+'</div><div class="tool-card-desc">'+t[2]+'</div></a>'}).join('')}
  function filterTools(){const q=document.getElementById('search').value.toLowerCase();renderTools(allTools.filter(t=>(t[1]+' '+t[2]).toLowerCase().includes(q)))}
 async function sendContact(event){event.preventDefault();const form=event.currentTarget,name=document.getElementById('contactName').value.trim(),email=document.getElementById('contactEmail').value.trim(),subject=document.getElementById('contactSubject').value.trim(),message=document.getElementById('contactMessage').value.trim(),status=document.getElementById('contactStatus'),button=form.querySelector('button[type="submit"]');if(!name||!email||!subject||!message)return;button.disabled=true;button.textContent='Sending…';status.className='text-sm font-semibold text-indigo-700';status.textContent='Sending your message…';try{const r=await fetch('https://quicktools24-admin.sachindonmuz.workers.dev/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,email,subject,message})}),d=await r.json();if(!r.ok)throw new Error(d.error||'Could not send your message.');button.textContent='Message Sent ✓';button.className='btn bg-emerald-600';status.className='text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2';status.textContent='✓ Your message has been saved successfully. Thank you!';form.reset();}catch(e){button.textContent='Try Again';button.className='btn';status.className='text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2';status.textContent='✕ '+e.message+' Please try again later or email sachindonmuz@gmail.com.';}finally{button.disabled=false;}}
 
@@ -652,5 +652,28 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", () => naviga
 .q24-mascot-copy>span:last-child{font-size:11px!important;line-height:1.4!important}
 @media(max-width:640px){.home-hero{padding-left:4px!important;padding-right:4px!important}.q24-home-mascot{width:100%!important;max-width:100%!important;margin:10px auto 12px!important;padding:5px 0!important}.q24-mascot-art{width:100%!important}.q24-mascot-art svg{max-height:92px!important}.q24-mascot-copy strong{font-size:15px!important}}
 </style>
+
+<style id="q24-compact-centered-home-tool-cards">
+/* Homepage tool directory: remove the Choose File row and keep every card compact and centered. */
+#grid .tool-card{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ min-height:0!important;height:auto!important;padding:10px 10px 11px!important;gap:0!important;text-align:center!important
+}
+#grid .tool-card-top{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:4px!important;width:100%!important;margin:0 0 5px!important
+}
+#grid .tool-card-icon{margin:0 auto!important}
+#grid .tool-card-category{display:block!important;margin:0 auto!important;text-align:center!important}
+#grid .tool-card-title{width:100%!important;text-align:center!important;margin:0 auto!important}
+#grid .tool-card-desc{width:100%!important;text-align:center!important;margin:4px auto 0!important;flex:0 0 auto!important}
+#grid .tool-card-action{display:none!important}
+@media(max-width:640px){
+ #grid .tool-card{padding:8px 7px 9px!important}
+ #grid .tool-card-top{gap:3px!important;margin-bottom:4px!important}
+ #grid .tool-card-desc{margin-top:3px!important}
+}
+</style>
+
 </body></html>
 
