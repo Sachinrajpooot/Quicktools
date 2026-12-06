@@ -2169,6 +2169,17 @@ body.q24-tool-dark #modal.toolpage-modal .q24-tool-theme,body.q24-tool-dark #mod
  background:#eef6ff!important;
  border-color:#d8e8f8!important;
 }
+/* Align only Drive, Dropbox and add-files controls flush to the right edge. */
+#modal.toolpage-modal #filePickerTop .q24-picker-providers{
+ display:flex!important;
+ width:100%!important;
+ justify-content:flex-end!important;
+ margin-left:auto!important;
+ margin-right:0!important;
+ padding-left:0!important;
+ padding-right:0!important;
+ align-self:stretch!important;
+}
 /* Keep Drive and other cloud-provider logos on a clean, transparent surface. */
 #modal.toolpage-modal .q24-picker-providers .q24-cloud-button,
 #modal.toolpage-modal .q24-picker-providers .q24-add-files{
