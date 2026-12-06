@@ -469,6 +469,28 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
    const add=document.createElement('button');add.type='button';add.className='q24-cloud-button q24-add-files';add.textContent='+';add.title='Add files';add.setAttribute('aria-label','Add files');add.onclick=()=>input.click();
    providers.append(drive,dropbox,add);wrap.appendChild(providers);
   }
+  // Extra file fields (such as a signature image) also receive the same large preview.
+  if(id!=='files'){
+   const extraHost=document.createElement('div');extraHost.className='q24-selected-files q24-extra-selected-files';extraHost.setAttribute('aria-live','polite');wrap.appendChild(extraHost);
+   input.addEventListener('change',async()=>{
+    extraHost.replaceChildren();
+    for(const file of [...input.files]){
+     const card=document.createElement('article');card.className='q24-selected-card';
+     const visual=document.createElement('div');visual.className='q24-selected-visual';
+     const isImage=file.type.startsWith('image/');
+     if(isImage){const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Preview of '+file.name;visual.appendChild(img);}
+     else if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){
+      const canvas=document.createElement('canvas');visual.appendChild(canvas);
+      try{const pdf=await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;const page=await pdf.getPage(1),base=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(1,170/base.width,205/base.height)});canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;}catch(error){const fallback=document.createElement('span');fallback.className='q24-selected-filetype';fallback.textContent='PDF';canvas.replaceWith(fallback);}
+     }else{const fallback=document.createElement('span');fallback.className='q24-selected-filetype';fallback.textContent=(file.name.split('.').pop()||'FILE').slice(0,4).toUpperCase();visual.appendChild(fallback);}
+     const actions=document.createElement('div');actions.className='q24-selected-actions';
+     const zoom=document.createElement('button');zoom.type='button';zoom.textContent='⌕';zoom.title='Zoom preview';zoom.setAttribute('aria-label','Zoom '+file.name);zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.className='q24-lightbox-close';close.textContent='×';close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=isImage?document.createElement('img'):document.createElement('iframe');preview.src=url;if(isImage)preview.alt=file.name;else preview.title=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay)};
+     const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title='Delete file';remove.setAttribute('aria-label','Delete '+file.name);remove.onclick=()=>{const dt=new DataTransfer();[...input.files].filter(item=>item!==file).forEach(item=>dt.items.add(item));input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))};
+     actions.append(zoom,remove);visual.appendChild(actions);
+     const name=document.createElement('div');name.className='q24-selected-name';name.textContent=file.name;card.append(visual,name);extraHost.appendChild(card);
+    }
+   });
+  }
  }else{
   input=document.createElement('input');input.type=type;input.id=id;input.placeholder=placeholder;input.className='field mt-1';
   if(type==='number'&&placeholder)input.value=placeholder;if(type==='number'&&id==='opacity'){input.min='0.05';input.max='1';input.step='0.05'}
