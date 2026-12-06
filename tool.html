@@ -530,7 +530,7 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
   wrap.append(shell,filename);
   if(type==='file'){
    const providers=document.createElement('div');providers.className='q24-picker-providers';
-   const drive=document.createElement('button');drive.type='button';drive.className='q24-cloud-button q24-google-drive';drive.dataset.cloudProvider='google';drive.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#00832d" d="M15.2 2h11.2L11.2 28H0z"/><path fill="#0066da" d="M15.2 2h11.2L48 39H36.8z"/><path fill="#00ac47" d="M0 28h11.2l6.4 11H6.4z"/><path fill="#2684fc" d="M17.6 28H48l-6.4 11H24z"/><path fill="#ffba00" d="M26.4 2 48 39H36.8L15.2 2z" opacity=".0"/></svg>';drive.title='Choose files from Google Drive';drive.setAttribute('aria-label','Google Drive');drive.onclick=()=>window.Q24CloudStorage?.open('google',input);
+   const drive=document.createElement('button');drive.type='button';drive.className='q24-cloud-button q24-google-drive';drive.dataset.cloudProvider='google';drive.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true" focusable="false"><path fill="#00832d" d="M15.2 2h11.2L11.2 28H0z"/><path fill="#ffba00" d="M26.4 2h11.2L48 28H36.8z"/><path fill="#0066da" d="M11.2 28H48l-6.4 11H6.4z"/></svg>';drive.title='Choose files from Google Drive';drive.setAttribute('aria-label','Google Drive');drive.onclick=()=>window.Q24CloudStorage?.open('google',input);
    const dropbox=document.createElement('button');dropbox.type='button';dropbox.className='q24-cloud-button q24-dropbox';dropbox.dataset.cloudProvider='dropbox';dropbox.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#0061ff" d="m14 2 10 7-10 7L4 9zm20 0 10 7-10 7-10-7zM4 22l10-7 10 7-10 7zm30-7 10 7-10 7-10-7zM14 32l10-7 10 7-10 7z"/></svg>';dropbox.title='Choose files from Dropbox';dropbox.setAttribute('aria-label','Dropbox');dropbox.onclick=()=>window.Q24CloudStorage?.open('dropbox',input);
    const add=document.createElement('button');add.type='button';add.className='q24-cloud-button q24-add-files';add.textContent='+';add.title='Add files';add.setAttribute('aria-label','Add files');add.onclick=()=>input.click();
    drive.innerHTML+='<span class="provider-label">Google Drive</span>';dropbox.innerHTML+='<span class="provider-label">Dropbox</span>';providers.append(drive,dropbox,add);wrap.appendChild(providers);
@@ -2289,6 +2289,11 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
 #modal.toolpage-modal .q24-merge-file-grid .q24-file-actions{z-index:2!important}
 
 
+/* Preserve Google Drive's native green, yellow and blue logo colours. */
+#modal.toolpage-modal .q24-picker-providers .q24-google-drive svg,
+#modal.toolpage-modal .q24-picker-providers .q24-google-drive svg path{
+ filter:none!important;opacity:1!important;
+}
 /* Clear, colour-coded guide hierarchy beneath the file picker on every tool. */
 #modal.toolpage-modal #toolSeoContent{
  color:#334155!important;
