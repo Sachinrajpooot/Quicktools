@@ -321,6 +321,43 @@ body{background:#f5f7fb;color:#172033} .tool{background:white;border:1px solid #
  #modal.toolpage-modal .q24-tool-benefits b{font-size:15px!important;width:14px!important;height:14px!important}
 }
 
+
+/* Match PDF24's upload drop-zone tone and keep cloud icon/button surfaces unified. */
+#modal.toolpage-modal #filePickerTop .tool-field-label{
+ background:#f7f7f7!important;border-color:#e0e0e0!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-shell{
+ background:#f2f3f4!important;border:1px dashed #b9bec3!important;
+ color:#343a40!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-button{
+ background:#e85d42!important;border:1px solid #e85d42!important;
+ color:#fff!important;
+}
+#modal.toolpage-modal .q24-picker-providers .q24-cloud-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;padding:7px 12px!important;
+ border:1px solid #e0e3e6!important;border-radius:6px!important;
+ background:#fff!important;color:#3f474e!important;box-shadow:none!important;
+}
+#modal.toolpage-modal .q24-picker-providers .q24-cloud-button svg{
+ display:block!important;flex:0 0 23px!important;width:23px!important;height:23px!important;
+ padding:0!important;margin:0!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#modal.toolpage-modal .q24-picker-providers .q24-cloud-button .provider-label{
+ display:inline!important;background:transparent!important;color:inherit!important;
+ padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;
+}
+#modal.toolpage-modal .q24-picker-providers .q24-cloud-button.q24-google-drive,
+#modal.toolpage-modal .q24-picker-providers .q24-cloud-button.q24-dropbox{
+ background:#fff!important;
+}
+@media(max-width:700px){
+ #modal.toolpage-modal #filePickerTop .file-picker-shell{background:#f2f3f4!important}
+ #modal.toolpage-modal .q24-picker-providers .q24-cloud-button{min-height:40px!important}
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6462138886231010"
      crossorigin="anonymous"></script>
