@@ -2222,6 +2222,27 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
 
 /* Show cloud storage provider logos only; hide their text names. */
 #modal.toolpage-modal .q24-picker-providers .q24-cloud-button .provider-label{display:none!important;}
+
+/* Match the requested pale-blue upload panel, without recolouring Choose File. */
+#modal.toolpage-modal #filePickerTop .tool-field-label{
+ background:#eef6ff!important;
+ border:1px solid #d6e8fa!important;
+}
+/* Keep Drive and Dropbox in their original SVG brand colours, with no button tile. */
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-cloud-button{
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;box-shadow:none!important;padding:6px!important;
+ filter:none!important;opacity:1!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-cloud-button svg{
+ filter:none!important;opacity:1!important;
+}
+/* The plus/Add control belongs beside selected files, not in the initial picker. */
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-add-files{display:none!important;}
+#modal.toolpage-modal #q24SelectedFiles .q24-picker-providers .q24-add-files,
+#modal.toolpage-modal #filePreviewArea .q24-picker-providers .q24-add-files{
+ display:inline-flex!important;
+}
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
