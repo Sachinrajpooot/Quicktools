@@ -256,7 +256,8 @@ for (const [brand, marker] of [
 if (!toolRuntime.includes("#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-add-files{display:none!important;}")) {
   errors.push("The Add files control must stay hidden until the selected-file workspace is shown.");
 }
-const filePreviewRuntime = toolRuntime.slice(toolRuntime.indexOf("function setupToolFilePreview"), toolRuntime.indexOf("function setupSignaturePad"));
+const filePreviewStart = toolRuntime.indexOf("function setupToolFilePreview");
+const filePreviewRuntime = toolRuntime.slice(filePreviewStart, filePreviewStart + 16000);
 if (!filePreviewRuntime.includes("let pdfCanvas=null;") || !filePreviewRuntime.includes("pdfCanvas.width=Math.ceil(vp.width)")) {
   errors.push("PDF first-page previews must keep the canvas reference in scope after asynchronous loading.");
 }
