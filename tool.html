@@ -540,8 +540,8 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
    const extraHost=document.createElement('div');extraHost.className='q24-selected-files q24-extra-selected-files';extraHost.setAttribute('aria-live','polite');wrap.appendChild(extraHost);
    input.addEventListener('change',async()=>{
     extraHost.replaceChildren();
-    for(const file of [...input.files]){
-     const card=document.createElement('article');card.className='q24-selected-card';
+    for(const [fileIndex,file] of [...input.files].entries()){
+     const card=document.createElement('article');card.className='q24-selected-card';card.dataset.q24FileIndex=String(fileIndex);
      const visual=document.createElement('div');visual.className='q24-selected-visual';
      const isImage=file.type.startsWith('image/');
      if(isImage){const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Preview of '+file.name;visual.appendChild(img);}
@@ -1824,7 +1824,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
  },true);
  // Replace the old basic image/PDF zoom action with the full page-control viewer.
  document.addEventListener('click',event=>{
-  const button=event.target.closest('.q24-selected-actions button[title="Zoom preview"], .q24-file-actions button[title*="Zoom"], .q24-file-actions button[aria-label*="Zoom"]');
+  const button=event.target.closest('.q24-selected-actions .q24-preview-zoom, .q24-file-actions button[title*="Zoom"], .q24-file-actions button[aria-label*="Zoom"]');
   if(!button)return;
   const card=button.closest('.q24-selected-card,.q-sort-file');if(!card)return;
   const filename=card.querySelector('.q24-selected-name,.q-sort-name')?.textContent?.trim();
