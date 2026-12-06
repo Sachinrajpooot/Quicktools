@@ -464,8 +464,8 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
   wrap.append(shell,filename);
   if(type==='file'){
    const providers=document.createElement('div');providers.className='q24-picker-providers';
-   const drive=document.createElement('button');drive.type='button';drive.className='q24-cloud-button q24-google-drive';drive.dataset.cloudProvider='google';drive.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#00832d" d="M15.2 2h11.2L11.2 28H0z"/><path fill="#0066da" d="M15.2 2h11.2L48 39H36.8z"/><path fill="#00ac47" d="M0 28h11.2l6.4 11H6.4z"/><path fill="#2684fc" d="M17.6 28H48l-6.4 11H24z"/><path fill="#ffba00" d="M26.4 2 48 39H36.8L15.2 2z" opacity=".0"/></svg><span>Google Drive</span>';drive.title='Choose files from Google Drive';drive.setAttribute('aria-label','Google Drive');drive.onclick=()=>window.Q24CloudStorage?.open('google',input);
-   const dropbox=document.createElement('button');dropbox.type='button';dropbox.className='q24-cloud-button q24-dropbox';dropbox.dataset.cloudProvider='dropbox';dropbox.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#0061ff" d="m14 2 10 7-10 7L4 9zm20 0 10 7-10 7-10-7zM4 22l10-7 10 7-10 7zm30-7 10 7-10 7-10-7zM14 32l10-7 10 7-10 7z"/></svg><span>Dropbox</span>';dropbox.title='Choose files from Dropbox';dropbox.setAttribute('aria-label','Dropbox');dropbox.onclick=()=>window.Q24CloudStorage?.open('dropbox',input);
+   const drive=document.createElement('button');drive.type='button';drive.className='q24-cloud-button q24-google-drive';drive.dataset.cloudProvider='google';drive.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#00832d" d="M15.2 2h11.2L11.2 28H0z"/><path fill="#0066da" d="M15.2 2h11.2L48 39H36.8z"/><path fill="#00ac47" d="M0 28h11.2l6.4 11H6.4z"/><path fill="#2684fc" d="M17.6 28H48l-6.4 11H24z"/><path fill="#ffba00" d="M26.4 2 48 39H36.8L15.2 2z" opacity=".0"/></svg>';drive.title='Choose files from Google Drive';drive.setAttribute('aria-label','Google Drive');drive.onclick=()=>window.Q24CloudStorage?.open('google',input);
+   const dropbox=document.createElement('button');dropbox.type='button';dropbox.className='q24-cloud-button q24-dropbox';dropbox.dataset.cloudProvider='dropbox';dropbox.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#0061ff" d="m14 2 10 7-10 7L4 9zm20 0 10 7-10 7-10-7zM4 22l10-7 10 7-10 7zm30-7 10 7-10 7-10-7zM14 32l10-7 10 7-10 7z"/></svg>';dropbox.title='Choose files from Dropbox';dropbox.setAttribute('aria-label','Dropbox');dropbox.onclick=()=>window.Q24CloudStorage?.open('dropbox',input);
    providers.append(drive,dropbox);wrap.appendChild(providers);
   }
  }else{
@@ -785,12 +785,12 @@ function setupToolFilePreview(id){
    const incomingFiles=[...fileInput.files],previousFiles=window.q24MergeFiles||[];let sourceFiles=[...previousFiles,...incomingFiles.filter(file=>!previousFiles.some(old=>old===file))];
    if(!sourceFiles.length){window.q24MergePages=[];return;}
    const hint=document.createElement('p');hint.className='text-xs muted';hint.textContent='Drag files to change their order.';host.appendChild(hint);
-   const toolbar=document.createElement('div');toolbar.className='q24-merge-toolbar';
+   const toolbar=document.createElement('div');toolbar.className='q24-merge-toolbar';const fileCount=document.createElement('span');fileCount.className='q24-selection-count';fileCount.textContent=sourceFiles.length+' files · loading page count…';
    const viewButton=document.createElement('button');viewButton.type='button';viewButton.textContent='☷ List';
    const azButton=document.createElement('button');azButton.type='button';azButton.textContent='A–Z';
    const zaButton=document.createElement('button');zaButton.type='button';zaButton.textContent='Z–A';
    const addButton=document.createElement('button');addButton.type='button';addButton.textContent='+ Add files';addButton.onclick=()=>fileInput.click();
-   toolbar.append(viewButton,azButton,zaButton,addButton);host.appendChild(toolbar);
+   toolbar.append(fileCount,viewButton,azButton,zaButton,addButton);host.appendChild(toolbar);
    const list=document.createElement('div');list.className='q24-merge-file-grid';host.appendChild(list);
    viewButton.onclick=()=>{const compact=list.classList.toggle('q24-merge-list-view');viewButton.textContent=compact?'▦ Grid':'☷ List'};
    const sortFiles=direction=>{const rows=[...list.children].sort((a,b)=>sourceFiles[Number(a.dataset.i)].name.localeCompare(sourceFiles[Number(b.dataset.i)].name,undefined,{numeric:true,sensitivity:'base'})*direction);rows.forEach(row=>list.appendChild(row));sync()};
@@ -830,7 +830,7 @@ function setupToolFilePreview(id){
       actions.append(toggle,up,down);card.appendChild(actions);grid.appendChild(card);
      }
     }
-    const note=document.createElement('p');note.className='text-xs muted mt-2';note.textContent=window.q24MergePages.length+' pages loaded. Excluded pages will not be added to the merged PDF.';pagePanel.appendChild(note);window.q24MergePagesReady=true;
+    const note=document.createElement('p');note.className='text-xs muted mt-2';note.textContent=window.q24MergePages.length+' pages loaded. Excluded pages will not be added to the merged PDF.';fileCount.textContent=sourceFiles.length+' files · '+window.q24MergePages.length+' pages';pagePanel.appendChild(note);window.q24MergePagesReady=true;
    };
    const sync=()=>{const dt=new DataTransfer(),ordered=orderedFiles();ordered.forEach(file=>dt.items.add(file));fileInput.files=dt.files;window.q24MergeFiles=ordered;renderPages().catch(error=>{window.q24MergePagesReady=false;const note=document.createElement('p');note.className='text-sm muted';note.textContent='Page previews could not be loaded: '+error.message;pagePanel.replaceChildren(note)})};
    sourceFiles.forEach((file,i)=>{
