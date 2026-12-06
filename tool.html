@@ -1923,7 +1923,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
 #modal.toolpage-modal .toolpage-main>.tool-page-intro{
  order:2!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;
  justify-content:flex-start!important;width:100%!important;max-width:none!important;
- margin:0 0 22px!important;padding:0 4px!important;text-align:left!important;gap:0!important
+ margin:0 0 22px!important;padding:0 14px!important;text-align:left!important;gap:0!important
 }
 #modal.toolpage-modal .tool-page-intro .tool-workspace-heading{
  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
@@ -2103,7 +2103,7 @@ body.q24-tool-dark #modal.toolpage-modal .q24-tool-theme,body.q24-tool-dark #mod
  #modal.toolpage-modal .toolpage-main{padding-left:10px!important;padding-right:10px!important}
  #modal.toolpage-modal .q24-tool-site-name{font-size:17px!important}
  #modal.toolpage-modal .q24-tool-theme,#modal.toolpage-modal .q24-tool-menu-button{width:32px!important;height:32px!important;min-height:32px!important}
- #modal.toolpage-modal .q24-tool-benefits{gap:7px!important}
+ #modal.toolpage-modal .q24-tool-benefits{column-gap:7px!important}
  #modal.toolpage-modal .q24-tool-benefits span{font-size:10px!important}
  #modal.toolpage-modal .q24-tool-benefits b{font-size:14px!important}
 }
@@ -2125,20 +2125,22 @@ body.q24-tool-dark #modal.toolpage-modal .q24-tool-theme,body.q24-tool-dark #mod
 /* Force all four benefit labels into one horizontal row on narrow screens. */
 #modal.toolpage-modal .tool-page-intro .q24-tool-benefits{
  display:grid!important;
- grid-template-columns:repeat(4,minmax(0,max-content))!important;
+ grid-template-columns:repeat(4,max-content)!important;
  grid-auto-flow:column!important;
  align-items:center!important;
- justify-content:space-between!important;
+ justify-content:start!important;
  justify-items:start!important;
  direction:ltr!important;
  writing-mode:horizontal-tb!important;
  flex-direction:row!important;
  flex-wrap:nowrap!important;
- gap:0!important;
- width:100%!important;
+ column-gap:clamp(7px,2vw,14px)!important;
+ row-gap:0!important;
+ width:max-content!important;
  max-width:100%!important;
  min-width:0!important;
- overflow:visible!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
  white-space:nowrap!important;
 }
 #modal.toolpage-modal .tool-page-intro .q24-tool-benefits>span{
