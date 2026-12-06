@@ -2043,7 +2043,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
  window.q24PreviewControllerInstalled=true;
  let activeViewer=null;
  const signature=file=>[file.name,file.size,file.lastModified].join('|');
- function fileInput(){return document.querySelector('#modal.toolpage-modal #files')}
+ function fileInput(card){const extra=card?.closest('.q24-extra-selected-files');return extra?.parentElement?.querySelector('input[type="file"]')||document.querySelector('#modal.toolpage-modal #files')}
  function restoreProviderRow(input){
   const modal=document.getElementById('modal');
   const row=modal?.querySelector('.q24-picker-providers');
@@ -2150,17 +2150,15 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   render();
  }
  // When a new file is selected (including a connected file picker), open its large preview.
- let lastSelection=[],lastInput=null;
+ const lastSelections=new WeakMap();
  document.addEventListener('change',event=>{
-  const input=event.target;if(!input||input.id!=='files'||!input.files)return;
-  restoreProviderRow(input);
-  if(lastInput!==input){lastInput=input;lastSelection=[];}
-  const current=[...input.files],now=current.map(signature);
-  const added=current.find(file=>!lastSelection.includes(signature(file)));
-  lastSelection=now;
+  const input=event.target;if(!input||input.type!=='file'||!input.files)return;
+  if(input.id==='files')restoreProviderRow(input);
+  const current=[...input.files],previous=lastSelections.get(input)||[];
+  const added=current.find(file=>!previous.includes(signature(file)));
+  lastSelections.set(input,current.map(signature));
   if(!added||window.q24SuppressAutoViewer)return;
   const idx=current.findIndex(file=>signature(file)===signature(added));openViewer(input,idx);
-  if(!current.length)restoreProviderRow(input);
  },true);
  // Keep provider actions hidden until a file has been selected; then place them beside sort/view controls.
  document.addEventListener('change',event=>{
@@ -2172,7 +2170,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   if(!button)return;
   const card=button.closest('.q24-selected-card,.q-sort-file');if(!card)return;
   const filename=card.querySelector('.q24-selected-name,.q-sort-name')?.textContent?.trim();
-  const input=fileInput();if(!filename||!input)return;
+  const input=fileInput(card);if(!filename||!input)return;
   const index=[...input.files].findIndex(file=>file.name===filename);if(index<0)return;
   event.preventDefault();event.stopImmediatePropagation();openViewer(input,index);
  },true);
