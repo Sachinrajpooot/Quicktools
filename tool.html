@@ -290,6 +290,37 @@ body{background:#f5f7fb;color:#172033} .tool{background:white;border:1px solid #
 .q24-developer-link{display:flex;align-items:center;justify-content:center;gap:18px;width:max-content;max-width:100%;margin:30px auto 14px;padding:9px 16px;border:1px solid #e4e7f0;border-radius:999px;background:#fff;color:#7f1d1d;text-decoration:none;font-size:15px;box-shadow:0 4px 14px #1720330b}.q24-developer-link img{width:44px;height:44px;border-radius:50%;object-fit:cover}.q24-developer-link:hover{border-color:#b9b5f5;background:#fafaff}@media(max-width:600px){.q24-developer-link{font-size:14px;margin:14px auto 20px}}
 .q24-bookmark-option{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:#334155}.q24-bookmark-option input{width:18px;height:18px;accent-color:#4f46e5}
 
+
+/* Final mobile typography and PDF24-style benefit-row correction. */
+#modal.toolpage-modal .q24-tool-benefits{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ direction:ltr!important;justify-content:space-between!important;align-items:center!important;
+ gap:clamp(5px,2vw,16px)!important;width:100%!important;overflow-x:visible!important;
+}
+#modal.toolpage-modal .q24-tool-benefits span{
+ display:inline-flex!important;flex:0 1 auto!important;min-width:0!important;
+ flex-direction:row!important;align-items:center!important;white-space:nowrap!important;
+ font-size:14px!important;gap:5px!important;
+}
+#modal.toolpage-modal .q24-tool-benefits b{flex:0 0 auto!important;color:#1687e8!important}
+@media(max-width:700px){
+ #modal.toolpage-modal .tool-page-intro h1,
+ #modal.toolpage-modal .tool-page-intro h2{font-size:clamp(27px,7vw,32px)!important;line-height:1.18!important}
+ #modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle{font-size:16px!important;line-height:1.6!important}
+ #modal.toolpage-modal .q24-tool-benefits{gap:clamp(4px,1.7vw,9px)!important;margin-top:14px!important}
+ #modal.toolpage-modal .q24-tool-benefits span{font-size:clamp(11px,3.3vw,14px)!important;gap:4px!important}
+ #modal.toolpage-modal .q24-tool-benefits b{font-size:16px!important;width:16px!important;height:16px!important}
+ #modal.toolpage-modal .tool-workspace-heading h2{font-size:21px!important}
+ #modal.toolpage-modal .tool-workspace-subtitle{font-size:15px!important;line-height:1.6!important}
+ #modal.toolpage-modal #filePickerTop .tool-field-label{font-size:15px!important}
+ #modal.toolpage-modal #filePickerTop .file-picker-button{font-size:16px!important}
+}
+@media(max-width:360px){
+ #modal.toolpage-modal .q24-tool-benefits{gap:4px!important}
+ #modal.toolpage-modal .q24-tool-benefits span{font-size:11px!important;gap:3px!important}
+ #modal.toolpage-modal .q24-tool-benefits b{font-size:15px!important;width:14px!important;height:14px!important}
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6462138886231010"
      crossorigin="anonymous"></script>
