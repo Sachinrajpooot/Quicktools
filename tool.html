@@ -2522,5 +2522,43 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
+
+<style id="q24-green-orange-theme">
+/* QuickTools24 tool workspace theme; original Drive/Dropbox/service logo colours remain untouched. */
+:root{--q24-green:#087f68;--q24-green-dark:#145b4b;--q24-green-soft:#eaf7f1;--q24-orange:#e56b2f;--q24-orange-soft:#fff1e7;--q24-ink:#203b36;--q24-muted:#687b73;--q24-border:#dce9e1}
+body{background:#fbfaf6!important;color:var(--q24-ink)!important}
+.tool-brand-name{color:var(--q24-ink)!important}.tool-brand-name span{color:var(--q24-orange)!important}
+.tool-brand-home{border-color:var(--q24-border)!important;color:var(--q24-green-dark)!important}
+.tool-brand-home:hover{border-color:#9acdb5!important;color:var(--q24-green)!important;background:var(--q24-green-soft)!important}
+.tool-hero{background:radial-gradient(circle at 88% 12%,#f7b98c66,transparent 30%),linear-gradient(120deg,#145b4b 0%,#087f68 62%,#0b9275 100%)!important;box-shadow:0 18px 42px #145b4b26!important}
+.tool-hero-kicker{color:#c9f0dc!important}.tool-hero p{color:#e2f5e9!important}
+.tool-hero-pills span{border-color:#ffffff45!important;background:#ffffff14!important;color:#f2fff7!important}
+.tool-workspace{border-color:var(--q24-border)!important}
+.tool-workspace-heading .tool-workspace-icon{background:var(--q24-green-soft)!important;color:var(--q24-green)!important}
+.tool-workspace-heading h2{color:var(--q24-ink)!important}
+.toolpage-modal{background:#f4f8f4!important}
+.toolpage-sidebar{border-color:var(--q24-border)!important}
+.toolpage-link:hover,.toolpage-link.active{background:var(--q24-green-soft)!important;color:var(--q24-green-dark)!important}
+.toolpage-back{color:var(--q24-green)!important}
+.btn{background:var(--q24-green)!important;color:#fff!important}
+.btn:hover{background:var(--q24-green-dark)!important}
+.file-picker-shell{border-color:#9acdb5!important;background:#eaf7f1!important;color:var(--q24-green-dark)!important}
+.file-picker-shell:focus-within{outline-color:#bce8d3!important}
+#modal.toolpage-modal #filePickerTop .file-picker-button{background:var(--q24-orange)!important;color:#fff!important}
+#modal.toolpage-modal #filePickerTop .file-picker-button:hover{background:#c95722!important}
+#modal.toolpage-modal #fields{background:#f3f8f4!important;border-color:var(--q24-border)!important}
+#modal.toolpage-modal #fields>.tool-field-label{border-color:var(--q24-border)!important}
+#modal.toolpage-modal #fields input:focus,#modal.toolpage-modal #fields select:focus{outline-color:#9acdb5!important;border-color:var(--q24-green)!important}
+#modal.toolpage-modal #toolSeoContent{background:#f4faf6!important;border-color:var(--q24-border)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoHeading{color:var(--q24-green-dark)!important;border-color:#bce8d3!important}
+#modal.toolpage-modal #toolSeoContent h3{color:var(--q24-green-dark)!important;background:#e3f5eb!important;border-color:#bce8d3!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li{border-color:#d9eade!important;border-left-color:var(--q24-green)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li:before{background:var(--q24-green-soft)!important;color:var(--q24-green-dark)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq>div{border-color:var(--q24-border)!important;border-left-color:var(--q24-green)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq h4{color:var(--q24-green-dark)!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoRelated>h3{color:#a94d1d!important;background:var(--q24-orange-soft)!important;border-color:#f2c7a7!important}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#9acdb5!important}
+</style>
+
 </body>
 </html>
