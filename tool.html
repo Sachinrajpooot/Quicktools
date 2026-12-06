@@ -2121,6 +2121,46 @@ body.q24-tool-dark #modal.toolpage-modal .q24-tool-theme,body.q24-tool-dark #mod
 #modal.toolpage-modal .q24-picker-providers .q24-cloud-button svg *{
  background:transparent!important;
 }
+
+/* Force all four benefit labels into one horizontal row on narrow screens. */
+#modal.toolpage-modal .tool-page-intro .q24-tool-benefits{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,max-content))!important;
+ grid-auto-flow:column!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ justify-items:start!important;
+ direction:ltr!important;
+ writing-mode:horizontal-tb!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ gap:0!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ overflow:visible!important;
+ white-space:nowrap!important;
+}
+#modal.toolpage-modal .tool-page-intro .q24-tool-benefits>span{
+ display:inline-flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-self:start!important;
+ min-width:0!important;
+ width:max-content!important;
+ white-space:nowrap!important;
+ writing-mode:horizontal-tb!important;
+ font-size:clamp(10px,3.15vw,14px)!important;
+ gap:3px!important;
+}
+#modal.toolpage-modal .tool-page-intro .q24-tool-benefits>span>b{
+ display:inline!important;
+ flex:none!important;
+ width:auto!important;
+ height:auto!important;
+ font-size:1.1em!important;
+ line-height:1!important;
+}
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
