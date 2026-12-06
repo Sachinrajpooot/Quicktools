@@ -2253,6 +2253,25 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
  #modal.toolpage-modal .q24-preview-toolbar .q24-preview-file-name{flex:1 1 100%!important;max-width:100%!important;text-align:center!important}
 }
 
+
+/* Dark upload/drop surface across every tool; keep the orange Choose File button unchanged. */
+#modal.toolpage-modal #filePickerTop .file-picker-shell{
+ background:#263238!important;
+ border-color:#52616b!important;
+ color:#edf2f5!important;
+ box-shadow:inset 0 1px 0 #ffffff0a!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-drop-hint{
+ color:#d4dde3!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-name{
+ color:#cbd5e1!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-shell:before{
+ background:#394a55!important;
+ color:#dbeafe!important;
+}
+
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
