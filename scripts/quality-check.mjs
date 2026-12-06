@@ -72,7 +72,7 @@ const requiredToolFeatures = [
   ["independent PDF crop edges", "['Top edge to crop (points)','number','cropTop'"],
   ["signature image upload", "document.getElementById('signatureImage')"],
   ["PDF output target-KB control", "targetKB','500"],
-  ["PDF24-style Choose Files control", "#modal.toolpage-modal #filePickerTop .file-picker-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;"],
+  ["PDF24-style Choose Files control", "min-width:210px!important;min-height:52px!important;"],
   ["single unified tool-page design system", "q24-pdf24-unified-tool-design"],
   ["continuous header line with centered logo", "grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr)!important"],
   ["circular centered logo", "border-radius:50%!important;background:#fff!important"],
