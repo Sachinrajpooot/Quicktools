@@ -1783,15 +1783,192 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
  root.dataset.q24CancelCleanup='1';
  const clean=()=>{
   root.querySelectorAll('button,[role="button"],input[type="button"],input[type="reset"]').forEach(el=>{
-   const label=((el.innerText||el.textContent||el.value||el.getAttribute('aria-label')||'')+'').trim().replace(/\\s+/g,' ').toLowerCase();
+   const label=((el.innerText||el.textContent||el.value||el.getAttribute('aria-label')||'')+'').trim().replace(/\s+/g,' ').toLowerCase();
    if(label!=='cancel')return;
-   const parent=el.parentElement;
-   el.remove();
-   if(parent&&parent!==root&&parent.children.length===0&&!parent.textContent.trim())parent.remove();
+   let node=el;
+   for(let depth=0;depth<4&&node&&node!==root;depth++){
+    const parent=node.parentElement;
+    node.remove();
+    if(!parent||parent===root)break;
+    const hasText=!!(parent.textContent||'').trim();
+    const hasUsefulChild=!!parent.querySelector('button,[role="button"],input,a,select,textarea,img,svg,canvas');
+    if(hasText||hasUsefulChild)break;
+    node=parent;
+   }
   });
  };
  clean();
  new MutationObserver(clean).observe(root,{childList:true,subtree:true});
+})();
+</script>
+
+
+<!-- q24-pdf24-professional-full-width-workspace -->
+<style id="q24-pdf24-professional-workspace">
+/* Use a real full-page tool workspace instead of a narrow floating modal. */
+#modal.toolpage-modal{
+ position:fixed!important;inset:0!important;z-index:40!important;
+ padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ background:#f5f5f4!important;box-sizing:border-box!important
+}
+#modal.toolpage-modal>.toolpage-shell{
+ display:block!important;width:100%!important;max-width:none!important;
+ min-height:100vh!important;height:auto!important;margin:0!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:#f5f5f4!important;box-shadow:none!important;overflow:visible!important
+}
+#modal.toolpage-modal .toolpage-sidebar{display:none!important}
+#modal.toolpage-modal .toolpage-main{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin:0!important;padding:0 0 28px!important;box-sizing:border-box!important;
+ background:#f5f5f4!important
+}
+/* Simple white site header, aligned to the full workspace width. */
+#modal.toolpage-modal .toolpage-main>.tool-brandbar{
+ order:1!important;display:flex!important;align-items:center!important;
+ width:100%!important;max-width:none!important;min-height:70px!important;
+ margin:0!important;padding:10px clamp(16px,3.2vw,48px)!important;
+ background:#fff!important;border:0!important;border-bottom:1px solid #e7e5e4!important;
+ box-sizing:border-box!important
+}
+#modal.toolpage-modal .tool-brand{gap:10px!important;text-decoration:none!important}
+#modal.toolpage-modal .tool-brand img{
+ width:42px!important;height:42px!important;border-radius:10px!important;
+ box-shadow:none!important
+}
+#modal.toolpage-modal .tool-brand-name{
+ color:#202124!important;font-size:22px!important;font-weight:800!important;
+ letter-spacing:-.6px!important
+}
+#modal.toolpage-modal .tool-brand-name span{color:#e85b3f!important}
+#modal.toolpage-modal .tool-brand-tag{color:#6b7280!important;font-size:11px!important;margin-top:3px!important}
+/* The live tool title is moved above the upload panel by the small script below. */
+#modal.toolpage-modal .q24-tool-headingbar{
+ order:2!important;display:flex!important;align-items:flex-start!important;
+ justify-content:space-between!important;gap:16px!important;
+ width:min(100% - 32px,1320px)!important;max-width:1320px!important;
+ margin:0 auto!important;padding:25px 0 16px!important;box-sizing:border-box!important
+}
+#modal.toolpage-modal .q24-tool-headingbar .tool-workspace-heading{
+ display:block!important;margin:0!important
+}
+#modal.toolpage-modal .q24-tool-headingbar .tool-workspace-icon{display:none!important}
+#modal.toolpage-modal .q24-tool-headingbar h2{
+ color:#202124!important;font-size:clamp(24px,3vw,32px)!important;
+ font-weight:750!important;letter-spacing:-.7px!important;line-height:1.2!important
+}
+#modal.toolpage-modal .q24-tool-headingbar .tool-workspace-subtitle{
+ margin-top:6px!important;color:#666!important;font-size:14px!important;line-height:1.5!important
+}
+#modal.toolpage-modal .q24-tool-headingbar>div{min-width:0!important}
+#modal.toolpage-modal .q24-tool-headingbar button[aria-label="Close"]{
+ flex:0 0 auto!important;width:38px!important;height:38px!important;
+ border:1px solid #dedede!important;border-radius:7px!important;
+ background:#fff!important;color:#333!important;font-size:24px!important;
+ line-height:1!important
+}
+/* Broad, restrained upload panel with less wasted side space. */
+#modal.toolpage-modal .toolpage-main>#filePickerTop{
+ order:3!important;display:block!important;width:min(100% - 32px,1320px)!important;
+ max-width:1320px!important;margin:0 auto 18px!important;padding:0!important;
+ box-sizing:border-box!important
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label{
+ display:block!important;width:100%!important;margin:0!important;padding:18px!important;
+ border:1px solid #e5e5e5!important;border-radius:8px!important;
+ background:#fff!important;box-shadow:none!important;color:#333!important;
+ font-size:14px!important;font-weight:650!important;text-align:center!important;
+ box-sizing:border-box!important
+}
+#modal.toolpage-modal #filePickerTop .file-picker-shell{
+ min-height:164px!important;margin:10px 0 0!important;padding:20px!important;
+ border:1px dashed #c8c8c8!important;border-radius:7px!important;
+ background:#fafafa!important;color:#333!important;box-shadow:none!important;
+ gap:10px!important;font-size:16px!important;font-weight:650!important
+}
+#modal.toolpage-modal #filePickerTop .file-picker-button{
+ min-width:min(100%,260px)!important;min-height:54px!important;padding:13px 24px!important;
+ border:1px solid #d94c32!important;border-radius:6px!important;
+ background:#e85b3f!important;color:#fff!important;font-size:17px!important;
+ font-weight:750!important;box-shadow:none!important;text-shadow:none!important
+}
+#modal.toolpage-modal #filePickerTop .file-picker-button:before{
+ background:#ffffff24!important;color:#fff!important
+}
+#modal.toolpage-modal #filePickerTop .file-picker-shell:after{
+ color:#666!important;font-size:13px!important;font-weight:450!important
+}
+#modal.toolpage-modal .toolpage-main>.tool-workspace{
+ order:4!important;display:block!important;width:min(100% - 32px,1320px)!important;
+ max-width:1320px!important;min-width:0!important;margin:0 auto 18px!important;
+ padding:0!important;border:1px solid #e5e5e5!important;border-radius:8px!important;
+ background:#fff!important;box-shadow:none!important;box-sizing:border-box!important
+}
+#modal.toolpage-modal .tool-workspace-inner{width:100%!important;padding:20px!important;box-sizing:border-box!important}
+#modal.toolpage-modal .tool-workspace-inner>.flex.justify-between{display:none!important}
+#modal.toolpage-modal #fields{margin-top:0!important}
+#modal.toolpage-modal .q24-picker-providers{margin-top:12px!important}
+#modal.toolpage-modal .q24-selected-files{margin-top:12px!important}
+#modal.toolpage-modal #toolSeoContent{margin-top:22px!important;border-color:#e8e5e2!important}
+@media(max-width:640px){
+ #modal.toolpage-modal .toolpage-main{padding-bottom:14px!important}
+ #modal.toolpage-modal .toolpage-main>.tool-brandbar{min-height:60px!important;padding:8px 14px!important}
+ #modal.toolpage-modal .tool-brand img{width:36px!important;height:36px!important}
+ #modal.toolpage-modal .tool-brand-name{font-size:20px!important}
+ #modal.toolpage-modal .q24-tool-headingbar{width:calc(100% - 28px)!important;padding:18px 0 12px!important;gap:8px!important}
+ #modal.toolpage-modal .q24-tool-headingbar h2{font-size:24px!important}
+ #modal.toolpage-modal .q24-tool-headingbar .tool-workspace-subtitle{font-size:13px!important}
+ #modal.toolpage-modal .toolpage-main>#filePickerTop,
+ #modal.toolpage-modal .toolpage-main>.tool-workspace{width:calc(100% - 28px)!important;max-width:none!important}
+ #modal.toolpage-modal #filePickerTop .tool-field-label{padding:12px!important}
+ #modal.toolpage-modal #filePickerTop .file-picker-shell{min-height:138px!important;padding:14px!important}
+ #modal.toolpage-modal #filePickerTop .file-picker-button{width:100%!important;max-width:290px!important}
+ #modal.toolpage-modal .tool-workspace-inner{padding:12px!important}
+}
+
+/* PDF24-style single-row cloud storage actions */
+#modal.toolpage-modal .q24-picker-providers{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:center!important;gap:12px!important;
+ width:100%!important;margin:12px auto 0!important;padding:0!important;
+ overflow-x:auto!important;white-space:nowrap!important
+}
+#modal.toolpage-modal .q24-cloud-button{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;min-width:44px!important;min-height:44px!important;
+ padding:8px 12px!important;border:1px solid #e3e5e8!important;
+ border-radius:7px!important;background:#fff!important;box-shadow:none!important
+}
+#modal.toolpage-modal .q24-cloud-button svg{width:25px!important;height:23px!important}
+#modal.toolpage-modal .q24-cloud-button.q24-add-files{
+ min-width:44px!important;font-size:24px!important;font-weight:500!important;
+ color:#333!important;background:#f7f7f7!important
+}
+@media(max-width:640px){
+ #modal.toolpage-modal .q24-picker-providers{gap:9px!important;justify-content:center!important}
+ #modal.toolpage-modal .q24-cloud-button{min-width:42px!important;min-height:42px!important;padding:7px 10px!important}
+}
+
+</style>
+<script id="q24-pdf24-heading-position">
+(function(){
+ const modal=document.getElementById('modal');
+ if(!modal||modal.dataset.q24HeadingMoved==='1')return;
+ const moveHeading=()=>{
+  const main=modal.querySelector('.toolpage-main');
+  const picker=main&&main.querySelector(':scope > #filePickerTop');
+  const workspace=main&&main.querySelector(':scope > .tool-workspace');
+  const row=workspace&&workspace.querySelector(':scope > .tool-workspace-inner > .flex.justify-between');
+  if(!main||!picker||!row||row.classList.contains('q24-tool-headingbar'))return;
+  row.classList.add('q24-tool-headingbar');
+  main.insertBefore(row,picker);
+  modal.dataset.q24HeadingMoved='1';
+ };
+ moveHeading();
+ if(modal.dataset.q24HeadingMoved!=='1'){
+  new MutationObserver(moveHeading).observe(modal,{childList:true,subtree:true});
+ }
 })();
 </script>
 

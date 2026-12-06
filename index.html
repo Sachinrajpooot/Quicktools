@@ -175,6 +175,20 @@ body{background:#f7f8fc;color:#172033}
 #grid .tool-card-action{color:#b45309}
 .home-overview,.home-overview~section{content-visibility:auto;contain-intrinsic-size:1px 650px}
 @media(max-width:640px){.home-section-head{align-items:flex-start;flex-direction:column}.home-all-tools-link{align-self:flex-start}#grid .tool-card{min-height:168px}.home-popular-kicker{margin-bottom:5px}}
+
+/* Make the Split PDF scissors mark crisp and visible on desktop as well as mobile. */
+.tool-card[data-tool="split"] .tool-card-icon{
+ color:#c64e32;background:#fff0e9;border:1px solid #f4d1c4;
+}
+.tool-card[data-tool="split"] .tool-card-icon svg{
+ display:block;width:31px;height:31px;max-width:100%;max-height:100%;
+ color:#c64e32;overflow:visible
+}
+@media(min-width:641px){
+ .tool-card[data-tool="split"] .tool-card-icon{width:54px;height:54px}
+ .tool-card[data-tool="split"] .tool-card-icon svg{width:35px;height:35px}
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6462138886231010"
      crossorigin="anonymous"></script>
@@ -404,7 +418,7 @@ body{background:#fbfaf7!important;color:var(--q24-ink)!important}
 let PDFDocument, StandardFonts, rgb, degrees;
 const tools=[
 ['merge','Merge PDF','Combine multiple PDF files into one.','📚',2],
-['split','Split PDF','Save each page as a separate PDF.','✂️',1],
+['split','Split PDF','Save each page as a separate PDF.','<svg viewBox="0 0 48 48" role="img" aria-label="Split PDF" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><circle cx="11" cy="37" r="6"/><path d="M16 15l25 25M16 33l25-25M28 12l5-5M28 36l5 5"/></g></svg>',1],
 ['extract','Extract PDF Pages','Select page numbers and create a new PDF.','📄',1],
 ['delete','Delete PDF Pages','Remove selected pages from a PDF.','🗑️',1],
 ['rotate','Rotate PDF Pages','Rotate all pages or selected pages.','🔄',1],
