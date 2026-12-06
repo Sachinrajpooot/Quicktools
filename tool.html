@@ -325,6 +325,8 @@ body{background:#fff!important;color:#202124!important}#modal.toolpage-modal{bac
 .q-merge-page-controls{margin-top:8px}
 .q-merge-page-actions .q-merge-include{min-width:62px}
 </style>
+<script src="/cloud-storage-config.js"></script>
+<script src="/cloud-storage.js"></script>
 </head>
 <body class="min-h-screen">
 <header class="bg-white border-b sticky top-0 z-20"><div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"><a href="#" class="font-black text-2xl tracking-tight text-indigo-700">⚡ QuickTools<span class="text-slate-800">24</span></a><nav class="text-sm font-semibold flex gap-5"><a href="#tools">All Tools</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav></div></header>
@@ -462,7 +464,7 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
   wrap.append(shell,filename);
   if(toolId==='merge'){
    const providers=document.createElement('div');providers.className='q24-picker-providers';
-   [['Google Drive','▲'],['Dropbox','◆']].forEach(([name,mark])=>{const provider=document.createElement('button');provider.type='button';provider.textContent=mark+' '+name;provider.title='Choose '+name+' if it is available in your device file picker';provider.onclick=()=>input.click();providers.appendChild(provider)});
+   [['Google Drive','▲','google'],['Dropbox','◆','dropbox']].forEach(([name,mark,key])=>{const provider=document.createElement('button');provider.type='button';provider.dataset.cloudProvider=key;provider.textContent=mark+' '+name;provider.title='Choose files directly from '+name;provider.onclick=()=>window.Q24CloudStorage?.open(key,input);providers.appendChild(provider)});
    wrap.appendChild(providers);
   }
  }else{
@@ -726,8 +728,8 @@ function setupToolFilePreview(id){
    const azButton=document.createElement('button');azButton.type='button';azButton.textContent='A–Z';
    const zaButton=document.createElement('button');zaButton.type='button';zaButton.textContent='Z–A';
    const addButton=document.createElement('button');addButton.type='button';addButton.textContent='+ Add files';addButton.onclick=()=>fileInput.click();
-   const driveButton=document.createElement('button');driveButton.type='button';driveButton.innerHTML='<span aria-hidden="true">▲</span> Drive';driveButton.title='Open your device file picker; Google Drive appears here only if connected to the device';driveButton.onclick=()=>fileInput.click();
-   const dropboxButton=document.createElement('button');dropboxButton.type='button';dropboxButton.innerHTML='<span aria-hidden="true">◆</span> Dropbox';dropboxButton.title='Open your device file picker; Dropbox appears here only if connected to the device';dropboxButton.onclick=()=>fileInput.click();
+   const driveButton=document.createElement('button');driveButton.type='button';driveButton.dataset.cloudProvider='google';driveButton.innerHTML='<span aria-hidden="true">▲</span> Drive';driveButton.title='Choose files directly from Google Drive';driveButton.onclick=()=>window.Q24CloudStorage?.open('google',fileInput);
+   const dropboxButton=document.createElement('button');dropboxButton.type='button';dropboxButton.dataset.cloudProvider='dropbox';dropboxButton.innerHTML='<span aria-hidden="true">◆</span> Dropbox';dropboxButton.title='Choose files directly from Dropbox';dropboxButton.onclick=()=>window.Q24CloudStorage?.open('dropbox',fileInput);
    toolbar.append(viewButton,azButton,zaButton,addButton,driveButton,dropboxButton);host.appendChild(toolbar);
    const list=document.createElement('div');list.className='q24-merge-file-grid';host.appendChild(list);
    viewButton.onclick=()=>{const compact=list.classList.toggle('q24-merge-list-view');viewButton.textContent=compact?'▦ Grid':'☷ List'};
