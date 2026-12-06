@@ -774,9 +774,11 @@ function setupToolFilePreview(id){
    const count=document.createElement('span');count.className='q24-selection-count';count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · counting pages…';
    const sort=document.createElement('button');sort.type='button';sort.className='q24-selection-sort';sort.textContent='A–Z';sort.title='Sort files A to Z';
    sort.onclick=()=>{const sorted=[...selectionFiles].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}));const dt=new DataTransfer();sorted.forEach(file=>dt.items.add(file));fileInput.files=dt.files;selectionSync=true;fileInput.dispatchEvent(new Event('change',{bubbles:true}));};
+   const sortDesc=document.createElement('button');sortDesc.type='button';sortDesc.className='q24-selection-sort-desc';sortDesc.textContent='Z–A';sortDesc.title='Sort files Z to A';
+   sortDesc.onclick=()=>{const sorted=[...selectionFiles].sort((a,b)=>b.name.localeCompare(a.name,undefined,{numeric:true,sensitivity:'base'}));const dt=new DataTransfer();sorted.forEach(file=>dt.items.add(file));fileInput.files=dt.files;selectionSync=true;fileInput.dispatchEvent(new Event('change',{bubbles:true}));};
    
    const view=document.createElement('button');view.type='button';view.className='q24-selection-view';view.textContent='☷';view.title='Toggle list view';view.setAttribute('aria-label','Toggle list view');view.onclick=()=>{grid.classList.toggle('q24-selected-list-view');view.textContent=grid.classList.contains('q24-selected-list-view')?'▦':'☷'};
-   toolbar.append(count,view,sort);selectionHost.appendChild(toolbar);
+   toolbar.append(count,sort,sortDesc,view);selectionHost.appendChild(toolbar);
    const grid=document.createElement('div');grid.className='q24-selected-grid';selectionHost.appendChild(grid);
    let totalPages=0,finished=0;
    count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · loading page count…';
@@ -2122,9 +2124,10 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   render();
  }
  // When a new file is selected (including a connected file picker), open its large preview.
- let lastSelection=[];
+ let lastSelection=[],lastInput=null;
  document.addEventListener('change',event=>{
   const input=event.target;if(!input||input.id!=='files'||!input.files)return;
+  if(lastInput!==input){lastInput=input;lastSelection=[];}
   const current=[...input.files],now=current.map(signature);
   const added=current.find(file=>!lastSelection.includes(signature(file)));
   lastSelection=now;
