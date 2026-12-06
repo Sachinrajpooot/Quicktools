@@ -113,8 +113,13 @@ for (const [label, source] of [["homepage", homeRuntime], ["All Tools page", all
     errors.push(label + " catalogue does not exactly match the active runtime tool list.");
   }
   if (ids.includes("form") || ids.includes("rotateone")) errors.push(label + " still advertises retired tools.");
-  if (!source.includes("function toolPageUrl(id){return toolPagePaths[id] ? '/'+toolPagePaths[id]+'.html'")) {
-    errors.push(label + " cards do not link to dedicated, indexable tool landing pages.");
+  const directToolRoute = source.includes("function toolPageUrl(id){return '/tool.html?tool='+encodeURIComponent(id);}");
+  const cardsUseDirectRoute = source.includes("toolPageUrl(t[0])");
+  if (!directToolRoute || !cardsUseDirectRoute) {
+    errors.push(label + " cards must open the selected tool directly in the existing tool workspace.");
+  }
+  if (/href=["'][^"']*open-tool/i.test(source)) {
+    errors.push(label + " cards must not use an intermediate Open Tool page.");
   }
 }
 const sitemapText = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
