@@ -2219,6 +2219,9 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
  border-color:transparent!important;box-shadow:none!important;
 }
 
+
+/* Show cloud storage provider logos only; hide their text names. */
+#modal.toolpage-modal .q24-picker-providers .q24-cloud-button .provider-label{display:none!important;}
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
