@@ -81,7 +81,7 @@ const requiredToolFeatures = [
   ["existing page preview controls", "q24-preview-dialog"],
   ["existing PDF page rotation controls", "const rotateLeft=document.createElement('button')"],
   ["existing merge settings", "q24-merge-settings"],
-  ["visible Google Drive and Dropbox picker options", "drive.innerHTML+='<span class=\"provider-label\">Google Drive</span>'"],
+  ["visible Google Drive and Dropbox picker options", "drive.className='q24-cloud-button q24-google-drive'"],
   ["large file preview popup", "overlay.className='q24-file-lightbox'"],
   ["tool-specific information section", "q24-tool-information"],
   ["tool-specific feature lists", "const toolFeatures={"],
