@@ -1337,7 +1337,60 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
 @media(max-width:760px){.q24-info-grid{grid-template-columns:1fr}.q24-info-card{padding:14px}.q24-info-heading{font-size:21px}.q24-rating-stars button{font-size:28px}}
 </style></body></html>
 
-<style id="q24-subtle-developer-credit">.q24-developer-credit{margin:12px 0 0;text-align:center;color:#94a3b8;font-size:12px;font-weight:400;line-height:1.5}.q24-developer-credit a{color:inherit;text-decoration:none}.q24-developer-credit a:hover{text-decoration:underline;color:#64748b}</style>
+<style id="q24-subtle-developer-credit">.q24-developer-credit{margin:12px 0 0;text-align:center;color:#94a3b8;font-size:12px;font-weight:400;line-height:1.5}.q24-developer-credit a{color:inherit;text-decoration:none}.q24-developer-credit a:hover{text-decoration:underline;color:#64748b}
+/* Full-screen responsive tool workspace: no centered popup or unused side gutters */
+#modal.toolpage-modal{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;background:#fff!important;box-sizing:border-box!important;
+}
+#modal.toolpage-modal>.toolpage-shell{
+ display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+ min-height:100vh!important;min-height:100dvh!important;height:auto!important;margin:0!important;
+ padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ overflow:visible!important;background:#fff!important;box-sizing:border-box!important;
+}
+#modal.toolpage-modal .toolpage-main{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;
+ padding:clamp(12px,2.2vw,28px)!important;box-sizing:border-box!important;
+}
+#modal.toolpage-modal .toolpage-main>.tool-brandbar,
+#modal.toolpage-modal .toolpage-main>.tool-page-intro,
+#modal.toolpage-modal .toolpage-main>#filePickerTop,
+#modal.toolpage-modal .toolpage-main>.tool-workspace{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin-left:0!important;margin-right:0!important;align-self:stretch!important;box-sizing:border-box!important;
+}
+#modal.toolpage-modal .toolpage-main>.tool-brandbar{margin-bottom:clamp(14px,2vw,22px)!important}
+#modal.toolpage-modal .toolpage-main>.tool-page-intro{padding-left:0!important;padding-right:0!important}
+#modal.toolpage-modal .toolpage-main>#filePickerTop{margin-bottom:16px!important}
+#modal.toolpage-modal .toolpage-main>.tool-workspace{
+ margin-bottom:0!important;border-radius:14px!important;overflow:visible!important;
+}
+#modal.toolpage-modal .tool-workspace-inner{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+#modal.toolpage-modal .tool-workspace-inner>#fields{width:100%!important;max-width:none!important;min-width:0!important}
+#modal.toolpage-modal .tool-workspace-inner>#fields>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#modal.toolpage-modal #filePickerTop .tool-field-label{width:100%!important;box-sizing:border-box!important}
+#modal.toolpage-modal #filePickerTop .file-picker-shell{width:100%!important;min-height:clamp(66px,10vh,116px)!important;box-sizing:border-box!important}
+#modal.toolpage-modal .output-panel{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+#modal.toolpage-modal img,#modal.toolpage-modal canvas,#modal.toolpage-modal video{max-width:100%}
+@media(max-width:700px){
+ #modal.toolpage-modal .toolpage-main{padding:10px!important}
+ #modal.toolpage-modal .toolpage-main>.tool-brandbar{padding:5px 0 10px!important;margin-bottom:14px!important}
+ #modal.toolpage-modal .tool-brand-home{padding:8px 10px!important;font-size:12px!important}
+ #modal.toolpage-modal .toolpage-main>.tool-page-intro{margin-bottom:14px!important}
+ #modal.toolpage-modal .toolpage-main>#filePickerTop{margin-bottom:12px!important}
+ #modal.toolpage-modal #filePickerTop .tool-field-label{padding:10px!important}
+ #modal.toolpage-modal .tool-workspace-inner{padding:12px!important}
+ #modal.toolpage-modal .toolpage-main>.tool-workspace{border-radius:12px!important}
+}
+@media(min-width:701px){
+ #modal.toolpage-modal .toolpage-main{padding:clamp(20px,2.4vw,36px)!important}
+ #modal.toolpage-modal .toolpage-main>.tool-workspace{border-radius:16px!important}
+}
+
+</style>
 
 /* PDF24-inspired responsive file cards and concise merge controls */
 #filePickerTop .file-picker-shell{min-height:112px!important;border-width:2px!important;border-style:dashed!important;border-radius:16px!important;font-size:clamp(18px,3vw,24px)!important}
