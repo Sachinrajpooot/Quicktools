@@ -2590,5 +2590,254 @@ body{background:#fbfaf6!important;color:var(--q24-ink)!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#9acdb5!important}
 </style>
 
+
+<style id="q24-pdf24-final-workspace-fix">
+/* Final authoritative tool workspace rules: keep the picker, previews and controls together. */
+#modal.toolpage-modal #filePickerTop{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:12px!important;width:min(100%,980px)!important;max-width:980px!important;
+ margin:0 auto 16px!important;padding:14px!important;box-sizing:border-box!important;
+ border:1px solid #dce9e1!important;border-radius:16px!important;
+ background:#f6faf7!important;box-shadow:0 5px 20px rgba(20,91,75,.07)!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label,
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;margin:0!important;padding:0!important;gap:10px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#203b36!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-shell{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-height:64px!important;width:100%!important;margin:0!important;padding:12px!important;
+ border:1.5px dashed #9acdb5!important;border-radius:11px!important;
+ background:#eaf7f1!important;color:#145b4b!important;box-shadow:none!important;
+}
+#modal.toolpage-modal #filePickerTop .file-picker-drop-hint{color:#687b73!important}
+#modal.toolpage-modal #filePickerTop .file-picker-name{color:#687b73!important;margin:4px 2px 0!important}
+#modal.toolpage-modal #filePickerTop .file-picker-button{
+ background:#e56b2f!important;color:#fff!important;border-color:#e56b2f!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:nowrap!important;gap:14px!important;width:100%!important;margin:0!important;
+ padding:2px 0!important;overflow-x:auto!important;order:3!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-cloud-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;
+ min-height:40px!important;padding:6px!important;border:0!important;border-radius:8px!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-cloud-button svg,
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-cloud-button img{
+ width:26px!important;height:26px!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;filter:none!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-add-files{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;
+ min-height:40px!important;padding:0!important;border:1px solid #f2c6ad!important;
+ border-radius:9px!important;background:#fff1e7!important;color:#c95722!important;
+ font-size:25px!important;font-weight:500!important;
+}
+/* The selected files stay inside the same upload panel; the upload control never disappears. */
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection{display:flex!important}
+#modal.toolpage-modal #q24SelectedFiles.q24-selected-files{
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+ box-sizing:border-box!important;
+}
+#modal.toolpage-modal .q24-selected-grid,
+#modal.toolpage-modal .q24-selected-list-view{order:1!important;width:100%!important}
+#modal.toolpage-modal .q24-selection-toolbar{
+ order:2!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:nowrap!important;gap:8px!important;width:100%!important;max-width:100%!important;
+ margin:0!important;padding:10px 2px 2px!important;overflow-x:auto!important;
+ border-top:1px solid #dce9e1!important;border-bottom:0!important;
+ scrollbar-width:thin!important;overscroll-behavior-x:contain!important;
+}
+#modal.toolpage-modal .q24-selection-count{
+ flex:0 0 auto!important;margin:0 4px 0 0!important;
+ color:#687b73!important;font-size:12px!important;white-space:nowrap!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar>button,
+#modal.toolpage-modal .q24-merge-toolbar>button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;min-width:38px!important;min-height:36px!important;
+ padding:6px 10px!important;border:1px solid #dce9e1!important;border-radius:8px!important;
+ background:#fff!important;color:#315d4b!important;font-size:12px!important;
+ font-weight:750!important;white-space:nowrap!important;box-shadow:none!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important;
+ width:auto!important;margin:0!important;padding:0!important;overflow:visible!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-cloud-button,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-cloud-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:36px!important;
+ min-height:36px!important;padding:5px!important;border:0!important;background:transparent!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-cloud-button svg,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-cloud-button svg{
+ width:24px!important;height:24px!important;filter:none!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-add-files,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-add-files{
+ display:inline-flex!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;
+ height:36px!important;min-height:36px!important;padding:0!important;border:1px solid #f2c6ad!important;
+ border-radius:8px!important;background:#fff1e7!important;color:#c95722!important;font-size:22px!important;
+}
+/* PDF24-like preview tile: zoom at the left, delete at the right, both over the preview. */
+#modal.toolpage-modal .q24-selected-visual{
+ position:relative!important;background:#eaf7f1!important;border:1px solid #dce9e1!important;
+ border-radius:10px!important;overflow:hidden!important;
+}
+#modal.toolpage-modal .q24-selected-visual>img{background:#eaf7f1!important}
+#modal.toolpage-modal .q24-selected-actions{
+ position:absolute!important;top:7px!important;left:7px!important;right:7px!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:6px!important;z-index:5!important;
+}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-zoom{order:1!important;margin-right:auto!important}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-delete{order:2!important;margin-left:auto!important}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-action{
+ display:grid!important;place-items:center!important;flex:0 0 34px!important;
+ width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+ padding:6px!important;border:1px solid #dce5de!important;border-radius:8px!important;
+ background:#fff!important;color:#315d4b!important;box-shadow:0 2px 7px rgba(15,23,42,.14)!important;
+}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-delete{color:#dc4545!important}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-action svg{width:20px!important;height:20px!important}
+#modal.toolpage-modal .q24-selected-name{margin-top:6px!important;color:#52675b!important;font-size:11px!important;text-align:center!important}
+/* Merge PDF gets the same preview-first layout; default all-pages behavior stays active. */
+#modal.toolpage-modal #filePreviewArea{
+ display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;
+}
+#modal.toolpage-modal #filePreviewArea>.q24-merge-file-grid{order:1!important;width:100%!important}
+#modal.toolpage-modal #filePreviewArea>.q24-merge-toolbar{
+ order:2!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:nowrap!important;gap:8px!important;width:100%!important;margin:0!important;padding:10px 2px 2px!important;
+ overflow-x:auto!important;border-top:1px solid #dce9e1!important;scrollbar-width:thin!important;
+}
+#modal.toolpage-modal #filePreviewArea>.q24-merge-settings,
+#modal.toolpage-modal #filePreviewArea>section,
+#modal.toolpage-modal #filePreviewArea>p{display:none!important}
+/* Compact icon-only editor controls in one centered horizontal toolbar. */
+#modal.toolpage-modal .q24-preview-toolbar{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:nowrap!important;gap:7px!important;min-height:54px!important;padding:7px 10px!important;
+ overflow-x:auto!important;scrollbar-width:thin!important;
+}
+#modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;
+ min-height:40px!important;padding:0!important;gap:0!important;font-size:0!important;
+ border:1px solid #dce5de!important;border-radius:8px!important;background:#fff!important;color:#315d4b!important;
+}
+#modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control span{display:none!important}
+#modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control svg{
+ display:block!important;flex:0 0 20px!important;width:20px!important;height:20px!important;
+}
+#modal.toolpage-modal .q24-preview-toolbar .q24-preview-page-label{
+ flex:0 0 auto!important;min-width:72px!important;text-align:center!important;
+ color:#43594b!important;font-size:12px!important;font-weight:800!important;white-space:nowrap!important;
+}
+#modal.toolpage-modal .q24-preview-toolbar .q24-preview-file-name{display:none!important}
+#modal.toolpage-modal .q24-preview-toolbar .q24-preview-close{
+ flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;
+ min-height:40px!important;padding:0!important;font-size:23px!important;
+}
+/* Full-page dark theme: cover every tool section, not just the header and upload button. */
+body.q24-tool-dark{
+ background:#111820!important;color:#e7eee9!important;
+}
+body.q24-tool-dark #modal.toolpage-modal,
+body.q24-tool-dark #modal.toolpage-modal>.toolpage-shell,
+body.q24-tool-dark #modal.toolpage-modal .toolpage-main{
+ background:#111820!important;color:#e7eee9!important;
+}
+body.q24-tool-dark #modal.toolpage-modal .tool-brandbar,
+body.q24-tool-dark #modal.toolpage-modal .tool-page-intro,
+body.q24-tool-dark #modal.toolpage-modal .tool-workspace,
+body.q24-tool-dark #modal.toolpage-modal .tool-workspace-inner,
+body.q24-tool-dark #modal.toolpage-modal #filePickerTop,
+body.q24-tool-dark #modal.toolpage-modal #filePickerTop .tool-field-label,
+body.q24-tool-dark #modal.toolpage-modal #fields,
+body.q24-tool-dark #modal.toolpage-modal #fields>.tool-field-label,
+body.q24-tool-dark #modal.toolpage-modal #toolSeoContent,
+body.q24-tool-dark #modal.toolpage-modal #toolSeoContent #toolSeoSteps li,
+body.q24-tool-dark #modal.toolpage-modal #toolSeoContent #toolSeoFaq>div,
+body.q24-tool-dark #modal.toolpage-modal .q24-selected-files,
+body.q24-tool-dark #modal.toolpage-modal .q24-selection-toolbar,
+body.q24-tool-dark #modal.toolpage-modal .q24-merge-toolbar,
+body.q24-tool-dark #modal.toolpage-modal .q24-merge-file-grid,
+body.q24-tool-dark #modal.toolpage-modal .q24-merge-file-grid .q-sort-file,
+body.q24-tool-dark #modal.toolpage-modal .q24-preview-toolbar{
+ background:#1c252e!important;color:#e7eee9!important;border-color:#3b4854!important;
+}
+body.q24-tool-dark #modal.toolpage-modal .tool-page-intro h1,
+body.q24-tool-dark #modal.toolpage-modal .tool-page-intro h2,
+body.q24-tool-dark #modal.toolpage-modal .tool-page-intro p,
+body.q24-tool-dark #modal.toolpage-modal .tool-brand-name,
+body.q24-tool-dark #modal.toolpage-modal .tool-brand-tag,
+body.q24-tool-dark #modal.toolpage-modal .tool-workspace-heading h2,
+body.q24-tool-dark #modal.toolpage-modal #fields label,
+body.q24-tool-dark #modal.toolpage-modal #toolSeoContent,
+body.q24-tool-dark #modal.toolpage-modal #toolSeoContent *,
+body.q24-tool-dark #modal.toolpage-modal .q24-selection-count,
+body.q24-tool-dark #modal.toolpage-modal .q24-selected-name,
+body.q24-tool-dark #modal.toolpage-modal .q24-preview-page-label{
+ color:#e7eee9!important;
+}
+body.q24-tool-dark #modal.toolpage-modal #filePickerTop .file-picker-shell{
+ background:#26343d!important;color:#e7eee9!important;border-color:#526571!important;
+}
+body.q24-tool-dark #modal.toolpage-modal #filePickerTop .file-picker-drop-hint,
+body.q24-tool-dark #modal.toolpage-modal #filePickerTop .file-picker-name{color:#c4d0d7!important}
+body.q24-tool-dark #modal.toolpage-modal #fields input:not([type=file]),
+body.q24-tool-dark #modal.toolpage-modal #fields select,
+body.q24-tool-dark #modal.toolpage-modal #fields textarea{
+ background:#26343d!important;color:#f1f5f3!important;border-color:#52616b!important;
+}
+body.q24-tool-dark #modal.toolpage-modal .q24-selection-toolbar>button,
+body.q24-tool-dark #modal.toolpage-modal .q24-merge-toolbar>button,
+body.q24-tool-dark #modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control{
+ background:#26343d!important;color:#e7eee9!important;border-color:#52616b!important;
+}
+body.q24-tool-dark #modal.toolpage-modal .q24-selected-visual{
+ background:#26343d!important;border-color:#52616b!important;
+}
+body.q24-tool-dark #modal.toolpage-modal .q24-selected-visual>img,
+body.q24-tool-dark #modal.toolpage-modal .q24-selected-visual>canvas,
+body.q24-tool-dark #modal.toolpage-modal .q24-merge-file-grid canvas{
+ background:#fff!important;
+}
+body.q24-tool-dark #modal.toolpage-modal .q24-preview-stage{background:#101820!important}
+body.q24-tool-dark #modal.toolpage-modal .q24-preview-dialog{background:#17212a!important;color:#e7eee9!important}
+body.q24-tool-dark #modal.toolpage-modal .q24-file-lightbox{background:rgba(10,16,22,.97)!important}
+body.q24-tool-dark #modal.toolpage-modal .q24-tool-menu,
+body.q24-tool-dark #modal.toolpage-modal .q24-tool-menu-button,
+body.q24-tool-dark #modal.toolpage-modal .q24-tool-theme,
+body.q24-tool-dark #modal.toolpage-modal .tool-brand-home{
+ background:#26343d!important;color:#e7eee9!important;border-color:#52616b!important;
+}
+body.q24-tool-dark #modal.toolpage-modal #toolSeoContent a,
+body.q24-tool-dark #modal.toolpage-modal .toolpage-back{color:#86d8b4!important}
+@media(max-width:640px){
+ #modal.toolpage-modal #filePickerTop{padding:10px!important;gap:9px!important}
+ #modal.toolpage-modal .q24-selection-toolbar,
+ #modal.toolpage-modal #filePreviewArea>.q24-merge-toolbar{justify-content:flex-start!important;gap:5px!important}
+ #modal.toolpage-modal .q24-selected-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))!important;gap:9px!important}
+ #modal.toolpage-modal .q24-selected-visual{height:165px!important}
+ #modal.toolpage-modal .q24-preview-toolbar{justify-content:center!important;gap:5px!important;padding:6px!important}
+ #modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+ #modal.toolpage-modal .q24-preview-toolbar .q24-preview-close{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+}
+</style>
+
 </body>
 </html>
