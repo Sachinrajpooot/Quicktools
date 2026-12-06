@@ -541,7 +541,7 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
    input.addEventListener('change',async()=>{
     extraHost.replaceChildren();
     for(const file of [...input.files]){
-     const card=document.createElement('article');card.className='q24-selected-card';
+     const card=document.createElement('article');card.className='q24-selected-card';card.dataset.q24FileIndex=String(selectionFiles.indexOf(file));
      const visual=document.createElement('div');visual.className='q24-selected-visual';
      const isImage=file.type.startsWith('image/');
      if(isImage){const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Preview of '+file.name;visual.appendChild(img);}
@@ -550,8 +550,8 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
       try{const pdf=await pdfjsLib.getDocument({isEvalSupported:false,data:new Uint8Array(await file.arrayBuffer())}).promise;const page=await pdf.getPage(1),base=page.getViewport({scale:1}),vp=page.getViewport({scale:Math.min(1,170/base.width,205/base.height)});canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;}catch(error){const fallback=document.createElement('span');fallback.className='q24-selected-filetype';fallback.textContent='PDF';canvas.replaceWith(fallback);}
      }else{const fallback=document.createElement('span');fallback.className='q24-selected-filetype';fallback.textContent=(file.name.split('.').pop()||'FILE').slice(0,4).toUpperCase();visual.appendChild(fallback);}
      const actions=document.createElement('div');actions.className='q24-selected-actions';
-     const zoom=document.createElement('button');zoom.type='button';zoom.textContent='⌕';zoom.title='Zoom preview';zoom.setAttribute('aria-label','Zoom '+file.name);zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.className='q24-lightbox-close';close.textContent='×';close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=isImage?document.createElement('img'):document.createElement('iframe');preview.src=url;if(isImage)preview.alt=file.name;else preview.title=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay)};
-     const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title='Delete file';remove.setAttribute('aria-label','Delete '+file.name);remove.onclick=()=>{const dt=new DataTransfer();[...input.files].filter(item=>item!==file).forEach(item=>dt.items.add(item));input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))};
+     const zoom=document.createElement('button');zoom.type='button';zoom.className='q24-preview-action q24-preview-zoom';zoom.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5M10.5 7.5v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';zoom.title='Open preview and page tools';zoom.setAttribute('aria-label','Open preview and page tools for '+file.name);zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.className='q24-lightbox-close';close.textContent='×';close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=isImage?document.createElement('img'):document.createElement('iframe');preview.src=url;if(isImage)preview.alt=file.name;else preview.title=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay)};
+     const remove=document.createElement('button');remove.type='button';remove.className='q24-preview-action q24-preview-delete';remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';remove.title='Delete file';remove.setAttribute('aria-label','Delete '+file.name);remove.onclick=()=>{const dt=new DataTransfer();[...input.files].filter(item=>item!==file).forEach(item=>dt.items.add(item));input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))};
      actions.append(zoom,remove);visual.appendChild(actions);
      const name=document.createElement('div');name.className='q24-selected-name';name.textContent=file.name;card.append(visual,name);extraHost.appendChild(card);
     }
@@ -853,9 +853,9 @@ function setupToolFilePreview(id){
     if(isImage){const img=document.createElement('img');const url=URL.createObjectURL(file);previewUrls.push(url);img.src=url;img.alt='Preview of '+file.name;visual.appendChild(img);totalPages+=1;}
     else{const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','PDF first-page preview');visual.appendChild(canvas);}
     const actions=document.createElement('div');actions.className='q24-selected-actions';
-    const zoom=document.createElement('button');zoom.type='button';zoom.textContent='⌕';zoom.title='Zoom preview';zoom.setAttribute('aria-label','Zoom '+file.name);
+    const zoom=document.createElement('button');zoom.type='button';zoom.className='q24-preview-action q24-preview-zoom';zoom.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5M10.5 7.5v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';zoom.title='Open preview and page tools';zoom.setAttribute('aria-label','Open preview and page tools for '+file.name);
     zoom.onclick=()=>{const url=URL.createObjectURL(file),overlay=document.createElement('div');overlay.className='q24-file-lightbox';const close=document.createElement('button');close.type='button';close.className='q24-lightbox-close';close.textContent='×';close.setAttribute('aria-label','Close preview');close.onclick=()=>{URL.revokeObjectURL(url);overlay.remove()};const preview=isImage?document.createElement('img'):document.createElement('iframe');preview.src=url;if(isImage)preview.alt=file.name;else preview.title=file.name;overlay.append(close,preview);overlay.addEventListener('click',event=>{if(event.target===overlay)close.click()});document.body.appendChild(overlay);};
-    const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title='Delete file';remove.setAttribute('aria-label','Delete '+file.name);
+    const remove=document.createElement('button');remove.type='button';remove.className='q24-preview-action q24-preview-delete';remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';remove.title='Delete file';remove.setAttribute('aria-label','Delete '+file.name);
     remove.onclick=()=>{const remaining=selectionFiles.filter(item=>item!==file);const dt=new DataTransfer();remaining.forEach(item=>dt.items.add(item));fileInput.files=dt.files;selectionFiles=remaining;selectionSync=true;fileInput.dispatchEvent(new Event('change',{bubbles:true}));};
     actions.append(zoom,remove);visual.appendChild(actions);
     const name=document.createElement('div');name.className='q24-selected-name';name.textContent=file.name;
@@ -1748,13 +1748,13 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   const state={input,files,index,page:1,pdf:null,zoom:1,rotation:0,objectUrl:null,renderToken:0,close:null};
   const overlay=document.createElement('section');overlay.className='q24-preview-dialog';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','File preview and page controls');
   const toolbar=document.createElement('div');toolbar.className='q24-preview-toolbar';
-  const prev=document.createElement('button');prev.type='button';prev.textContent='‹';prev.title='Previous page';prev.setAttribute('aria-label','Previous page');
-  const next=document.createElement('button');next.type='button';next.textContent='›';next.title='Next page';next.setAttribute('aria-label','Next page');
+  const prev=document.createElement('button');prev.type='button';prev.className='q24-viewer-control q24-page-prev';prev.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Previous</span>';prev.title='Previous page';prev.setAttribute('aria-label','Previous page');
+  const next=document.createElement('button');next.type='button';next.className='q24-viewer-control q24-page-next';next.innerHTML='<span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';next.title='Next page';next.setAttribute('aria-label','Next page');
   const pageLabel=document.createElement('span');pageLabel.className='q24-preview-page-label';pageLabel.textContent='Page 1 / 1';
-  const zoomOut=document.createElement('button');zoomOut.type='button';zoomOut.textContent='−';zoomOut.title='Zoom out';zoomOut.setAttribute('aria-label','Zoom out');
-  const zoomIn=document.createElement('button');zoomIn.type='button';zoomIn.textContent='+';zoomIn.title='Zoom in';zoomIn.setAttribute('aria-label','Zoom in');
-  const rotateLeft=document.createElement('button');rotateLeft.type='button';rotateLeft.textContent='↶';rotateLeft.title='Rotate page left 90 degrees';rotateLeft.setAttribute('aria-label','Rotate page left');
-  const rotateRight=document.createElement('button');rotateRight.type='button';rotateRight.textContent='↷';rotateRight.title='Rotate page right 90 degrees';rotateRight.setAttribute('aria-label','Rotate page right');
+  const zoomOut=document.createElement('button');zoomOut.type='button';zoomOut.className='q24-viewer-control';zoomOut.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zoom out</span>';zoomOut.title='Zoom out';zoomOut.setAttribute('aria-label','Zoom out');
+  const zoomIn=document.createElement('button');zoomIn.type='button';zoomIn.className='q24-viewer-control';zoomIn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5M10.5 7.5v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zoom in</span>';zoomIn.title='Zoom in';zoomIn.setAttribute('aria-label','Zoom in');
+  const rotateLeft=document.createElement('button');rotateLeft.type='button';rotateLeft.className='q24-viewer-control';rotateLeft.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.2M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rotate left</span>';rotateLeft.title='Rotate page left 90 degrees';rotateLeft.setAttribute('aria-label','Rotate page left');
+  const rotateRight=document.createElement('button');rotateRight.type='button';rotateRight.className='q24-viewer-control';rotateRight.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2.3 7.2M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rotate right</span>';rotateRight.title='Rotate page right 90 degrees';rotateRight.setAttribute('aria-label','Rotate page right');
   const name=document.createElement('span');name.className='q24-preview-file-name';
   const closeButton=document.createElement('button');closeButton.type='button';closeButton.className='q24-preview-close';closeButton.textContent='×';closeButton.title='Close preview';closeButton.setAttribute('aria-label','Close preview');
   toolbar.append(prev,next,pageLabel,zoomOut,zoomIn,rotateLeft,rotateRight,name,closeButton);
@@ -1813,16 +1813,10 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   window.addEventListener('keydown',function keyHandler(event){if(!overlay.isConnected){window.removeEventListener('keydown',keyHandler);return;}if(event.key==='Escape')close();else if(event.key==='ArrowLeft'&&state.page>1){state.page--;render()}else if(event.key==='ArrowRight'&&state.pdf&&state.page<state.pdf.numPages){state.page++;render()}});
   render();
  }
- // When a new file is selected (including a connected file picker), open its large preview.
- const lastSelections=new WeakMap();
+ // File selection only updates the thumbnails and provider row. The full viewer opens only from that file's Zoom icon.
  document.addEventListener('change',event=>{
-  const input=event.target;if(!input||input.type!=='file'||!input.files)return;
-  if(input.id==='files')restoreProviderRow(input);
-  const current=[...input.files],previous=lastSelections.get(input)||[];
-  const added=current.find(file=>!previous.includes(signature(file)));
-  lastSelections.set(input,current.map(signature));
-  if(!added||window.q24SuppressAutoViewer)return;
-  const idx=current.findIndex(file=>signature(file)===signature(added));openViewer(input,idx);
+  const input=event.target;
+  if(input?.type==='file'&&input.id==='files')restoreProviderRow(input);
  },true);
  // Keep provider actions hidden until a file has been selected; then place them beside sort/view controls.
  document.addEventListener('change',event=>{
@@ -1835,7 +1829,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   const card=button.closest('.q24-selected-card,.q-sort-file');if(!card)return;
   const filename=card.querySelector('.q24-selected-name,.q-sort-name')?.textContent?.trim();
   const input=fileInput(card);if(!filename||!input)return;
-  const index=[...input.files].findIndex(file=>file.name===filename);if(index<0)return;
+  const cardIndex=card.dataset.q24FileIndex;const index=cardIndex!==undefined?Number(cardIndex):[...input.files].findIndex(file=>file.name===filename);if(!Number.isInteger(index)||index<0||index>=(input.files?.length||0))return;
   event.preventDefault();event.stopImmediatePropagation();openViewer(input,index);
  },true);
  // Add concise benefit chips below the tool-specific heading on every tool route.
@@ -2243,6 +2237,22 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
 #modal.toolpage-modal #filePreviewArea .q24-picker-providers .q24-add-files{
  display:inline-flex!important;
 }
+
+/* Clear, recognizable file actions and preview controls. */
+#modal.toolpage-modal .q24-selected-actions{display:flex!important;align-items:center!important;gap:6px!important}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-action{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;min-width:36px!important;padding:7px!important;border:0!important;border-radius:9px!important;background:#fff!important;color:#334155!important;box-shadow:0 2px 8px #0f172a24!important}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-delete{color:#dc2626!important}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-action svg{display:block!important;width:21px!important;height:21px!important}
+#modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:40px!important;padding:7px 10px!important;border:1px solid #d8e0e8!important;border-radius:9px!important;background:#fff!important;color:#253247!important;font-size:12px!important;font-weight:650!important;white-space:nowrap!important}
+#modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control svg{display:block!important;flex:0 0 21px!important;width:21px!important;height:21px!important}
+#modal.toolpage-modal .q24-preview-toolbar .q24-preview-page-label{font-size:13px!important;font-weight:750!important;white-space:nowrap!important}
+@media(max-width:640px){
+ #modal.toolpage-modal .q24-preview-toolbar{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:8px!important}
+ #modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control{min-height:42px!important;padding:7px 8px!important;font-size:11px!important}
+ #modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control svg{width:19px!important;height:19px!important;flex-basis:19px!important}
+ #modal.toolpage-modal .q24-preview-toolbar .q24-preview-file-name{flex:1 1 100%!important;max-width:100%!important;text-align:center!important}
+}
+
 </style>
 
 <script id="q24-tool-header-controls">(()=>{const theme=document.getElementById('q24ToolTheme'),menuButton=document.getElementById('q24ToolMenuButton'),menu=document.getElementById('q24ToolMenu');if(theme&&!theme.dataset.bound){theme.dataset.bound='1';theme.addEventListener('click',()=>{document.body.classList.toggle('q24-tool-dark');theme.textContent=document.body.classList.contains('q24-tool-dark')?'☀':'◐';});}if(menuButton&&!menuButton.dataset.bound){menuButton.dataset.bound='1';menuButton.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;menuButton.setAttribute('aria-expanded',String(opening));});document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!menuButton.contains(event.target)){menu.hidden=true;menuButton.setAttribute('aria-expanded','false');}});}})();</script>
