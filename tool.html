@@ -524,7 +524,7 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
   input=document.createElement('input');input.type='file';input.id=id;input.multiple=!!multiple;const toolId=active?.[0]||'';const imageTool=toolId==='images'||toolId==='bg-remove'||toolId.startsWith('img-');input.accept=id==='watermarkImage'?'image/png,image/jpeg':(id==='files'?(toolId==='merge'?'application/pdf,image/png,image/jpeg':imageTool?(toolId==='images'?'image/png,image/jpeg':'image/*'):'application/pdf'):'application/pdf');input.setAttribute('aria-label',label);
   const shell=document.createElement('span');shell.className='file-picker-shell';
   const buttonText=document.createElement('span');buttonText.className='file-picker-button';buttonText.textContent=multiple?'Choose files':'Choose file';
-  input.className='file-picker-input';shell.append(buttonText,input);const dropHint=document.createElement('small');dropHint.className='file-picker-drop-hint';dropHint.innerHTML='or <span class="q24-drop-emphasis">drop files</span> here';shell.appendChild(dropHint);shell.addEventListener('dragover',event=>{event.preventDefault();shell.classList.add('q24-dragover')});shell.addEventListener('dragleave',event=>{if(!shell.contains(event.relatedTarget))shell.classList.remove('q24-dragover')});shell.addEventListener('drop',event=>{event.preventDefault();shell.classList.remove('q24-dragover');const incoming=[...(event.dataTransfer?.files||[])];if(!incoming.length)return;const dt=new DataTransfer();if(active?.[0]==='merge'){incoming.forEach(file=>dt.items.add(file))}else if(input.multiple){[...input.files,...incoming].forEach(file=>dt.items.add(file))}else{dt.items.add(incoming[0])}input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))});
+  input.className='file-picker-input';shell.append(buttonText,input);const dropHint=document.createElement('small');dropHint.className='file-picker-drop-hint';dropHint.textContent='... or drop files here';shell.appendChild(dropHint);shell.addEventListener('dragover',event=>{event.preventDefault();shell.classList.add('q24-dragover')});shell.addEventListener('dragleave',event=>{if(!shell.contains(event.relatedTarget))shell.classList.remove('q24-dragover')});shell.addEventListener('drop',event=>{event.preventDefault();shell.classList.remove('q24-dragover');const incoming=[...(event.dataTransfer?.files||[])];if(!incoming.length)return;const dt=new DataTransfer();if(active?.[0]==='merge'){incoming.forEach(file=>dt.items.add(file))}else if(input.multiple){[...input.files,...incoming].forEach(file=>dt.items.add(file))}else{dt.items.add(incoming[0])}input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))});
   const filename=document.createElement('span');filename.className='file-picker-name';filename.textContent='No file selected';if(active&&active[0]==='bg-remove')filename.style.display='none';
   input.addEventListener('change',()=>{const files=[...input.files];filename.textContent=files.length?files.map(file=>file.name).join(', '):'No file selected';});
   wrap.append(shell,filename);
@@ -2424,7 +2424,7 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
  text-align:center!important;
  color:#1d4ed8!important;
  font-size:clamp(19px,2.4vw,25px)!important;
- font-weight:800!important;
+ font-weight:500!important;
  line-height:1.3!important;
  border-bottom:2px solid #bfdbfe!important;
 }
@@ -3649,18 +3649,11 @@ body.q24-tool-dark #modal.toolpage-modal .toolpage-back{color:#86d8b4!important}
  font-weight:900!important;
 }
 #modal.toolpage-modal #filePickerTop .file-picker-drop-hint{
- color:#111111!important;
+ color:#666666!important;
  font-weight:800!important;
  opacity:1!important;
 }
-#modal.toolpage-modal #filePickerTop .file-picker-drop-hint .q24-drop-emphasis{
- color:#991b1b!important;
- font-weight:900!important;
-}
 body.q24-tool-dark #modal.toolpage-modal #filePickerTop .file-picker-drop-hint{
  color:#f8fafc!important;
-}
-body.q24-tool-dark #modal.toolpage-modal #filePickerTop .file-picker-drop-hint .q24-drop-emphasis{
- color:#fca5a5!important;
 }
 </style>
