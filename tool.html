@@ -533,7 +533,7 @@ function addField(label,type,id,placeholder='',multiple=false,targetId='fields')
    const drive=document.createElement('button');drive.type='button';drive.className='q24-cloud-button q24-google-drive';drive.dataset.cloudProvider='google';drive.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true" focusable="false"><path fill="#00832d" d="M15.2 2h11.2L11.2 28H0z"/><path fill="#ffba00" d="M26.4 2h11.2L48 28H36.8z"/><path fill="#0066da" d="M11.2 28H48l-6.4 11H6.4z"/></svg>';drive.title='Choose files from Google Drive';drive.setAttribute('aria-label','Google Drive');drive.onclick=()=>window.Q24CloudStorage?.open('google',input);
    const dropbox=document.createElement('button');dropbox.type='button';dropbox.className='q24-cloud-button q24-dropbox';dropbox.dataset.cloudProvider='dropbox';dropbox.innerHTML='<svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#0061ff" d="m14 2 10 7-10 7L4 9zm20 0 10 7-10 7-10-7zM4 22l10-7 10 7-10 7zm30-7 10 7-10 7-10-7zM14 32l10-7 10 7-10 7z"/></svg>';dropbox.title='Choose files from Dropbox';dropbox.setAttribute('aria-label','Dropbox');dropbox.onclick=()=>window.Q24CloudStorage?.open('dropbox',input);
    const add=document.createElement('button');add.type='button';add.className='q24-cloud-button q24-add-files';add.textContent='+';add.title='Add files';add.setAttribute('aria-label','Add files');add.onclick=()=>input.click();
-   providers.append(drive,dropbox,add);wrap.appendChild(providers);
+   providers.append(add,drive,dropbox);wrap.appendChild(providers);
   }
   // Extra file fields (such as a signature image) also receive the same large preview.
   if(id!=='files'){
@@ -832,7 +832,7 @@ function setupToolFilePreview(id){
     if(fileInput.multiple&&selectionFiles.length){const merged=[...selectionFiles];incoming.forEach(file=>{if(!merged.some(old=>old.name===file.name&&old.size===file.size&&old.lastModified===file.lastModified))merged.push(file)});const dt=new DataTransfer();merged.forEach(file=>dt.items.add(file));fileInput.files=dt.files;selectionFiles=merged;}
     else selectionFiles=incoming;
    }
-   const run=++selectionRun;previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];selectionHost.replaceChildren();
+   const run=++selectionRun;previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];const oldProviders=selectionHost.querySelector('.q24-picker-providers');if(oldProviders&&pickerLabel)pickerLabel.appendChild(oldProviders);selectionHost.replaceChildren();
    if(!selectionFiles.length){pickerLabel?.classList.remove('q24-picker-has-selection');return;}
    const toolbar=document.createElement('div');toolbar.className='q24-selection-toolbar';
    const count=document.createElement('span');count.className='q24-selection-count';count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · preparing previews…';
@@ -841,7 +841,7 @@ function setupToolFilePreview(id){
    const sortDesc=document.createElement('button');sortDesc.type='button';sortDesc.className='q24-selection-sort-desc';sortDesc.textContent='Z–A';sortDesc.title='Sort files Z to A';
    sortDesc.onclick=()=>{const sorted=[...selectionFiles].sort((a,b)=>b.name.localeCompare(a.name,undefined,{numeric:true,sensitivity:'base'}));const dt=new DataTransfer();sorted.forEach(file=>dt.items.add(file));fileInput.files=dt.files;selectionSync=true;fileInput.dispatchEvent(new Event('change',{bubbles:true}));};
    const view=document.createElement('button');view.type='button';view.className='q24-selection-view';view.textContent='☷';view.title='Toggle list view';view.setAttribute('aria-label','Toggle list view');view.onclick=()=>{grid.classList.toggle('q24-selected-list-view');view.textContent=grid.classList.contains('q24-selected-list-view')?'▦':'☷'};
-   toolbar.append(count,sort,sortDesc,view);selectionHost.appendChild(toolbar);
+   toolbar.append(count,sort,sortDesc,view);const providerRow=pickerLabel?.querySelector('.q24-picker-providers');if(providerRow)toolbar.appendChild(providerRow);selectionHost.appendChild(toolbar);
    const grid=document.createElement('div');grid.className='q24-selected-grid';selectionHost.appendChild(grid);
    let totalPages=0;const previewTasks=[];
    for(const file of selectionFiles){
@@ -909,8 +909,7 @@ function setupToolFilePreview(id){
    const viewButton=document.createElement('button');viewButton.type='button';viewButton.textContent='☷ List';
    const azButton=document.createElement('button');azButton.type='button';azButton.textContent='A–Z';
    const zaButton=document.createElement('button');zaButton.type='button';zaButton.textContent='Z–A';
-   const addButton=document.createElement('button');addButton.type='button';addButton.textContent='+ Add files';addButton.onclick=()=>fileInput.click();
-   toolbar.append(fileCount,viewButton,azButton,zaButton,addButton);host.appendChild(toolbar);
+   toolbar.append(fileCount,viewButton,azButton,zaButton);const providerRow=pickerLabel?.querySelector('.q24-picker-providers');if(providerRow)toolbar.appendChild(providerRow);host.appendChild(toolbar);
    pickerLabel?.classList.add('q24-picker-has-selection');
    const list=document.createElement('div');list.className='q24-merge-file-grid';host.appendChild(list);
    viewButton.onclick=()=>{const compact=list.classList.toggle('q24-merge-list-view');viewButton.textContent=compact?'▦ Grid':'☷ List'};
@@ -966,7 +965,7 @@ function setupToolFilePreview(id){
     const remove=document.createElement('button');remove.type='button';remove.textContent='⌫';remove.title='Remove file';remove.setAttribute('aria-label','Remove '+file.name);
     remove.onclick=()=>{row.remove();refresh()};
     const up=document.createElement('button');up.type='button';up.textContent='↑';up.title='Move up';const down=document.createElement('button');down.type='button';down.textContent='↓';down.title='Move down';
-    const refresh=()=>{const ordered=orderedFiles(),dt=new DataTransfer();ordered.forEach(f=>dt.items.add(f));fileInput.files=dt.files;window.q24MergeFiles=ordered;pickerLabel?.classList.toggle('q24-picker-has-selection',ordered.length>0);[...list.children].forEach((x,j)=>{x.dataset.q24FileIndex=String(j);x.querySelector('.q-sort-name').textContent=ordered[j].name+' · '+formatBytes(ordered[j].size)});sync();if(!ordered.length){const providerRow=host.querySelector('.q24-picker-providers');if(providerRow&&pickerLabel)pickerLabel.appendChild(providerRow);pickerLabel?.classList.remove('q24-picker-has-selection');host.replaceChildren();window.q24MergePages=[];window.q24MergePagesReady=false;}};
+    const refresh=()=>{const ordered=orderedFiles(),dt=new DataTransfer();ordered.forEach(f=>dt.items.add(f));fileInput.files=dt.files;window.q24MergeFiles=ordered;pickerLabel?.classList.toggle('q24-picker-has-selection',ordered.length>0);[...list.children].forEach((x,j)=>{x.dataset.q24FileIndex=String(j);x.querySelector('.q-sort-name').textContent=ordered[j].name+' · '+formatBytes(ordered[j].size)});sync();if(!ordered.length){const providerRow=toolbar.querySelector('.q24-picker-providers');if(providerRow&&pickerLabel)pickerLabel.appendChild(providerRow);pickerLabel?.classList.remove('q24-picker-has-selection');host.replaceChildren();window.q24MergePages=[];window.q24MergePagesReady=false;}};
     up.onclick=()=>{if(row.previousElementSibling){list.insertBefore(row,row.previousElementSibling);refresh()}};
     down.onclick=()=>{if(row.nextElementSibling){list.insertBefore(row.nextElementSibling,row);refresh()}};
     row.addEventListener('dragstart',()=>row.classList.add('dragging'));row.addEventListener('dragend',()=>{row.classList.remove('dragging');refresh()});
@@ -2837,6 +2836,73 @@ body.q24-tool-dark #modal.toolpage-modal .toolpage-back{color:#86d8b4!important}
  #modal.toolpage-modal .q24-preview-toolbar .q24-viewer-control{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
  #modal.toolpage-modal .q24-preview-toolbar .q24-preview-close{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
 }
+
+/* Final user-approved consistency pass: neutral guidance text and right-aligned provider controls. */
+#modal.toolpage-modal #toolSeoContent,
+#modal.toolpage-modal #toolSeoContent *,
+#modal.toolpage-modal .tool-page-intro p,
+#modal.toolpage-modal .tool-workspace-subtitle{
+ color:#424b53!important;
+ font-size:14px!important;
+ font-weight:400!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoHeading,
+#modal.toolpage-modal #toolSeoContent h3,
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq h4{
+ color:#424b53!important;
+ background:transparent!important;
+ border-color:#e2e6e9!important;
+ font-size:15px!important;
+ font-weight:600!important;
+ border-radius:0!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li,
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq>div{
+ color:#424b53!important;
+ background:#fff!important;
+ border-color:#e2e6e9!important;
+ font-size:14px!important;
+ font-weight:400!important;
+}
+#modal.toolpage-modal #toolSeoContent p,
+#modal.toolpage-modal #toolSeoContent li,
+#modal.toolpage-modal #toolSeoContent a,
+#modal.toolpage-modal #toolSeoContent #toolSeoIntro,
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq p{
+ color:#525b63!important;
+ font-size:14px!important;
+ line-height:1.55!important;
+ font-weight:400!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps li:before{display:none!important}
+#modal.toolpage-modal .q24-picker-providers{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:0 0 auto!important;flex-wrap:nowrap!important;gap:9px!important;
+ width:auto!important;margin:0 0 0 auto!important;padding:0!important;
+}
+#modal.toolpage-modal #filePickerTop>.tool-field-label .q24-picker-providers{
+ width:100%!important;justify-content:flex-end!important;margin-left:auto!important;
+}
+#modal.toolpage-modal .q24-picker-providers .q24-add-files{order:1!important}
+#modal.toolpage-modal .q24-picker-providers .q24-google-drive{order:2!important}
+#modal.toolpage-modal .q24-picker-providers .q24-dropbox{order:3!important}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-add-files{display:none!important}
+#modal.toolpage-modal #q24SelectedFiles .q24-picker-providers .q24-add-files,
+#modal.toolpage-modal #filePreviewArea .q24-picker-providers .q24-add-files{display:inline-flex!important}
+#modal.toolpage-modal .q24-selection-toolbar,
+#modal.toolpage-modal #filePreviewArea>.q24-merge-toolbar{
+ justify-content:flex-start!important;flex-wrap:nowrap!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers,
+#modal.toolpage-modal #filePreviewArea>.q24-merge-toolbar .q24-picker-providers{
+ margin-left:auto!important;justify-content:flex-end!important;
+}
+@media(max-width:640px){
+ #modal.toolpage-modal .q24-picker-providers{justify-content:flex-end!important;gap:7px!important}
+ #modal.toolpage-modal .q24-selection-toolbar,
+ #modal.toolpage-modal #filePreviewArea>.q24-merge-toolbar{overflow-x:auto!important}
+}
+
 </style>
 
 </body>
