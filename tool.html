@@ -3827,3 +3827,59 @@ body.q24-tool-dark #modal.toolpage-modal .tool-page-intro .q24-tool-benefits>spa
  background:#174d3b!important;color:#75e0a7!important;
 }
 </style>
+
+<style id="q24-uniform-centred-tool-intro">
+/* Keep every tool title centred, with its own readable description directly below. */
+#modal.toolpage-modal .toolpage-main>.tool-page-intro{
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ max-width:100%!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+ padding-left:12px!important;
+ padding-right:12px!important;
+ text-align:center!important;
+}
+#modal.toolpage-modal .tool-page-intro .tool-workspace-heading{
+ width:100%!important;
+ align-items:center!important;
+ justify-content:center!important;
+ text-align:center!important;
+}
+#modal.toolpage-modal .tool-page-intro h1,
+#modal.toolpage-modal .tool-page-intro h2{
+ width:100%!important;
+ max-width:100%!important;
+ margin:0 auto!important;
+ text-align:center!important;
+ font-size:clamp(30px,3.8vw,40px)!important;
+ line-height:1.18!important;
+}
+#modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle{
+ display:block!important;
+ width:min(100%,880px)!important;
+ max-width:880px!important;
+ margin:10px auto 0!important;
+ text-align:center!important;
+ font-size:16px!important;
+ line-height:1.6!important;
+ font-weight:400!important;
+}
+#modal.toolpage-modal .tool-page-intro .q24-tool-benefits{
+ justify-content:center!important;
+ justify-items:center!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+}
+@media(max-width:700px){
+ #modal.toolpage-modal .toolpage-main>.tool-page-intro{padding-left:2px!important;padding-right:2px!important}
+ #modal.toolpage-modal .tool-page-intro h1,
+ #modal.toolpage-modal .tool-page-intro h2{font-size:clamp(27px,6.8vw,33px)!important}
+ #modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle{
+  width:100%!important;max-width:100%!important;
+  margin-top:8px!important;font-size:15px!important;line-height:1.55!important;
+ }
+}
+body.q24-tool-dark #modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle{color:#e5eaf0!important}
+</style>
