@@ -868,7 +868,7 @@ function setupToolFilePreview(id){
  let filePreviewRun=0;
  const pickerLabel=fileInput.closest('.tool-field-label');const pickerContainer=pickerLabel?.parentElement||fileInput.parentElement;
  const selectionHost=document.createElement('div');selectionHost.id='q24SelectedFiles';selectionHost.className='q24-selected-files';selectionHost.setAttribute('aria-live','polite');(pickerLabel||pickerContainer).appendChild(selectionHost);
- const host=document.createElement('div');host.id='filePreviewArea';host.className='mt-3 q-file-preview-area';host.setAttribute('aria-live','polite');pickerContainer.appendChild(host);
+ const host=document.createElement('div');host.id='filePreviewArea';host.className='mt-3 q-file-preview-area';host.setAttribute('aria-live','polite');if(id==='merge'&&pickerLabel){const providerRow=pickerLabel.querySelector('.q24-picker-providers');pickerLabel.insertBefore(host,providerRow||null);}else{pickerContainer.appendChild(host);}
  if(id!=='merge'){
   let selectionFiles=[],selectionSync=false,selectionRun=0,previewUrls=[];
   const renderSelection=async()=>{
