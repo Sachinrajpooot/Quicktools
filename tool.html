@@ -1803,6 +1803,10 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   if(!modal?.classList.contains('toolpage-modal'))return;
   const row=modal.querySelector('#filePickerTop .q24-picker-providers, .q24-picker-providers');
   if(!row||row.dataset.q24Moved==='1')return;
+  const mergeWorkspace=modal.querySelector('#filePreviewArea .q24-merge-toolbar');
+  const mergePicker=modal.querySelector('#filePickerTop .tool-field-label');
+  // Merge PDF keeps Drive and Dropbox in their original upload-panel row.
+  if(mergeWorkspace&&mergePicker&&mergePicker.classList.contains('q24-picker-has-selection'))return;
   const toolbar=modal.querySelector('#q24SelectedFiles .q24-selection-toolbar, #filePreviewArea .q24-merge-toolbar');
   if(!toolbar)return;
   let add=row.querySelector('.q24-add-files');
@@ -2374,6 +2378,21 @@ body.q24-tool-dark #modal.toolpage-modal #filePickerTop .q24-picker-providers .q
 
 /* Once files are selected, replace the upload panel with the file thumbnail workspace. */
 #modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection{display:none!important}
+/* Merge PDF: preserve the original upload panel and provider row after file selection. */
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection>.file-picker-shell{
+ display:none!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection>#filePreviewArea{
+ display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection>.q24-picker-providers{
+ display:flex!important;order:3!important;align-self:stretch!important;
+}
+
 #modal.toolpage-modal .q24-selected-files:not(:empty),
 #modal.toolpage-modal #filePreviewArea:not(:empty){width:100%!important;margin-top:12px!important}
 #modal.toolpage-modal .q24-selection-toolbar,
