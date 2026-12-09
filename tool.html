@@ -867,7 +867,7 @@ function setupToolFilePreview(id){
  const fileInput=document.getElementById('files');if(!fileInput)return;
  let filePreviewRun=0;
  const pickerLabel=fileInput.closest('.tool-field-label');const pickerContainer=pickerLabel?.parentElement||fileInput.parentElement;
- const selectionHost=document.createElement('div');selectionHost.id='q24SelectedFiles';selectionHost.className='q24-selected-files';selectionHost.setAttribute('aria-live','polite');pickerContainer.appendChild(selectionHost);
+ const selectionHost=document.createElement('div');selectionHost.id='q24SelectedFiles';selectionHost.className='q24-selected-files';selectionHost.setAttribute('aria-live','polite');(pickerLabel||pickerContainer).appendChild(selectionHost);
  const host=document.createElement('div');host.id='filePreviewArea';host.className='mt-3 q-file-preview-area';host.setAttribute('aria-live','polite');pickerContainer.appendChild(host);
  if(id!=='merge'){
   let selectionFiles=[],selectionSync=false,selectionRun=0,previewUrls=[];
@@ -4232,3 +4232,29 @@ body.q24-tool-dark #modal.toolpage-modal #run{
  #modal.toolpage-modal #fields.q24-settings-visible select{font-size:12px!important;min-height:36px!important}
 }
 </style>
+
+<style id="q24-preserve-upload-panel-after-selection">
+/* Keep the original outer upload panel and provider row in place after selection.
+   Hide only the orange Choose File area; render selected files on the existing panel. */
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection{
+ display:flex!important;visibility:visible!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection .file-picker-shell{
+ display:none!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label #q24SelectedFiles{
+ display:flex!important;flex-direction:column!important;gap:8px!important;
+ width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
+ box-sizing:border-box!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection #q24SelectedFiles:empty{
+ display:none!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection .q24-selection-toolbar{
+ order:2!important;margin:0!important;padding:8px 2px 2px!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection .q24-selected-grid{
+ order:1!important;
+}
+</style>
+
