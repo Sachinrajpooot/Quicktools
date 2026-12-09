@@ -2839,5 +2839,299 @@ body.q24-tool-dark #modal.toolpage-modal .toolpage-back{color:#86d8b4!important}
 }
 </style>
 
+
+<style id="q24-pdf24-unified-layout-final">
+/* Final shared PDF24-reference rules. Preserve the approved picker and outer-panel
+   colors, dimensions, spacing and margins; only adjust text and file-state layout. */
+
+/* Normal, restrained helper text on every tool. */
+#modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle,
+#modal.toolpage-modal .tool-page-intro .q24-tool-benefits,
+#modal.toolpage-modal .tool-page-intro .q24-tool-benefits span,
+#modal.toolpage-modal .tool-page-intro .q24-tool-benefits span b,
+#modal.toolpage-modal #toolSeoContent,
+#modal.toolpage-modal #toolSeoContent p,
+#modal.toolpage-modal #toolSeoContent li,
+#modal.toolpage-modal #toolSeoContent a,
+#modal.toolpage-modal #fields .tool-field-label {
+  color:#42484d!important;
+  font-size:14px!important;
+  font-weight:400!important;
+}
+#modal.toolpage-modal #toolSeoContent h2,
+#modal.toolpage-modal #toolSeoContent h3,
+#modal.toolpage-modal #toolSeoContent h4 {
+  color:#343a40!important;
+  background:transparent!important;
+  border-color:#e0e3e6!important;
+  box-shadow:none!important;
+  font-size:16px!important;
+  font-weight:600!important;
+}
+
+/* Before a file is chosen, keep cloud providers at the right and hide Add. */
+#modal.toolpage-modal #filePickerTop .tool-field-label:not(.q24-picker-has-selection) .q24-picker-providers {
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  width:100%!important;
+  margin:0!important;
+}
+#modal.toolpage-modal #filePickerTop .tool-field-label:not(.q24-picker-has-selection) .q24-picker-providers .q24-add-files {
+  display:none!important;
+}
+
+/* The existing outer #filePickerTop panel remains. Only its initial prompt is
+   hidden after selection; preview hosts are siblings inside that same panel. */
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection {
+  display:none!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-selected-files,
+#modal.toolpage-modal #filePickerTop #q24SelectedFiles,
+#modal.toolpage-modal #filePickerTop #filePreviewArea {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-selected-files {
+  display:flex!important;
+  flex-direction:column!important;
+  gap:10px!important;
+}
+
+/* Generic file preview cards and their controls. */
+#modal.toolpage-modal .q24-selected-grid {
+  order:1!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  width:100%!important;
+}
+#modal.toolpage-modal .q24-selected-card {min-width:0!important}
+#modal.toolpage-modal .q24-selected-visual {
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  height:clamp(150px,25vw,220px)!important;
+  overflow:hidden!important;
+}
+#modal.toolpage-modal .q24-selected-visual>img,
+#modal.toolpage-modal .q24-selected-visual>canvas {
+  display:block!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  width:auto!important;
+  height:auto!important;
+  object-fit:contain!important;
+}
+#modal.toolpage-modal .q24-selected-actions {
+  position:absolute!important;
+  top:7px!important;
+  left:7px!important;
+  right:7px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:6px!important;
+  z-index:5!important;
+}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-zoom {order:1!important;margin-right:auto!important}
+#modal.toolpage-modal .q24-selected-actions .q24-preview-delete {order:2!important;margin-left:auto!important}
+#modal.toolpage-modal .q24-selected-name {
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#42484d!important;
+  font-size:13px!important;
+  font-weight:400!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar {
+  order:2!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  overflow-x:auto!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal .q24-selection-count {display:none!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-selection-view {order:1!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-selection-sort {order:2!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-selection-sort-desc {order:3!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers {
+  order:4!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:7px!important;
+  width:auto!important;
+  margin:0 0 0 auto!important;
+  flex:0 0 auto!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-add-files {order:1!important;display:inline-flex!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-google-drive {order:2!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-dropbox {order:3!important}
+
+/* Merge PDF: keep the page-mode/settings controls available; place the file
+   thumbnails first and the List, A–Z, Z–A, Add, Drive, Dropbox toolbar below. */
+#modal.toolpage-modal #filePreviewArea {
+  display:flex!important;
+  flex-direction:column!important;
+  gap:10px!important;
+  width:100%!important;
+}
+#modal.toolpage-modal #filePreviewArea>p:first-child {
+  order:0!important;
+  display:block!important;
+  color:#42484d!important;
+  font-size:14px!important;
+  font-weight:400!important;
+  text-align:center!important;
+}
+#modal.toolpage-modal #filePreviewArea>.q24-merge-file-grid {
+  order:1!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  width:100%!important;
+}
+#modal.toolpage-modal #filePreviewArea>.q24-merge-toolbar {
+  order:2!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:0!important;
+  padding:10px 2px 2px!important;
+  overflow-x:auto!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal .q24-merge-toolbar .q24-selection-count {display:none!important}
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers {
+  order:4!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:7px!important;
+  width:auto!important;
+  margin:0 0 0 auto!important;
+  flex:0 0 auto!important;
+}
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-add-files {order:1!important;display:inline-flex!important}
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-google-drive {order:2!important}
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-dropbox {order:3!important}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file {
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  min-width:0!important;
+  cursor:grab!important;
+}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file>canvas {
+  display:block!important;
+  max-width:100%!important;
+  max-height:220px!important;
+  width:auto!important;
+  height:auto!important;
+  object-fit:contain!important;
+}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file .q-sort-name {
+  display:block!important;
+  width:100%!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#42484d!important;
+  font-size:13px!important;
+  font-weight:400!important;
+  text-align:center!important;
+}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file .q24-file-actions {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  gap:8px!important;
+  order:-1!important;
+}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file .q24-file-actions button {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+}
+#modal.toolpage-modal #filePreviewArea>.q24-merge-settings {order:3!important;display:block!important}
+#modal.toolpage-modal #filePreviewArea>section {order:4!important;display:block!important}
+
+@media(max-width:560px) {
+  #modal.toolpage-modal .q24-selected-grid,
+  #modal.toolpage-modal #filePreviewArea>.q24-merge-file-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+  #modal.toolpage-modal .q24-selected-visual {height:150px!important}
+  #modal.toolpage-modal .q24-merge-file-grid .q-sort-file>canvas {max-height:150px!important}
+  #modal.toolpage-modal .q24-selected-name,
+  #modal.toolpage-modal .q24-merge-file-grid .q-sort-file .q-sort-name {font-size:12px!important}
+}
+</style>
+
+
+<style id="q24-selected-workspace-container-fix">
+/* Keep selected-file previews visually inside the existing upload panel.
+   The merge preview host must not render as a second nested card. */
+#modal.toolpage-modal #filePickerTop #q24SelectedFiles,
+#modal.toolpage-modal #filePickerTop #filePreviewArea,
+#modal.toolpage-modal #filePickerTop .q-file-preview-area {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal #filePickerTop #filePreviewArea {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+}
+#modal.toolpage-modal #filePickerTop #filePreviewArea>.q24-merge-file-grid {
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal #filePickerTop #filePreviewArea>.q24-merge-toolbar {
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #filePickerTop #filePreviewArea>.q24-merge-settings,
+#modal.toolpage-modal #filePickerTop #filePreviewArea>section {
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+</style>
+
 </body>
 </html>
