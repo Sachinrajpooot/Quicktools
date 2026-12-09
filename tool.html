@@ -3920,3 +3920,69 @@ body.q24-tool-dark #modal.toolpage-modal .tool-page-intro .q24-tool-benefits>spa
 }
 body.q24-tool-dark #modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle{color:#e5eaf0!important}
 </style>
+
+<style id="q24-uniform-compact-tool-settings">
+/* Compact two-column settings layout shared by every tool. */
+#modal.toolpage-modal #fields{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:6px 10px!important;
+ margin-top:14px!important;
+ align-items:start!important;
+}
+#modal.toolpage-modal #fields>.tool-field-label{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ min-width:0!important;
+ width:100%!important;
+ margin:0!important;
+ font-size:13px!important;
+ line-height:1.3!important;
+ font-weight:650!important;
+}
+#modal.toolpage-modal #fields>.tool-field-label .field{
+ width:100%!important;
+ min-width:0!important;
+ margin-top:3px!important;
+ box-sizing:border-box!important;
+}
+#modal.toolpage-modal #fields>.tool-field-label:has(textarea),
+#modal.toolpage-modal #fields>p{
+ grid-column:1 / -1!important;
+}
+#modal.toolpage-modal #fields>.tool-field-label:has(input[type="file"]){
+ grid-column:1 / -1!important;
+}
+#modal.toolpage-modal .tool-workspace-inner>.flex.gap-3.mt-5{
+ justify-content:center!important;
+ margin-top:10px!important;
+}
+#modal.toolpage-modal #run{
+ display:block!important;
+ width:min(100%,640px)!important;
+ min-height:54px!important;
+ margin:0 auto!important;
+ padding:10px 18px!important;
+ border:1.5px solid #818cf8!important;
+ border-radius:12px!important;
+ background:#eef2ff!important;
+ color:#3730a3!important;
+ font-size:20px!important;
+ line-height:1.25!important;
+ font-weight:800!important;
+ box-shadow:none!important;
+}
+#modal.toolpage-modal #run[hidden]{display:none!important}
+@media(max-width:420px){
+ #modal.toolpage-modal #fields{gap:5px 8px!important}
+ #modal.toolpage-modal #fields>.tool-field-label{font-size:12px!important}
+ #modal.toolpage-modal #run{font-size:19px!important}
+}
+body.q24-tool-dark #modal.toolpage-modal #run{
+ border-color:#64748b!important;
+ background:#263447!important;
+ color:#f8fafc!important;
+}
+</style>
