@@ -3091,5 +3091,47 @@ body.q24-tool-dark #modal.toolpage-modal .toolpage-back{color:#86d8b4!important}
 }
 </style>
 
+
+<style id="q24-selected-workspace-container-fix">
+/* Keep selected-file previews visually inside the existing upload panel.
+   The merge preview host must not render as a second nested card. */
+#modal.toolpage-modal #filePickerTop #q24SelectedFiles,
+#modal.toolpage-modal #filePickerTop #filePreviewArea,
+#modal.toolpage-modal #filePickerTop .q-file-preview-area {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal #filePickerTop #filePreviewArea {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+}
+#modal.toolpage-modal #filePickerTop #filePreviewArea>.q24-merge-file-grid {
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal #filePickerTop #filePreviewArea>.q24-merge-toolbar {
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #filePickerTop #filePreviewArea>.q24-merge-settings,
+#modal.toolpage-modal #filePickerTop #filePreviewArea>section {
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+</style>
+
 </body>
 </html>
