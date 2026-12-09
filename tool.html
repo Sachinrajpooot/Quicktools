@@ -866,8 +866,8 @@ function setupToolActionButton(id){
 function setupToolFilePreview(id){
  const fileInput=document.getElementById('files');if(!fileInput)return;
  let filePreviewRun=0;
- const pickerLabel=fileInput.closest('.tool-field-label');const pickerContainer=pickerLabel?.parentElement||fileInput.parentElement;const pickerShell=fileInput.closest('.file-picker-shell');
- const selectionHost=document.createElement('div');selectionHost.id='q24SelectedFiles';selectionHost.className='q24-selected-files';selectionHost.setAttribute('aria-live','polite');(pickerShell||pickerContainer).appendChild(selectionHost);
+ const pickerLabel=fileInput.closest('.tool-field-label');const pickerContainer=pickerLabel?.parentElement||fileInput.parentElement;
+ const selectionHost=document.createElement('div');selectionHost.id='q24SelectedFiles';selectionHost.className='q24-selected-files';selectionHost.setAttribute('aria-live','polite');(pickerLabel||pickerContainer).appendChild(selectionHost);
  const host=document.createElement('div');host.id='filePreviewArea';host.className='mt-3 q-file-preview-area';host.setAttribute('aria-live','polite');pickerContainer.appendChild(host);
  if(id!=='merge'){
   let selectionFiles=[],selectionSync=false,selectionRun=0,previewUrls=[];
@@ -879,7 +879,7 @@ function setupToolFilePreview(id){
     else selectionFiles=incoming;
    }
    const run=++selectionRun;previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];selectionHost.replaceChildren();
-   if(!selectionFiles.length){pickerShell?.classList.remove('q24-picker-has-selection');return;}
+   if(!selectionFiles.length){pickerLabel?.classList.remove('q24-picker-has-selection');return;}
    const toolbar=document.createElement('div');toolbar.className='q24-selection-toolbar';
    const count=document.createElement('span');count.className='q24-selection-count';count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · preparing previews…';
    const sort=document.createElement('button');sort.type='button';sort.className='q24-selection-sort';sort.textContent='A–Z';sort.title='Sort files A to Z';
@@ -929,14 +929,14 @@ function setupToolFilePreview(id){
     card.append(visual,name);grid.appendChild(card);
    }
    // All selected-file cards and image previews are mounted before any PDF is parsed.
-   pickerShell?.classList.add('q24-picker-has-selection');
+   pickerLabel?.classList.add('q24-picker-has-selection');
    count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · previews loading…';
    await Promise.all(previewTasks.map(task=>task()));
    if(run===selectionRun)count.textContent=selectionFiles.length+' file'+(selectionFiles.length===1?'':'s')+' · '+totalPages+' page'+(totalPages===1?'':'s');
   };
   fileInput.addEventListener('change',()=>{
    renderSelection().catch(error=>{
-    selectionHost.replaceChildren();pickerShell?.classList.remove('q24-picker-has-selection');
+    selectionHost.replaceChildren();pickerLabel?.classList.remove('q24-picker-has-selection');
     const fallback=document.createElement('p');fallback.className='q24-preview-error';
     fallback.textContent='File selected, but its preview could not be loaded. You can still try processing the file.';
     selectionHost.appendChild(fallback);
@@ -4234,36 +4234,26 @@ body.q24-tool-dark #modal.toolpage-modal #run{
 </style>
 
 <style id="q24-preserve-upload-panel-after-selection">
-/* Keep the original upload panel and provider row in place after file selection.
-   Only the orange Choose File prompt disappears; previews occupy the same panel. */
+/* Keep the original outer upload panel and provider row in place after selection.
+   Hide only the orange Choose File area; render selected files on the existing panel. */
 #modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection{
  display:flex!important;visibility:visible!important;
 }
-#modal.toolpage-modal #filePickerTop .file-picker-shell.q24-picker-has-selection{
- display:flex!important;flex-direction:column!important;align-items:stretch!important;
- justify-content:flex-start!important;min-height:0!important;height:auto!important;
- overflow:visible!important;
-}
-#modal.toolpage-modal #filePickerTop .file-picker-shell.q24-picker-has-selection .file-picker-button,
-#modal.toolpage-modal #filePickerTop .file-picker-shell.q24-picker-has-selection .file-picker-drop-hint,
-#modal.toolpage-modal #filePickerTop .file-picker-shell.q24-picker-has-selection .q24-upload-terms{
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection .file-picker-shell{
  display:none!important;
 }
-#modal.toolpage-modal #filePickerTop .file-picker-shell.q24-picker-has-selection .file-picker-input{
- display:none!important;
-}
-#modal.toolpage-modal #filePickerTop .file-picker-shell #q24SelectedFiles{
+#modal.toolpage-modal #filePickerTop .tool-field-label #q24SelectedFiles{
  display:flex!important;flex-direction:column!important;gap:8px!important;
  width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;
  box-sizing:border-box!important;
 }
-#modal.toolpage-modal #filePickerTop .file-picker-shell.q24-picker-has-selection #q24SelectedFiles:empty{
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection #q24SelectedFiles:empty{
  display:none!important;
 }
-#modal.toolpage-modal #filePickerTop .file-picker-shell.q24-picker-has-selection .q24-selection-toolbar{
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection .q24-selection-toolbar{
  order:2!important;margin:0!important;padding:8px 2px 2px!important;
 }
-#modal.toolpage-modal #filePickerTop .file-picker-shell.q24-picker-has-selection .q24-selected-grid{
+#modal.toolpage-modal #filePickerTop .tool-field-label.q24-picker-has-selection .q24-selected-grid{
  order:1!important;
 }
 </style>
