@@ -826,6 +826,7 @@ if(id==='signature'){setupSignaturePad();const sig=addField('Upload or photograp
 if(id==='bg-remove'){const picker=document.getElementById('files');if(picker){picker.accept='image/jpeg,image/png,image/webp';picker.multiple=false;}}
 if(id==='signature')addField('Signature font style','select','signatureStyle','script');
 if(false){}
+setupToolSettingsVisibility(id);
 setupToolFilePreview(id);
 setupToolActionButton(id);
 document.getElementById('modal').classList.remove('hidden')}
@@ -833,6 +834,20 @@ document.getElementById('modal').classList.remove('hidden')}
 function setupSignaturePad(){
  window.quickSignatureData='';
  const wrap=document.createElement('div');wrap.className='tool-field-label mt-3';const title=document.createElement('span');title.textContent='Draw your signature with finger or mouse';const canvas=document.createElement('canvas');canvas.width=900;canvas.height=240;canvas.style.cssText='display:block;width:100%;height:150px;margin-top:8px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;touch-action:none';const ctx=canvas.getContext('2d');ctx.strokeStyle='#172554';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';let drawing=false,hasInk=false;canvas.addEventListener('pointerdown',ev=>{ev.preventDefault();drawing=true;canvas.setPointerCapture(ev.pointerId);const r=canvas.getBoundingClientRect();ctx.beginPath();ctx.moveTo((ev.clientX-r.left)*canvas.width/r.width,(ev.clientY-r.top)*canvas.height/r.height)});canvas.addEventListener('pointermove',ev=>{if(!drawing)return;const r=canvas.getBoundingClientRect();ctx.lineTo((ev.clientX-r.left)*canvas.width/r.width,(ev.clientY-r.top)*canvas.height/r.height);ctx.stroke();hasInk=true});const finish=()=>{if(!drawing)return;drawing=false;if(hasInk)window.quickSignatureData=canvas.toDataURL('image/png')};canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);const clear=document.createElement('button');clear.type='button';clear.className='btn btn-secondary mt-2';clear.textContent='Clear signature';clear.onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hasInk=false;window.quickSignatureData=''};wrap.append(title,canvas,clear);document.getElementById('fields').appendChild(wrap)
+}
+function setupToolSettingsVisibility(id){
+ const fields=document.getElementById('fields');
+ const fileInput=document.getElementById('files');
+ if(!fields)return;
+ const fileBased=!!fileInput&&!id.startsWith('txt-')&&id!=='create';
+ if(!fileBased){fields.classList.add('q24-settings-visible');return;}
+ const sync=()=>{
+  const hasSelectedFile=!!fileInput.files&&fileInput.files.length>0;
+  fields.classList.toggle('q24-settings-visible',hasSelectedFile);
+  fields.classList.toggle('q24-settings-waiting',!hasSelectedFile);
+ };
+ fileInput.addEventListener('change',sync);
+ sync();
 }
 function setupToolActionButton(id){
  const button=document.getElementById('run');if(!button)return;
@@ -4168,5 +4183,52 @@ body.q24-tool-dark #modal.toolpage-modal #run{
   #modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-dropbox svg{
     width:34px!important;height:30px!important;
   }
+}
+</style>
+
+
+<style id="q24-file-first-compact-settings">
+/* File-based tool options stay hidden until a file has been selected. */
+#modal.toolpage-modal #fields.q24-settings-waiting{display:none!important}
+#modal.toolpage-modal #fields.q24-settings-visible{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:start!important;
+ gap:8px!important;
+ width:100%!important;max-width:100%!important;
+ margin:8px auto 0!important;padding:8px!important;
+}
+#modal.toolpage-modal #fields.q24-settings-visible>.tool-field-label,
+#modal.toolpage-modal #fields.q24-settings-visible>div{
+ min-width:0!important;width:100%!important;max-width:100%!important;
+ margin:0!important;box-sizing:border-box!important;
+}
+#modal.toolpage-modal #fields.q24-settings-visible>.tool-field-label{
+ display:flex!important;flex-direction:column!important;gap:4px!important;
+ padding:7px 8px!important;font-size:12px!important;line-height:1.25!important;
+}
+#modal.toolpage-modal #fields.q24-settings-visible .field,
+#modal.toolpage-modal #fields.q24-settings-visible input:not([type=file]),
+#modal.toolpage-modal #fields.q24-settings-visible select{
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ min-height:38px!important;margin:0!important;padding:6px 9px!important;
+ box-sizing:border-box!important;font-size:13px!important;
+}
+#modal.toolpage-modal #fields.q24-settings-visible textarea{
+ width:100%!important;min-height:64px!important;margin:0!important;
+ box-sizing:border-box!important;font-size:13px!important;
+}
+#modal.toolpage-modal #fields.q24-settings-visible>.tool-field-label:has(textarea),
+#modal.toolpage-modal #fields.q24-settings-visible>.tool-field-label:has(input[type=file]){
+ grid-column:1/-1!important;
+}
+@media(max-width:420px){
+ #modal.toolpage-modal #fields.q24-settings-visible{gap:6px!important;padding:6px!important}
+ #modal.toolpage-modal #fields.q24-settings-visible>.tool-field-label{
+  padding:6px!important;font-size:11px!important;
+ }
+ #modal.toolpage-modal #fields.q24-settings-visible .field,
+ #modal.toolpage-modal #fields.q24-settings-visible input:not([type=file]),
+ #modal.toolpage-modal #fields.q24-settings-visible select{font-size:12px!important;min-height:36px!important}
 }
 </style>
