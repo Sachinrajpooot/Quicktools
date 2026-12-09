@@ -826,7 +826,8 @@ if(id==='signature'){setupSignaturePad();const sig=addField('Upload or photograp
 if(id==='bg-remove'){const picker=document.getElementById('files');if(picker){picker.accept='image/jpeg,image/png,image/webp';picker.multiple=false;}}
 if(id==='signature')addField('Signature font style','select','signatureStyle','script');
 if(false){}
-setupToolSettingsVisibility(id);\nsetupToolFilePreview(id);
+setupToolSettingsVisibility(id);
+setupToolFilePreview(id);
 setupToolActionButton(id);
 document.getElementById('modal').classList.remove('hidden')}
 
