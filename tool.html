@@ -4091,3 +4091,82 @@ body.q24-tool-dark #modal.toolpage-modal #run{
   overflow:hidden!important;
 }
 </style>
+
+
+<style id="q24-requested-description-drive-header-sizing">
+/* Only the four specifically requested mobile/desktop sizing corrections. */
+
+/* Keep every tool description readable and strictly limited to four lines. */
+#modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:4!important;
+  overflow:hidden!important;
+  font-size:16px!important;
+  line-height:1.4!important;
+}
+
+/* Remove the oversized Google Drive tile and reduce both cloud-provider icons. */
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-google-drive{
+  width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:4px!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-dropbox{
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  background:transparent!important;padding:4px!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-google-drive svg{
+  width:40px!important;height:36px!important;
+}
+#modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-dropbox svg{
+  width:40px!important;height:36px!important;
+}
+
+/* Compact the top header row and reduce the empty space above/below it. */
+#modal.toolpage-modal .toolpage-main{padding-top:0!important}
+#modal.toolpage-modal .toolpage-main>.tool-brandbar{
+  min-height:62px!important;
+  margin-top:0!important;margin-bottom:12px!important;
+  padding:2px 4px!important;gap:5px!important;
+}
+#modal.toolpage-modal .q24-tool-center-logo{
+  width:48px!important;height:48px!important;padding:4px!important;
+}
+#modal.toolpage-modal .q24-tool-theme,
+#modal.toolpage-modal .q24-tool-menu-button{
+  width:36px!important;height:36px!important;min-height:36px!important;
+  font-size:18px!important;
+}
+#modal.toolpage-modal .q24-tool-menu-button{font-size:20px!important}
+#modal.toolpage-modal .q24-tool-header-actions{gap:6px!important}
+
+@media(max-width:700px){
+  #modal.toolpage-modal .toolpage-main>.tool-brandbar{
+    min-height:56px!important;
+    grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)!important;
+    margin-bottom:10px!important;padding:1px 0!important;gap:4px!important;
+  }
+  #modal.toolpage-modal .q24-tool-center-logo{
+    width:46px!important;height:46px!important;padding:4px!important;
+  }
+  #modal.toolpage-modal .q24-tool-theme,
+  #modal.toolpage-modal .q24-tool-menu-button{
+    width:34px!important;height:34px!important;min-height:34px!important;
+    font-size:17px!important;
+  }
+  #modal.toolpage-modal .q24-tool-menu-button{font-size:19px!important}
+  #modal.toolpage-modal .q24-tool-header-actions{gap:5px!important}
+  #modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-google-drive{
+    width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  }
+  #modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-dropbox{
+    width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  }
+  #modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-google-drive svg{
+    width:36px!important;height:32px!important;
+  }
+  #modal.toolpage-modal #filePickerTop .q24-picker-providers .q24-dropbox svg{
+    width:34px!important;height:30px!important;
+  }
+}
+</style>
