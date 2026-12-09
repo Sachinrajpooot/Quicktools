@@ -358,6 +358,20 @@ body{background:#f5f7fb;color:#172033} .tool{background:white;border:1px solid #
  #modal.toolpage-modal .q24-picker-providers .q24-cloud-button{min-height:40px!important}
 }
 
+
+/* Remove upload arrows across every tool and move the upload prompt into the freed space. */
+.file-picker-shell:before,
+.file-picker-shell:after,
+.file-picker-button:before,
+.file-picker-button:after{
+ content:none!important;
+ display:none!important;
+}
+.file-picker-button,
+.file-picker-drop-hint{
+ position:relative!important;
+ top:-28px!important;
+}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6462138886231010"
      crossorigin="anonymous"></script>
