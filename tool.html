@@ -902,13 +902,16 @@ function setupToolFilePreview(id){
   fileInput.addEventListener('change',async()=>{
    const run=++filePreviewRun;
    host.replaceChildren();
-   const incomingFiles=[...fileInput.files],previousFiles=window.q24MergeFiles||[];let sourceFiles=[...previousFiles,...incomingFiles.filter(file=>!previousFiles.some(old=>old===file))];
+   const incomingFiles=[...fileInput.files],previousFiles=window.q24MergeFiles||[];
+   const replacingFile=fileInput.dataset.q24ReplaceFiles==='1';
+   let sourceFiles=replacingFile?[...incomingFiles]:[...previousFiles,...incomingFiles.filter(file=>!previousFiles.some(old=>old===file))];
+   if(replacingFile){delete fileInput.dataset.q24ReplaceFiles;delete fileInput.dataset.q24ReplaceIndex;window.q24MergeFiles=[...sourceFiles];}
    if(!sourceFiles.length){window.q24MergePages=[];return;}
    const hint=document.createElement('p');hint.className='text-xs muted';hint.textContent='Drag files to change their order.';host.appendChild(hint);
    const toolbar=document.createElement('div');toolbar.className='q24-merge-toolbar';const fileCount=document.createElement('span');fileCount.className='q24-selection-count';fileCount.textContent=sourceFiles.length+' files · loading page count…';
-   const viewButton=document.createElement('button');viewButton.type='button';viewButton.textContent='☷ List';
-   const azButton=document.createElement('button');azButton.type='button';azButton.textContent='A–Z';
-   const zaButton=document.createElement('button');zaButton.type='button';zaButton.textContent='Z–A';
+   const viewButton=document.createElement('button');viewButton.type='button';viewButton.className='q24-selection-view';viewButton.textContent='☷ List';
+   const azButton=document.createElement('button');azButton.type='button';azButton.className='q24-selection-sort';azButton.textContent='A–Z';
+   const zaButton=document.createElement('button');zaButton.type='button';zaButton.className='q24-selection-sort-desc';zaButton.textContent='Z–A';
    const addButton=document.createElement('button');addButton.type='button';addButton.textContent='+ Add files';addButton.onclick=()=>fileInput.click();
    toolbar.append(fileCount,viewButton,azButton,zaButton,addButton);host.appendChild(toolbar);
    pickerLabel?.classList.add('q24-picker-has-selection');
@@ -1800,7 +1803,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
    const count=state.pdf?.numPages||1;
    pageLabel.textContent='Page '+state.page+' / '+count;
    prev.disabled=state.page<=1;next.disabled=state.page>=count;
-   const isPdf=!!state.pdf;rotateLeft.disabled=!isPdf;rotateRight.disabled=!isPdf;
+   const currentFile=state.files[state.index],canRotate=!!state.pdf||!!currentFile?.type?.startsWith('image/');rotateLeft.disabled=!canRotate;rotateRight.disabled=!canRotate;
    name.textContent=state.files[state.index]?.name||'';
   }
   async function render(){
@@ -1829,18 +1832,29 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
   zoomOut.onclick=()=>{state.zoom=Math.max(.5,state.zoom-.25);render()};
   async function rotatePdf(delta){
    const file=state.files[state.index];
-   if(file.type.startsWith('image/')){state.rotation=(state.rotation+delta+360)%360;render();return;}
    try{
-    const lib=window.PDFLib;if(!lib)throw new Error('PDF editing library is not available.');
-    const doc=await lib.PDFDocument.load(await file.arrayBuffer());
-    const pages=doc.getPages(),page=pages[state.page-1];if(!page)throw new Error('Page not found.');
-    const angle=((page.getRotation().angle||0)+delta+360)%360;page.setRotation(lib.degrees(angle));
-    const bytes=await doc.save();const updated=new File([bytes],file.name,{type:'application/pdf',lastModified:Date.now()});
-    const all=[...(input.files||[])];const match=all.findIndex(item=>item===file||signature(item)===signature(file));if(match>=0)all[match]=updated;
-    const dt=new DataTransfer();all.forEach(item=>dt.items.add(item));state.files[ state.index ]=updated;
-    window.q24SuppressAutoViewer=true;input.dataset.q24ReplaceFiles='1';input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(()=>{window.q24SuppressAutoViewer=false},0);
+    let updated;
+    if(file.type.startsWith('image/')){
+     const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas');
+     const quarter=Math.abs(delta)%180===90;canvas.width=quarter?bitmap.height:bitmap.width;canvas.height=quarter?bitmap.width:bitmap.height;
+     const ctx=canvas.getContext('2d');ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(delta*Math.PI/180);ctx.drawImage(bitmap,-bitmap.width/2,-bitmap.height/2);bitmap.close?.();
+     const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('Image rotation could not be saved.')),file.type));
+     updated=new File([blob],file.name,{type:file.type,lastModified:Date.now()});
+    }else{
+     const lib=window.PDFLib;if(!lib)throw new Error('PDF editing library is not available.');
+     const doc=await lib.PDFDocument.load(await file.arrayBuffer());
+     const pages=doc.getPages(),page=pages[state.page-1];if(!page)throw new Error('Page not found.');
+     const angle=((page.getRotation().angle||0)+delta+360)%360;page.setRotation(lib.degrees(angle));
+     const bytes=await doc.save();updated=new File([bytes],file.name,{type:'application/pdf',lastModified:Date.now()});
+    }
+    const all=[...(input.files||[])];if(state.index<0||state.index>=all.length)throw new Error('Selected file position was not found.');
+    all[state.index]=updated;
+    const dt=new DataTransfer();all.forEach(item=>dt.items.add(item));
+    state.files[state.index]=updated;state.rotation=0;
+    input.dataset.q24ReplaceFiles='1';input.dataset.q24ReplaceIndex=String(state.index);
+    input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));
     render();
-   }catch(error){alert('This PDF page could not be rotated: '+(error?.message||'Unknown error'));}
+   }catch(error){alert('This file could not be rotated and replaced: '+(error?.message||'Unknown error'));}
   }
   rotateLeft.onclick=()=>rotatePdf(-90);rotateRight.onclick=()=>rotatePdf(90);
   window.addEventListener('keydown',function keyHandler(event){if(!overlay.isConnected){window.removeEventListener('keydown',keyHandler);return;}if(event.key==='Escape')close();else if(event.key==='ArrowLeft'&&state.page>1){state.page--;render()}else if(event.key==='ArrowRight'&&state.pdf&&state.page<state.pdf.numPages){state.page++;render()}});
@@ -3612,5 +3626,18 @@ body.q24-tool-dark #modal.toolpage-modal .toolpage-back{color:#86d8b4!important}
 }
 </style>
 
+<style id="q24-dropbox-and-inplace-rotation-fix">
+#modal.toolpage-modal .q24-selection-toolbar,#modal.toolpage-modal .q24-merge-toolbar{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;width:100%!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important;box-sizing:border-box!important}
+#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-view,#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-view{flex:0 1 42px!important;width:42px!important;min-width:34px!important;max-width:42px!important;padding:5px 3px!important;white-space:nowrap!important;overflow:hidden!important}
+#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-sort,#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-sort-desc,#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-sort,#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-sort-desc{flex:0 0 28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;padding:4px 2px!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers{display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:2px!important;width:auto!important;min-width:90px!important;margin:0 0 0 auto!important;overflow:visible!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-add-files,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-add-files,#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-google-drive,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-google-drive,#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-dropbox,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-dropbox{display:inline-flex!important;flex:0 0 28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:30px!important;min-height:30px!important;align-items:center!important;justify-content:center!important;padding:3px!important;margin:0!important;visibility:visible!important;opacity:1!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-add-files,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-add-files{order:1!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-google-drive,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-google-drive{order:2!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-dropbox,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-dropbox{order:3!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers svg,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers svg{display:block!important;width:21px!important;height:21px!important;flex:0 0 21px!important}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .provider-label,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .provider-label{display:none!important}
+@media(max-width:380px){#modal.toolpage-modal .q24-selection-toolbar,#modal.toolpage-modal .q24-merge-toolbar{gap:2px!important}#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-view,#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-view{flex-basis:36px!important;width:36px!important;min-width:30px!important}#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-sort,#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-sort-desc,#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-sort,#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-sort-desc{flex-basis:25px!important;width:25px!important;min-width:25px!important}#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers{min-width:84px!important;gap:1px!important}#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-add-files,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-add-files,#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-google-drive,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-google-drive,#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-dropbox,#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-dropbox{flex-basis:27px!important;width:27px!important;min-width:27px!important;max-width:27px!important}}
+</style>
 </body>
 </html>
