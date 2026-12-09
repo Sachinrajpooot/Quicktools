@@ -190,6 +190,18 @@ body{background:#f5f7fb;color:#172033} .tool{background:white;border:1px solid #
 }
 
 
+/* Readable, centred 4–5-line tool description under every tool title */
+#modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle{
+  display:block!important;width:min(100%,780px)!important;max-width:780px!important;
+  margin:12px auto 0!important;text-align:center!important;font-size:14px!important;
+  line-height:1.8!important;font-weight:450!important;color:#64748b!important;
+  text-wrap:pretty!important;
+}
+@media(max-width:640px){
+ #modal.toolpage-modal .tool-page-intro .tool-workspace-subtitle{
+  width:100%!important;max-width:100%!important;font-size:13px!important;line-height:1.75!important;
+ }
+}
 /* Consistent PDF24-inspired layout for every standard tool */
 #modal.toolpage-modal .toolpage-main{
   display:flex!important;flex-direction:column!important;align-items:center!important;
@@ -767,7 +779,32 @@ function ensureToolBrandbar(target){
  target.prepend(bar);
 }
 function ensureToolPageIntro(){const main=document.querySelector('#modal .toolpage-main');if(!main)return null;let intro=main.querySelector(':scope > .tool-page-intro');if(!intro){intro=document.createElement('section');intro.className='tool-page-intro';const workspace=main.querySelector(':scope > .tool-workspace');const row=workspace?.querySelector('.tool-workspace-inner > .flex.justify-between');if(row){const content=row.firstElementChild;if(content)intro.appendChild(content);row.remove();}const brand=main.querySelector(':scope > .tool-brandbar');if(brand){brand.after(intro);}else{main.prepend(intro);}}if(!intro.querySelector('.q24-tool-benefits')){const benefits=document.createElement('div');benefits.className='q24-tool-benefits';benefits.innerHTML='<span><b aria-hidden="true">✓</b> Free</span><span><b aria-hidden="true">✓</b> Online</span><span><b aria-hidden="true">✓</b> No limits</span><span><b aria-hidden="true">✓</b> Secure</span>';intro.appendChild(benefits);}return intro;}
-function openTool(id){active=allTools.find(t=>t[0]===id);if(!active)return;if(typeof gtag==='function')gtag('event','tool_open',{tool_id:id,tool_name:active[1]});selected=[];if(id==='merge'){window.q24MergeFiles=[];window.q24MergePages=[];window.q24MergePagesReady=false;}window.quickTargetPages=[];window.quickPagePlacement={};outputFiles.forEach(x=>URL.revokeObjectURL(x.url));outputFiles=[];document.getElementById('outputPanel')?.remove();history.pushState({},'', '?tool='+encodeURIComponent(id));setToolSeo(active,id);document.querySelectorAll('main>section').forEach(x=>x.style.display='none');document.querySelector('header').style.display='none';/* Keep the shared site footer visible below the tool information. */document.querySelector('footer').style.display='';document.getElementById('toolSidebar').innerHTML=allTools.map(t=>'<a class="toolpage-link '+(t[0]===id?'active':'')+'" href="'+('/tool.html?tool='+encodeURIComponent(t[0]))+'">'+t[3]+' '+t[1]+'</a>').join('');document.getElementById('modal').classList.add('toolpage-modal');document.querySelectorAll('#modal .tool-hero,#modal .tool-hero-banner,#modal .tool-banner').forEach(node=>node.remove());const topPicker=document.getElementById('filePickerTop');if(topPicker)topPicker.replaceChildren();const toolIntro=ensureToolPageIntro();document.getElementById('mtitle').textContent=active[1];document.getElementById('mdesc').textContent=id==='merge'?'Combine multiple PDF files into one PDF without losing quality. You can also add JPG and PNG images, arrange your files, and merge them in your browser.':active[2];document.getElementById('toolWorkspaceIcon').textContent=active[3]||'✦';document.getElementById('fields').innerHTML='';document.getElementById('status').textContent='';const actionButton=document.getElementById('run');actionButton.textContent=id==='bg-remove'?'Remove Background':active[1];actionButton.hidden=true;actionButton.style.display='';actionButton.dataset.toolId=id;
+function openTool(id){active=allTools.find(t=>t[0]===id);if(!active)return;if(typeof gtag==='function')gtag('event','tool_open',{tool_id:id,tool_name:active[1]});selected=[];if(id==='merge'){window.q24MergeFiles=[];window.q24MergePages=[];window.q24MergePagesReady=false;}window.quickTargetPages=[];window.quickPagePlacement={};outputFiles.forEach(x=>URL.revokeObjectURL(x.url));outputFiles=[];document.getElementById('outputPanel')?.remove();history.pushState({},'', '?tool='+encodeURIComponent(id));setToolSeo(active,id);document.querySelectorAll('main>section').forEach(x=>x.style.display='none');document.querySelector('header').style.display='none';/* Keep the shared site footer visible below the tool information. */document.querySelector('footer').style.display='';document.getElementById('toolSidebar').innerHTML=allTools.map(t=>'<a class="toolpage-link '+(t[0]===id?'active':'')+'" href="'+('/tool.html?tool='+encodeURIComponent(t[0]))+'">'+t[3]+' '+t[1]+'</a>').join('');document.getElementById('modal').classList.add('toolpage-modal');document.querySelectorAll('#modal .tool-hero,#modal .tool-hero-banner,#modal .tool-banner').forEach(node=>node.remove());const topPicker=document.getElementById('filePickerTop');if(topPicker)topPicker.replaceChildren();const toolIntro=ensureToolPageIntro();document.getElementById('mtitle').textContent=active[1];const detailText=active[2]||'Use this tool to complete the selected task in your browser.';
+const workflowText=id.startsWith('txt-')
+ ? 'Enter or paste your text, choose the available conversion or cleanup option, and review the result before copying it.'
+ : (id==='images'||id.startsWith('img-')||id==='bg-remove')
+ ? 'Select an image from your device and adjust the available settings to get the result you need. Preview the result where available, then download the processed image.'
+ : 'Select a PDF from your device and choose the available settings for this operation. Review the page preview or output options where available, then process and download the updated PDF.';
+const benefitText=id==='merge'
+ ? 'You can add PDF, JPG and PNG files, arrange the pages in the order you want, and combine them into one PDF. The original files remain unchanged.'
+ : id==='compress'
+ ? 'Choose the available compression settings to reduce the document size. Check the resulting file before downloading; the final size depends on the content and selected quality.'
+ : id==='split'
+ ? 'Choose how the document should be divided, including page ranges or the available split modes. Review the selected settings before saving the separate PDF files.'
+ : id==='rotate'
+ ? 'Use the page controls to rotate individual pages or apply a rotation to the document. Check the page previews so the orientation is correct before downloading.'
+ : id==='crop'
+ ? 'Adjust the crop area on the page preview or use the available edge settings. Review the visible page area before saving the cropped PDF.'
+ : id==='extract'
+ ? 'Select the pages you want to keep using the page previews or page-number controls. The selected pages are saved as a separate PDF, leaving your source file unchanged.'
+ : id==='delete'
+ ? 'Choose the pages you want to remove using the page previews or page-number controls. Review the remaining pages before downloading the new PDF.'
+ : id.startsWith('img-')||id==='bg-remove'||id==='images'
+ ? 'Use the available size, format, quality or appearance settings to control the output. The original image on your device is not replaced.'
+ : id.startsWith('txt-')
+ ? 'The tool works with the text you enter here and does not require you to upload a document. Review the result and copy it when you are ready.'
+ : 'The tool works on the selected document in your browser and provides the available controls for this task. Review the result before downloading; your original file is not intentionally overwritten.';
+document.getElementById('mdesc').textContent=detailText+' '+workflowText+' '+benefitText;document.getElementById('toolWorkspaceIcon').textContent=active[3]||'✦';document.getElementById('fields').innerHTML='';document.getElementById('status').textContent='';const actionButton=document.getElementById('run');actionButton.textContent=id==='bg-remove'?'Remove Background':active[1];actionButton.hidden=true;actionButton.style.display='';actionButton.dataset.toolId=id;
 if(id==='create'||id.startsWith('txt-')){addField('Enter or paste your text','textarea','txt','Type or paste your text');if(id==='create'){addField('Font size','number','fontSize','12');addField('Page margin (points)','number','margin','45')}}
 else if(id==='images'||id.startsWith('img-')||id==='bg-remove'){const imageInput=addField(id==='bg-remove'?'Choose file':'Choose image'+(id==='images'?'s':''),'file','files','',id==='images','filePickerTop');imageInput.accept=id==='images'?'image/png,image/jpeg':'image/*';if(id==='images'){addField('Custom PDF size (KB)','number','targetPdfKB','500');addField('Image fitting','select','imageFit','contain');addField('Resolution (DPI)','select','dpi','150');addField('PDF image quality','select','quality','0.75')}}
 else {const documentInput=addField(id==='merge'?'Choose PDF files or images':'Choose PDF file'+(active[4]===2?'s':''),'file','files','',active[4]===2,'filePickerTop');documentInput.accept=id==='merge'?'application/pdf,image/jpeg,image/png':'application/pdf';}
