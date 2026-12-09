@@ -2949,6 +2949,14 @@ body.q24-tool-dark #modal.toolpage-modal .toolpage-back{color:#86d8b4!important}
 #modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-dropbox,
 #modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-dropbox {order:3!important}
 
+/* Keep the drag-and-drop instruction visible above Merge PDF file cards. */
+#modal.toolpage-modal #filePreviewArea>p:first-child{
+ display:block!important;text-align:center!important;color:#3f474e!important;
+ font-size:15px!important;font-weight:400!important;margin:8px 0 18px!important;
+}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file>span:first-child{
+ display:none!important;
+}
 /* Merge PDF: two-up file cards, drag grip, zoom at left and delete at right. */
 #modal.toolpage-modal #filePreviewArea>.q24-merge-file-grid {
   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
