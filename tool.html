@@ -909,9 +909,9 @@ function setupToolFilePreview(id){
    if(!sourceFiles.length){window.q24MergePages=[];return;}
    const hint=document.createElement('p');hint.className='text-xs muted';hint.textContent='Drag files to change their order.';host.appendChild(hint);
    const toolbar=document.createElement('div');toolbar.className='q24-merge-toolbar';const fileCount=document.createElement('span');fileCount.className='q24-selection-count';fileCount.textContent=sourceFiles.length+' files · loading page count…';
-   const viewButton=document.createElement('button');viewButton.type='button';viewButton.textContent='☷ List';
-   const azButton=document.createElement('button');azButton.type='button';azButton.textContent='A–Z';
-   const zaButton=document.createElement('button');zaButton.type='button';zaButton.textContent='Z–A';
+   const viewButton=document.createElement('button');viewButton.type='button';viewButton.className='q24-selection-view';viewButton.textContent='☷ List';
+   const azButton=document.createElement('button');azButton.type='button';azButton.className='q24-selection-sort';azButton.textContent='A–Z';
+   const zaButton=document.createElement('button');zaButton.type='button';zaButton.className='q24-selection-sort-desc';zaButton.textContent='Z–A';
    const addButton=document.createElement('button');addButton.type='button';addButton.textContent='+ Add files';addButton.onclick=()=>fileInput.click();
    toolbar.append(fileCount,viewButton,azButton,zaButton,addButton);host.appendChild(toolbar);
    pickerLabel?.classList.add('q24-picker-has-selection');
@@ -1803,7 +1803,7 @@ async function pdfEditorDownload(){if(!pdfEditDoc)return;const btn=document.getE
    const count=state.pdf?.numPages||1;
    pageLabel.textContent='Page '+state.page+' / '+count;
    prev.disabled=state.page<=1;next.disabled=state.page>=count;
-   const isPdf=!!state.pdf;rotateLeft.disabled=!isPdf;rotateRight.disabled=!isPdf;
+   const currentFile=state.files[state.index],canRotate=!!state.pdf||!!currentFile?.type?.startsWith('image/');rotateLeft.disabled=!canRotate;rotateRight.disabled=!canRotate;
    name.textContent=state.files[state.index]?.name||'';
   }
   async function render(){
