@@ -444,7 +444,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <h2 id="toolSeoHeading" class="text-lg font-extrabold mb-2"></h2><p id="toolSeoIntro" class="text-sm muted"></p>
 <h3 class="font-bold mt-5 mb-2">How to use this tool</h3><ol id="toolSeoSteps" class="list-decimal pl-5 text-sm muted space-y-1"></ol>
 <p class="q24-developer-credit"><a href="/sachin-kumar-singh.html">Developed by Sachin Kumar Singh</a></p>
-<h3 class="font-bold mt-5 mb-2">Frequently asked questions</h3><div id="toolSeoFaq" class="space-y-3 text-sm"></div>
+<h3 class="font-bold mt-5 mb-2">Questions and Answers</h3><div id="toolSeoFaq" class="space-y-3 text-sm"></div>
 <p class="text-xs muted mt-5">Need another utility? <a href="/" class="text-indigo-700 underline font-semibold">Explore all free QuickTools24 tools</a>.</p>
 </section>
 </div></div></div></div></div>
@@ -724,14 +724,14 @@ function setToolSeo(tool,id){
  const featureItems=toolFeatures[id]||[tool[2]];
  document.querySelectorAll('#toolSeoContent .q24-tool-information').forEach(node=>node.remove());
  const infoSection=document.createElement('section');infoSection.className='q24-tool-information';
- const infoHeading=document.createElement('h2');infoHeading.textContent='Information';infoHeading.className='q24-info-heading';infoSection.appendChild(infoHeading);
+ const infoHeading=document.createElement('h2');infoHeading.textContent='More about this tool';infoHeading.className='q24-info-heading';infoSection.appendChild(infoHeading);
  const infoSub=document.createElement('p');infoSub.className='q24-info-sub';infoSub.textContent='What this tool can do and how to get the best result.';infoSection.appendChild(infoSub);
  const infoGrid=document.createElement('div');infoGrid.className='q24-info-grid';
  [['Available features',featureItems],['Works on your devices',['Windows and Linux computers','macOS computers','iPhone and iPad browsers','Android phones and tablets']],['Before you download',['Check the preview and output file','Target sizes are best effort where noted','Keep an original copy of important documents']]].forEach(([heading,items],index)=>{const card=document.createElement('article');card.className='q24-info-card q24-info-card-'+index;const h=document.createElement('h3');h.textContent=heading;const ul=document.createElement('ul');items.forEach(line=>{const li=document.createElement('li');li.textContent=line;ul.appendChild(li)});card.append(h,ul);infoGrid.appendChild(card)});
  infoSection.appendChild(infoGrid);
  const privacy=document.createElement('p');privacy.className='q24-privacy-note';privacy.textContent='Privacy: selected files are processed in your browser by this tool. QuickTools24 does not intentionally upload your document contents to its own server. The page may load scripts and libraries from third-party CDNs.';infoSection.appendChild(privacy);
  const feedback=document.createElement('div');feedback.className='q24-feedback-panel';
- const feedbackTitle=document.createElement('h3');feedbackTitle.textContent='Was this tool useful?';feedbackTitle.className='q24-feedback-title';feedback.appendChild(feedbackTitle);
+ const feedbackTitle=document.createElement('h3');feedbackTitle.textContent='Please rate this app';feedbackTitle.className='q24-feedback-title';feedback.appendChild(feedbackTitle);
  const feedbackHint=document.createElement('p');feedbackHint.className='q24-info-sub';feedbackHint.textContent='Choose a rating. Your rating will be saved securely on QuickTools24.';feedback.appendChild(feedbackHint);
  const stars=document.createElement('div');stars.className='q24-rating-stars';stars.setAttribute('role','group');stars.setAttribute('aria-label','Rate this tool from one to five stars');
  let ratingSent=false;for(let n=1;n<=5;n++){const star=document.createElement('button');star.type='button';star.textContent='☆';star.setAttribute('aria-label','Rate '+n+' out of 5');star.addEventListener('click',async()=>{if(ratingSent)return;stars.querySelectorAll('button').forEach((node,i)=>{node.disabled=true;node.textContent=i<n?'★':'☆';node.classList.toggle('selected',i<n)});feedbackHint.textContent='Saving your rating…';try{const response=await fetch('/api/rating',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tool:id,rating:n})});const result=await response.json();if(!response.ok)throw Error(result.error||'Could not save rating.');ratingSent=true;feedbackHint.remove();stars.remove();const thankYou=document.createElement('div');thankYou.className='q24-rating-thankyou';const smile=document.createElement('div');smile.className='q24-rating-smile';smile.textContent='😊';smile.setAttribute('aria-hidden','true');const message=document.createElement('p');message.className='q24-rating-thankyou-message';message.textContent='Thank you, that makes us really happy!';const question=document.createElement('p');question.className='q24-rating-share-question';question.textContent='Do you know someone QuickTools24 could help too?';const detail=document.createElement('p');detail.className='q24-rating-share-detail';detail.textContent='Telling others about us is the nicest thank-you we could get.';const share=document.createElement('button');share.type='button';share.className='q24-rating-share';share.textContent='Share';share.addEventListener('click',async()=>{const shareData={title:'QuickTools24',text:'Try QuickTools24 — free online PDF and image tools.',url:location.href};try{if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.text+' '+shareData.url);share.textContent='Link copied!'}else{share.textContent='Copy unavailable'}}catch(e){if(e.name!=='AbortError')share.textContent='Please try sharing again'}});thankYou.append(smile,message,question,detail,share);feedback.insertBefore(thankYou,report);}catch(error){stars.querySelectorAll('button').forEach(node=>node.disabled=false);feedbackHint.textContent=error.message||'Rating could not be saved. Please try again.';}});stars.appendChild(star)}
@@ -3130,6 +3130,485 @@ body.q24-tool-dark #modal.toolpage-modal .toolpage-back{color:#86d8b4!important}
 #modal.toolpage-modal #filePickerTop #filePreviewArea>section {
   width:100%!important;
   box-sizing:border-box!important;
+}
+</style>
+
+
+
+<style id="q24-pdf24-toolbar-one-line-final">
+/* Only the requested compact toolbar and file-action alignment changes. */
+#modal.toolpage-modal .q24-selection-toolbar,
+#modal.toolpage-modal .q24-merge-toolbar,
+#modal.toolpage-modal #filePreviewArea>.q24-merge-toolbar {
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:4px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-view,
+#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-sort,
+#modal.toolpage-modal .q24-selection-toolbar>.q24-selection-sort-desc,
+#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-view,
+#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-sort,
+#modal.toolpage-modal .q24-merge-toolbar>.q24-selection-sort-desc {
+  flex:0 1 auto!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers {
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:4px!important;
+  width:auto!important;
+  min-width:0!important;
+  margin:0 0 0 auto!important;
+  overflow:visible!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-cloud-button,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-cloud-button,
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .q24-add-files,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .q24-add-files {
+  display:inline-flex!important;
+  flex:0 0 32px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  padding:4px!important;
+  gap:0!important;
+  box-sizing:border-box!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers .provider-label,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers .provider-label {
+  display:none!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers svg,
+#modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers svg {
+  width:21px!important;
+  height:21px!important;
+  flex:0 0 21px!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-selection-view,
+#modal.toolpage-modal .q24-merge-toolbar .q24-selection-view {
+  padding:6px 7px!important;
+  font-size:11px!important;
+  line-height:1!important;
+}
+#modal.toolpage-modal .q24-selection-toolbar .q24-selection-sort,
+#modal.toolpage-modal .q24-selection-toolbar .q24-selection-sort-desc,
+#modal.toolpage-modal .q24-merge-toolbar .q24-selection-sort,
+#modal.toolpage-modal .q24-merge-toolbar .q24-selection-sort-desc {
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  padding:5px!important;
+  font-size:11px!important;
+  line-height:1!important;
+}
+
+/* Keep Zoom and Delete together as an overlay on each file thumbnail. */
+#modal.toolpage-modal .q24-selected-visual .q24-selected-actions,
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file .q24-file-actions {
+  position:absolute!important;
+  top:7px!important;
+  left:7px!important;
+  right:auto!important;
+  bottom:auto!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  width:auto!important;
+  margin:0!important;
+  padding:0!important;
+  z-index:8!important;
+}
+#modal.toolpage-modal .q24-selected-visual .q24-selected-actions .q24-preview-action,
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file .q24-file-actions button {
+  flex:0 0 32px!important;
+  width:32px!important;
+  min-width:32px!important;
+  max-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  padding:5px!important;
+  margin:0!important;
+}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file {
+  position:relative!important;
+  padding-top:0!important;
+}
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file>canvas,
+#modal.toolpage-modal .q24-merge-file-grid .q-sort-file>img {
+  display:block!important;
+  margin:0!important;
+}
+
+/* Viewer controls are icons only and stay in one compact row. */
+.q24-preview-dialog .q24-preview-toolbar {
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  min-height:48px!important;
+  padding:6px 8px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+}
+.q24-preview-dialog .q24-preview-toolbar .q24-viewer-control {
+  display:inline-flex!important;
+  flex:0 0 34px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:5px!important;
+  gap:0!important;
+}
+.q24-preview-dialog .q24-preview-toolbar .q24-viewer-control span {
+  display:none!important;
+}
+.q24-preview-dialog .q24-preview-toolbar .q24-viewer-control svg {
+  display:block!important;
+  flex:0 0 21px!important;
+  width:21px!important;
+  height:21px!important;
+}
+.q24-preview-dialog .q24-preview-toolbar .q24-preview-page-label {
+  flex:0 1 auto!important;
+  min-width:58px!important;
+  width:auto!important;
+  margin:0!important;
+  font-size:11px!important;
+  white-space:nowrap!important;
+}
+.q24-preview-dialog .q24-preview-toolbar .q24-preview-file-name {
+  display:none!important;
+}
+.q24-preview-dialog .q24-preview-toolbar .q24-preview-close {
+  flex:0 0 32px!important;
+  width:32px!important;
+  min-width:32px!important;
+  height:32px!important;
+  min-height:32px!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:22px!important;
+}
+@media(max-width:380px) {
+  .q24-preview-dialog .q24-preview-toolbar {gap:3px!important;padding:5px 4px!important}
+  .q24-preview-dialog .q24-preview-toolbar .q24-viewer-control {
+    flex-basis:30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;
+    height:30px!important;min-height:30px!important;padding:4px!important;
+  }
+  .q24-preview-dialog .q24-preview-toolbar .q24-viewer-control svg {width:19px!important;height:19px!important;flex-basis:19px!important}
+  .q24-preview-dialog .q24-preview-toolbar .q24-preview-page-label {min-width:52px!important;font-size:10px!important}
+  .q24-preview-dialog .q24-preview-toolbar .q24-preview-close {flex-basis:28px!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important}
+  #modal.toolpage-modal .q24-selection-toolbar,
+  #modal.toolpage-modal .q24-merge-toolbar {gap:2px!important}
+  #modal.toolpage-modal .q24-selection-toolbar .q24-picker-providers,
+  #modal.toolpage-modal .q24-merge-toolbar .q24-picker-providers {gap:2px!important}
+}
+</style>
+
+
+<style id="q24-pdf24-lower-content-layout">
+/* Match the clean PDF24 lower-page reading layout on every tool route.
+   Keep the existing text and SEO content; remove decorative cards and colour panels. */
+#modal.toolpage-modal #toolSeoContent{
+  display:block!important;
+  margin:26px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#f4f8fc!important;
+  color:#20252a!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoHeading{
+  display:block!important;
+  margin:0 auto 18px!important;
+  padding:28px 18px 0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#111820!important;
+  text-align:center!important;
+  font-size:26px!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoIntro{
+  max-width:760px!important;
+  margin:0 auto 38px!important;
+  padding:0 20px!important;
+  color:#20252a!important;
+  text-align:center!important;
+  font-size:17px!important;
+  line-height:1.65!important;
+}
+#modal.toolpage-modal #toolSeoContent>h3{
+  margin:28px auto 14px!important;
+  padding:0 16px!important;
+  border:0!important;
+  background:transparent!important;
+  color:#171c22!important;
+  text-align:center!important;
+  font-size:20px!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoSteps{
+  max-width:720px!important;
+  margin:0 auto 28px!important;
+  padding:0 24px!important;
+  list-style:decimal!important;
+  color:#30363c!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-developer-credit{
+  margin:22px auto!important;
+  padding:0 12px!important;
+  text-align:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-tool-information{
+  display:block!important;
+  margin:0!important;
+  padding:20px 18px 30px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#f4f8fc!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-info-heading{
+  margin:0 auto 12px!important;
+  color:#151b21!important;
+  text-align:center!important;
+  font-size:24px!important;
+  line-height:1.3!important;
+  font-weight:700!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-info-sub{
+  margin:0 auto 22px!important;
+  color:#30363c!important;
+  text-align:center!important;
+  font-size:15px!important;
+  line-height:1.65!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-info-grid{
+  display:block!important;
+  width:100%!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-info-card,
+#modal.toolpage-modal #toolSeoContent .q24-info-card-0,
+#modal.toolpage-modal #toolSeoContent .q24-info-card-1,
+#modal.toolpage-modal #toolSeoContent .q24-info-card-2{
+  display:block!important;
+  width:100%!important;
+  margin:0 auto!important;
+  padding:24px 18px 28px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-info-card h3{
+  margin:0 auto 12px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  color:#151b21!important;
+  text-align:center!important;
+  font-size:19px!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-info-card ul{
+  display:block!important;
+  margin:0 auto!important;
+  padding:0 8px!important;
+  list-style:none!important;
+  text-align:center!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-info-card li{
+  display:block!important;
+  margin:0 auto 8px!important;
+  padding:0!important;
+  color:#20262c!important;
+  font-size:16px!important;
+  line-height:1.65!important;
+  text-align:center!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-info-card li:before{content:none!important;display:none!important}
+#modal.toolpage-modal #toolSeoContent .q24-privacy-note{
+  max-width:740px!important;
+  margin:12px auto 0!important;
+  padding:18px 20px 26px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#4b535b!important;
+  text-align:center!important;
+  font-size:13px!important;
+  line-height:1.7!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #toolSeoContent>h3:has(+ #toolSeoFaq){
+  margin:0 auto!important;
+  padding:30px 14px 24px!important;
+  background:#f4f8fc!important;
+  color:#10161c!important;
+  font-size:32px!important;
+  line-height:1.25!important;
+  font-weight:500!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq{
+  display:block!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  padding:0 18px 34px!important;
+  background:#f4f8fc!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq>div{
+  display:block!important;
+  margin:0!important;
+  padding:18px 0!important;
+  border:0!important;
+  border-top:1px solid #d6dce2!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq>div:last-child{border-bottom:1px solid #d6dce2!important}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq h4{
+  margin:0!important;
+  padding:0!important;
+  color:#30363c!important;
+  font-size:16px!important;
+  line-height:1.45!important;
+  font-weight:650!important;
+  text-align:left!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoFaq p{
+  margin:8px 0 0!important;
+  padding:0!important;
+  color:#424a52!important;
+  font-size:14px!important;
+  line-height:1.65!important;
+  text-align:left!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoRelated{
+  margin:0!important;
+  padding:24px 18px 32px!important;
+  background:#f4f8fc!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoRelated>h3{
+  margin:0 auto 14px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  color:#222a31!important;
+  font-size:18px!important;
+  font-weight:650!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoRelated>div{
+  justify-content:center!important;
+  gap:14px 18px!important;
+}
+#modal.toolpage-modal #toolSeoContent #toolSeoRelated a{
+  color:#343b42!important;
+  font-size:14px!important;
+  font-weight:400!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-feedback-panel{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:56px 18px 44px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-feedback-title{
+  margin:0 auto 24px!important;
+  color:#111!important;
+  font-size:30px!important;
+  line-height:1.3!important;
+  font-weight:400!important;
+  text-align:center!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-feedback-panel .q24-info-sub{display:none!important}
+#modal.toolpage-modal #toolSeoContent .q24-rating-stars{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:16px!important;
+  margin:18px auto!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-rating-stars button{
+  padding:4px!important;
+  color:#171717!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  font-size:36px!important;
+  line-height:1!important;
+  font-weight:400!important;
+}
+#modal.toolpage-modal #toolSeoContent .q24-report-link{
+  margin:12px auto!important;
+  color:#555!important;
+  font-size:13px!important;
+  font-weight:400!important;
+}
+@media(max-width:640px){
+  #modal.toolpage-modal #toolSeoContent #toolSeoHeading{font-size:25px!important;padding-top:24px!important}
+  #modal.toolpage-modal #toolSeoContent #toolSeoIntro{font-size:16px!important;line-height:1.7!important;margin-bottom:28px!important}
+  #modal.toolpage-modal #toolSeoContent .q24-info-card{padding:22px 14px 26px!important}
+  #modal.toolpage-modal #toolSeoContent .q24-info-card li{font-size:16px!important;line-height:1.7!important}
+  #modal.toolpage-modal #toolSeoContent>h3:has(+ #toolSeoFaq){font-size:29px!important}
+  #modal.toolpage-modal #toolSeoContent .q24-feedback-panel{padding:48px 14px 38px!important}
+  #modal.toolpage-modal #toolSeoContent .q24-feedback-title{font-size:28px!important}
+  #modal.toolpage-modal #toolSeoContent .q24-rating-stars{gap:13px!important}
+  #modal.toolpage-modal #toolSeoContent .q24-rating-stars button{font-size:34px!important}
 }
 </style>
 
